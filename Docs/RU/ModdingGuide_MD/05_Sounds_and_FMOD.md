@@ -1,6 +1,6 @@
 # Модуль 5. Звуки автомобиля и работа с FMOD Studio
 
-**Навигация:** [README](./README.md) | [01. Минимальный автомобиль](./01_Minimal_Car_QuickStart.md) | [02. Экстерьер, свет и мир](./02_Exterior_Lights_and_World.md) | [03. Салон, приборка и камеры](./03_Interior_Dashboard_Cameras_Seats.md) | [04. Зеркала и дворники](./04_Mirrors_and_Wipers.md) | **05. Звуки и FMOD** | [06. Комплектации, логика и шпаргалка](./06_Advanced_Specs_Logic_and_Reference.md)
+**Навигация:** [README](./README.md) | [01. Минимальный автомобиль](./01_Minimal_Car_QuickStart.md) | [02. Экстерьер, свет и мир](./02_Exterior_Lights_and_World.md) | [03. Салон, приборка и камеры](./03_Interior_Dashboard_Cameras_Seats.md) | [04. Зеркала и дворники](./04_Mirrors_and_Wipers.md) | **05. Звуки и FMOD** | [06. Спецификации и настройка физики](./06_Advanced_Specs_Logic_and_Reference.md) | [07. Пользовательская логика](./07_Custom_Blueprint_Logic.md) | [08. Справочник интерфейсов](./08_Vehicle_Interfaces.md) | [09. Локализация](./09_Localization.md) | [10. Шпаргалка и финальная проверка](./10_Cheat_Sheet_and_Final_Checklist.md)
 
 ---
 
@@ -165,4 +165,4 @@ flowchart LR
 
 ---
 
-**Следующий шаг:** переходите к **[Модулю 6. Комплектации, физика, кастомная логика и сводная шпаргалка](./06_Advanced_Specs_Logic_and_Reference.md)**, чтобы оформить карточку автомобиля, добавить выбор комплектаций и получить единый справочник всех настроек.
+Перейдите к **[Модулю 6. Спецификации и настройка физики](./06_Advanced_Specs_Logic_and_Reference.md)**, чтобы оформить карточку автомобиля, добавить выбор комплектаций и настроить физику.

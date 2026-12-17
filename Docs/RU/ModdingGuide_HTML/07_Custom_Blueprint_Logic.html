@@ -1,0 +1,370 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модуль 7. Пользовательская логика</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true });</script>
+    <style>
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2328;
+            background-color: #ffffff;
+        }
+        h1, h2, h3, h4 {
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+        h1 {
+            font-size: 2em;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid #d0d7de;
+        }
+        h2 {
+            font-size: 1.5em;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid #d0d7de;
+        }
+        h3 {
+            font-size: 1.25em;
+        }
+        hr {
+            height: 0.25em;
+            padding: 0;
+            margin: 24px 0;
+            background-color: #d0d7de;
+            border: 0;
+        }
+        a {
+            color: #0969da;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 16px 0;
+        }
+        th, td {
+            border: 1px solid #d0d7de;
+            padding: 8px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #f6f8fa;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f6f8fa;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-right {
+            text-align: right;
+        }
+        code {
+            background: #eff1f3;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 85%;
+        }
+        pre {
+            background: #f6f8fa;
+            padding: 14px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #d0d7de;
+        }
+        pre code {
+            background: transparent;
+            padding: 0;
+            font-size: 100%;
+        }
+        pre.mermaid {
+            background: #ffffff;
+            text-align: center;
+        }
+        .alert {
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-left: 4px solid;
+            border-radius: 6px;
+            background: #f6f8fa;
+        }
+        .alert-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .alert p:last-child, .alert ul:last-child, .alert ol:last-child {
+            margin-bottom: 0;
+        }
+        .alert-note {
+            border-left-color: #0969da;
+            background-color: #ddf4ff;
+        }
+        .alert-note .alert-title { color: #0969da; }
+        .alert-tip {
+            border-left-color: #1a7f37;
+            background-color: #dafbe1;
+        }
+        .alert-tip .alert-title { color: #1a7f37; }
+        .alert-important {
+            border-left-color: #8250df;
+            background-color: #fbefff;
+        }
+        .alert-important .alert-title { color: #8250df; }
+        .alert-warning {
+            border-left-color: #9a6700;
+            background-color: #fff8c5;
+        }
+        .alert-warning .alert-title { color: #9a6700; }
+        .alert-caution {
+            border-left-color: #cf222e;
+            background-color: #ffebe9;
+        }
+        .alert-caution .alert-title { color: #cf222e; }
+        ul.checklist {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        ul.checklist li {
+            margin-bottom: 8px;
+        }
+        ul.checklist input[type="checkbox"] {
+            margin-right: 8px;
+        }
+        figure.doc-figure {
+            margin: 16px 0;
+            padding: 10px;
+            background: #f6f8fa;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            text-align: center;
+        }
+        figure.doc-figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+        figure.doc-figure figcaption {
+            margin-top: 8px;
+            font-size: 0.9em;
+            color: #57606a;
+        }
+        body { overflow-wrap: anywhere; }
+        @media (max-width: 760px) {
+            body { padding: 14px; }
+            table { display: block; overflow-x: auto; overflow-wrap: normal; }
+        }
+    </style>
+</head>
+<body>
+<h1 id="модуль-7-пользовательская-логика">Модуль 7. Пользовательская логика</h1>
+<p><strong>Навигация:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Минимальный автомобиль</a> | <a href="./02_Exterior_Lights_and_World.html">02. Экстерьер, свет и мир</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <a href="./04_Mirrors_and_Wipers.html">04. Зеркала и дворники</a> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Спецификации и настройка физики</a> | <strong>07. Пользовательская логика</strong> | <a href="./08_Vehicle_Interfaces.html">08. Справочник интерфейсов</a> | <a href="./09_Localization.html">09. Локализация</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Шпаргалка и финальная проверка</a></p>
+<hr>
+<p>В этом модуле вы научитесь получать данные физической модели из Blueprint и реагировать на действия игрока. Разберём готовый пример из <code>CieBensVGruppe</code> — ключ в замке зажигания, который плавно поворачивается при включении зажигания и запуске двигателя.</p>
+<ul>
+    <li><a href="#1-создание-пользовательской-логики">1. Создание пользовательской логики</a></li>
+    <li><a href="#2-взаимодействие-с-автомобилем">2. Взаимодействие с автомобилем</a></li>
+    <li><a href="#3-работа-с-каналами-физики-vehiclelib">3. Работа с каналами физики VehicleLib</a></li>
+    <li><a href="#4-практический-пример--поворот-ключа-зажигания">4. Практический пример — поворот ключа зажигания</a></li>
+</ul>
+<hr>
+<h2 id="1-создание-пользовательской-логики">1. Создание пользовательской логики</h2>
+<p>Для собственной логики автомобиля создайте <strong>Actor Component</strong> через <strong>ПКМ в Content Browser → Blueprint Class → Actor Component</strong> и добавьте его в Актор <code>V_&lt;ИмяМода&gt;</code>. Такой компонент может управлять активным спойлером, дополнительными приборами или эффектами при пробуксовке колёс. Для анимации костей скелетного меша удобно использовать <strong>Animation Blueprint</strong>.</p>
+<div class="alert alert-caution">
+    <div class="alert-title">Внимание (CAUTION)</div>
+<p><strong>Не размещайте пользовательскую логику в Event Graph самого Актора автомобиля.</strong> Для собственного <code>ActorComponent</code> оставьте поле <strong>Control Asset Data</strong> пустым. Если назначить компоненту <code>ControlBlock</code>, игра будет обрабатывать его как штатный компонент.</p>
+</div>
+<hr>
+<h2 id="2-взаимодействие-с-автомобилем">2. Взаимодействие с автомобилем</h2>
+<p>Во время игры <strong>Pawn автомобиля игрока уже реализует оба интерфейса</strong>. Внутри вашего <code>ActorComponent</code> функция <strong>Get Owner</strong> возвращает этот Pawn. Используйте его как <strong>Target</strong> для вызова функций интерфейса.</p>
+<h3 id="21-vehicleinterface">2.1. VehicleInterface</h3>
+<p>Предоставляет доступ к самому автомобилю. Например, <strong>Get Root Mesh</strong> возвращает основной меш, <strong>Get Physics</strong> даёт ссылку на интерфейс физики, а <strong>Has Valid Physics</strong> позволяет проверить, готова ли физическая модель. Через этот же интерфейс можно работать с присоединёнными транспортными средствами.</p>
+<h3 id="22-vehiclephysicsinterface">2.2. VehiclePhysicsInterface</h3>
+<p>Позволяет читать и изменять входы физической модели, читать выходы, задавать состояния и подписываться на события. Через него можно узнать скорость детали, получить данные о контакте колеса с дорогой или обработать столкновение.</p>
+<figure class="doc-figure">
+    <img src="./images/m7_interfaces.png" alt="Способы вызова функций VehicleInterface и VehiclePhysicsInterface" loading="lazy">
+    <figcaption>Способы вызова функций VehicleInterface и VehiclePhysicsInterface</figcaption>
+</figure>
+<p>На скриншоте показаны два способа обращения к интерфейсам. После успешного <strong>Cast To</strong> вы получаете ссылку на интерфейс и можете использовать её для нескольких вызовов. Для прямого вызова <strong>Message</strong> (иконка конверта) достаточно ссылки на Pawn. В обоих случаях <strong>Get Input Int</strong> читает целочисленный вход физики, а <strong>Get Root Mesh</strong> возвращает меш автомобиля.</p>
+<div class="alert alert-tip">
+    <div class="alert-title">Совет (TIP)</div>
+<p>В <strong>Animation Blueprint</strong> получить Pawn автомобиля можно через <strong>Try Get Pawn Owner</strong>. Функция <strong>Get Owning Component</strong> возвращает сам компонент скелетного меша. В примере ниже он нужен для управления обновлением анимации ключа.</p>
+</div>
+<p><strong>Справочник функций и событий в Модуле 8</strong> · <a href="./08_Vehicle_Interfaces.html#1-справочник-vehicleinterface">VehicleInterface</a> · <a href="./08_Vehicle_Interfaces.html#2-справочник-vehiclephysicsinterface">VehiclePhysicsInterface</a></p>
+<hr>
+<h2 id="3-работа-с-каналами-физики-vehiclelib">3. Работа с каналами физики VehicleLib</h2>
+<p>В XML-схеме физики каждому каналу соответствует внешнее имя и тип данных. Для параметра <strong>Name</strong> в Blueprint берите внешнее имя <code>Name</code> из XML. Например, в <code>AwdAuto.xml</code> вход <code>Ignition</code> передаёт значение компоненту <code>IgnitionKey</code>. В <strong>Get Input Int</strong> укажите именно <code>Ignition</code>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Канал</th>
+            <th>Назначение</th>
+            <th>Примеры</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Input</strong></td>
+            <td>Команды управления</td>
+            <td><code>Ignition</code>, <code>Accelerator</code></td>
+        </tr>
+        <tr>
+            <td><strong>Output</strong></td>
+            <td>Результаты расчёта физики</td>
+            <td><code>RPM</code>, <code>Speed</code></td>
+        </tr>
+        <tr>
+            <td><strong>State</strong></td>
+            <td>Внутренние состояния компонентов</td>
+            <td>Значения из секции <code>&lt;StateElements&gt;</code></td>
+        </tr>
+    </tbody>
+</table>
+<p>Тип канала определяет, какую функцию выбрать. В VehicleLib типу <code>Boolean</code> соответствует окончание <code>Bool</code>, <code>Integer</code> — <code>Int</code>, а <code>Real</code> — <code>Double</code>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>VehicleLib</th>
+            <th>Blueprint</th>
+            <th>Input</th>
+            <th>Output</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Boolean</code></td>
+            <td><code>Boolean</code></td>
+            <td><code>Get Input Bool</code></td>
+            <td><code>Get Output Bool</code></td>
+        </tr>
+        <tr>
+            <td><code>Integer</code></td>
+            <td><code>Integer</code></td>
+            <td><code>Get Input Int</code></td>
+            <td><code>Get Output Int</code></td>
+        </tr>
+        <tr>
+            <td><code>Real</code></td>
+            <td><code>Double</code></td>
+            <td><code>Get Input Double</code></td>
+            <td><code>Get Output Double</code></td>
+        </tr>
+    </tbody>
+</table>
+<p>Для разового чтения входа используйте <strong>Get Input</strong>. Если важно отреагировать на изменение значения, используйте <strong>Subscribe on Input</strong> соответствующего типа. Например, для ключа достаточно получать событие при смене положения. Постоянно опрашивать <code>Ignition</code> в <strong>Event Tick</strong> не потребуется.</p>
+<p><strong>VehicleLib</strong> · <a href="../VehicleLib_HTML/02_Named_IO_and_States.html#1-устройство-секций-inputelements-inputprocessors-outputelements-и-stateelements">Устройство каналов</a> · <a href="../VehicleLib_HTML/02_Named_IO_and_States.html#21-входные-каналы-inputelements-и-inputprocessors--один-вход-на-строку">Входные каналы</a> · <a href="../VehicleLib_HTML/02_Named_IO_and_States.html#22-канал-состояний-stateelements--одно-состояние-на-строку">Состояния</a> · <a href="../VehicleLib_HTML/02_Named_IO_and_States.html#23-выходные-каналы-outputelements--один-выход-на-строку">Выходные каналы</a></p>
+<hr>
+<h2 id="4-практический-пример--поворот-ключа-зажигания">4. Практический пример — поворот ключа зажигания</h2>
+<p>Откройте <code>V_CieBensVGruppe</code> и найдите компонент <code>StarterKey</code>. Готовые ассеты примера лежат в <code>Plugins/Mods/Content/CieBensVGruppe/</code>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Ассет</th>
+            <th>Назначение</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Meshes/SM_CieBensVGruppe_StarterKey</code></td>
+            <td>Скелетная модель ключа</td>
+        </tr>
+        <tr>
+            <td><code>Meshes/SM_CieBensVGruppe_StarterKey_Skeleton</code></td>
+            <td>Скелет ключа</td>
+        </tr>
+        <tr>
+            <td><code>Blueprints/ABP_StarterKey</code></td>
+            <td>Логика и анимация ключа</td>
+        </tr>
+    </tbody>
+</table>
+<h3 id="41-модель-ключа">4.1. Модель ключа</h3>
+<p>Ключ — это <strong>Skeletal Mesh</strong> с одной костью <code>Bone01</code>. Ось вращения кости совпадает с осью замка зажигания. Если сместить кость в сторону, ключ при повороте будет описывать дугу. В Акторе автомобиля компонент скелетного меша использует <strong>Animation Blueprint</strong> <code>ABP_StarterKey</code>.</p>
+<figure class="doc-figure">
+    <img src="./images/m7_starter_key.png" alt="Положение кости Bone01 относительно ключа зажигания" loading="lazy">
+    <figcaption>Положение кости Bone01 относительно ключа зажигания</figcaption>
+</figure>
+<h3 id="42-получение-положения-ключа">4.2. Получение положения ключа</h3>
+<p>Входной канал <code>Ignition</code> имеет тип <code>Integer</code>. Каждому из трёх значений в <code>ABP_StarterKey</code> соответствует свой угол поворота.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Ignition</th>
+            <th>Положение ключа</th>
+            <th>TargetRotate (Z)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>0</code></td>
+            <td>Off — зажигание выключено</td>
+            <td>0°</td>
+        </tr>
+        <tr>
+            <td><code>1</code></td>
+            <td>Ignition — зажигание включено</td>
+            <td>60°</td>
+        </tr>
+        <tr>
+            <td><code>2</code></td>
+            <td>Starter — пуск двигателя</td>
+            <td>90°</td>
+        </tr>
+    </tbody>
+</table>
+<p>Углы и ось вращения зависят от модели. В этом примере меняется только <code>Z</code>. Две переменные типа <code>Rotator</code> хранят текущее вращение ключа (<code>CurrentRotation</code>) и целевое (<code>TargetRotate</code>).</p>
+<figure class="doc-figure">
+    <img src="./images/m7_ignition_event.png" alt="Подписка на Ignition и выбор целевого угла по значению Curr" loading="lazy">
+    <figcaption>Подписка на Ignition и выбор целевого угла по значению Curr</figcaption>
+</figure>
+<p>На <strong>Event Blueprint Begin Play</strong> анимация получает Pawn через <strong>Try Get Pawn Owner</strong>, подписывается на <code>Ignition</code> через <strong>Subscribe on Input Int</strong> и включает обновление. При изменении входа событие <code>OnReceive</code> получает автомобиль (<code>Vehicle</code>), предыдущее значение (<code>Prev</code>) и новое (<code>Curr</code>).</p>
+<p><code>OnReceive</code> снова включает обновление через <strong>Set Enable</strong>. <strong>Switch on Int</strong> выбирает угол по <code>Curr</code> и меняет <code>TargetRotate</code>. Например, при переходе из положения <code>2</code> в <code>1</code> ключ возвращается от 90° к 60°.</p>
+<p><strong>VehicleLib</strong> · <a href="../VehicleLib_HTML/05_Components_Chassis_and_Subsystems.html#25-ignitionkeyprocessor--контроллер-замка-зажигания">Контроллер замка зажигания (IgnitionKeyProcessor)</a></p>
+<h3 id="43-плавный-поворот">4.3. Плавный поворот</h3>
+<figure class="doc-figure">
+    <img src="./images/m7_animation_update.png" alt="Обновление вращения ключа до завершения движения" loading="lazy">
+    <figcaption>Обновление вращения ключа до завершения движения</figcaption>
+</figure>
+<p>Пока анимация активна, <strong>Event Blueprint Update Animation</strong> вызывает функцию <code>InterpolateCurrentToTargetRotate</code>. Она приближает ключ к целевому положению с учётом времени с предыдущего кадра (<code>Delta Time X</code>). Чем выше <code>Speed</code>, тем быстрее поворачивается ключ. В примере <code>Speed = 10.0</code>.</p>
+<figure class="doc-figure">
+    <img src="./images/m7_rotation_interp.png" alt="Функция InterpolateCurrentToTargetRotate и проверка завершения поворота" loading="lazy">
+    <figcaption>Функция InterpolateCurrentToTargetRotate и проверка завершения поворота</figcaption>
+</figure>
+<p><strong>RInterp To</strong> рассчитывает следующий поворот. Параметр <code>Current Rotate</code> передаётся по ссылке, поэтому <strong>Set Rotator (by ref)</strong> записывает результат прямо в <code>CurrentRotation</code>. Когда вращения совпадают с допуском <code>0.001</code>, функция возвращает <code>Finished = True</code>. Тогда <strong>Set Enable</strong> отключает обновление.</p>
+<h3 id="44-вращение-кости-в-animgraph">4.4. Вращение кости в AnimGraph</h3>
+<figure class="doc-figure">
+    <img src="./images/m7_key_animgraph.png" alt="Применение CurrentRotation к кости Bone01" loading="lazy">
+    <figcaption>Применение CurrentRotation к кости Bone01</figcaption>
+</figure>
+<p>В <strong>AnimGraph</strong> нода <strong>Transform (Modify) Bone</strong> применяет <code>CurrentRotation</code> к кости <code>Bone01</code>. При <code>Alpha = 1.0</code> поворот применяется полностью. <strong>Local To Component</strong> и <strong>Component To Local</strong> переводят позу в пространство компонента и обратно.</p>
+<h3 id="45-отключение-обновлений-в-покое">4.5. Отключение обновлений в покое</h3>
+<figure class="doc-figure">
+    <img src="./images/m7_key_enable.png" alt="Функция SetEnable управляет анимацией и обновлением компонента ключа" loading="lazy">
+    <figcaption>Функция SetEnable управляет анимацией и обновлением компонента ключа</figcaption>
+</figure>
+<p>Функция <code>SetEnable</code> получает компонент ключа через <strong>Get Owning Component</strong>. При <code>Enable = True</code> она снимает паузу с анимации и включает <strong>Tick</strong> компонента. При <code>Enable = False</code> свойство <strong>Pause Anims</strong> получает значение <code>True</code>, а <strong>Set Component Tick Enabled</strong> останавливает покадровое обновление компонента. Подписка на <code>Ignition</code> остаётся активной.</p>
+<div class="alert alert-tip">
+    <div class="alert-title">Совет (TIP)</div>
+<p>Проверьте в игре последовательность <code>0 → 1 → 2 → 1 → 0</code>. Ключ должен плавно пройти положения <code>0° → 60° → 90° → 60° → 0°</code> и снова начать движение после паузы. По тому же принципу можно анимировать подрулевые переключатели, кнопки и рычаги.</p>
+</div>
+<hr>
+<p>В <strong><a href="./08_Vehicle_Interfaces.html">Модуле 8. Справочник интерфейсов</a></strong> собраны функции обоих интерфейсов, параметры событий и поля структур.</p>
+
+</body>
+</html>

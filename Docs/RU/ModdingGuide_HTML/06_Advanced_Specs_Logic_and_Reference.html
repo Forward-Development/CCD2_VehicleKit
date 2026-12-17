@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Модуль 6. Комплектации, глубокая физика, кастомная логика и сводная шпаргалка</title>
+    <title>Модуль 6. Спецификации и настройка физики</title>
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
     <script>mermaid.initialize({ startOnLoad: true });</script>
     <style>
@@ -168,13 +168,13 @@
     </style>
 </head>
 <body>
-<h1 id="модуль-6-комплектации-глубокая-физика-кастомная-логика-и-сводная-шпаргалка">Модуль 6. Комплектации, глубокая физика, кастомная логика и сводная шпаргалка</h1>
-<p><strong>Навигация:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Минимальный автомобиль</a> | <a href="./02_Exterior_Lights_and_World.html">02. Экстерьер, свет и мир</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <a href="./04_Mirrors_and_Wipers.html">04. Зеркала и дворники</a> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <strong>06. Комплектации, логика и шпаргалка</strong></p>
+<h1 id="модуль-6-спецификации-и-настройка-физики">Модуль 6. Спецификации и настройка физики</h1>
+<p><strong>Навигация:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Минимальный автомобиль</a> | <a href="./02_Exterior_Lights_and_World.html">02. Экстерьер, свет и мир</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <a href="./04_Mirrors_and_Wipers.html">04. Зеркала и дворники</a> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <strong>06. Спецификации и настройка физики</strong> | <a href="./07_Custom_Blueprint_Logic.html">07. Пользовательская логика</a> | <a href="./08_Vehicle_Interfaces.html">08. Справочник интерфейсов</a> | <a href="./09_Localization.html">09. Локализация</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Шпаргалка и финальная проверка</a></p>
 <hr>
-<p>В финальном модуле собраны продвинутые возможности оформления и настройки мода, а также <strong>единая шпаргалка</strong> по всем <code>ControlBlock</code>, родительским материалам <code>MI_Mod_*</code> и особым именам из кода.</p>
+<p>В этом модуле вы добавите характеристики на карточку автомобиля, настроите переключаемые комплектации и узнаете, как изменить параметры физической модели в <code>VehicleLib</code>.</p>
 <hr>
 <h2 id="1-расширенные-спецификации-в-da_имямода-pda_prototypedvehiclespecification">1. Расширенные спецификации в <code>DA_&lt;ИмяМода&gt;</code> (<code>PDA_PrototypedVehicleSpecification</code>)</h2>
-<p>Базовые обязательные поля (<code>Name</code>, <code>Image</code>, <code>Class</code>, <code>EngineTypes</code>, <code>TransmissionTypes</code>) вы уже настроили в <a href="./01_Minimal_Car_QuickStart.html#шаг-6-создание-паспорта-автомобиля-pda_prototypedvehiclespecification">Модуле 1</a>. Помимо них в секции <strong>Custom</strong> доступны два мощных инструмента:</p>
+<p>Базовые поля (<code>Name</code>, <code>Image</code>, <code>Class</code>, <code>EngineTypes</code>, <code>TransmissionTypes</code>, <code>ColorPresets</code>) вы уже настроили в <a href="./01_Minimal_Car_QuickStart.html#шаг-6-создание-паспорта-автомобиля-pda_prototypedvehiclespecification">Модуле 1</a>. Помимо них в секции <strong>Custom</strong> доступны два мощных инструмента:</p>
 <h3 id="11-косметические-характеристики-на-карточке-customspecifications">1.1. Косметические характеристики на карточке (<code>CustomSpecifications</code>)</h3>
 <p>Позволяют вывести любые справочные параметры автомобиля (привод, максимальная скорость, грузоподъёмность, мощность и т. д.) прямо на карточку выбора транспорта в меню.</p>
 <ul>
@@ -241,223 +241,7 @@ FrictionCoeff = 1.15</code></pre>
     <li><strong><a href="../VehicleLib_HTML/05_Components_Chassis_and_Subsystems.html">05. Шасси и подсистемы</a></strong> — подвеска, рулевое, турбонаддув, аэродинамика, ABS/TCS</li>
 </ul>
 <hr>
-<h2 id="3-пользовательская-логика-custom-blueprint-logic">3. Пользовательская логика (Custom Blueprint Logic)</h2>
-<p>Если вы умеете работать с Blueprints в Unreal Engine и хотите добавить автомобилю собственную интерактивную логику (анимацию спойлера, дополнительные эффекты и т. п.):</p>
-<div class="alert alert-caution">
-    <div class="alert-title">Осторожно (CAUTION)</div>
-<p><strong>Не пишите пользовательскую логику прямо в Event Graph самого Актора автомобиля (<code>V_&lt;ИмяМода&gt;</code>)!</strong><br>
-Вместо этого создайте отдельный <strong><code>ActorComponent</code></strong> (<code>ПКМ в Content Browser → Blueprint Class → Actor Component</code>), напишите всю логику внутри него и добавьте этот компонент в ваш Актор.<br>
-На таком пользовательском компоненте <strong>НЕ должно быть <code>ControlBlock</code> (<code>Control Asset Data</code>)</strong> — тогда игра не будет его перехватывать, и он будет работать штатно.</p>
-
-</div>
-<hr>
-<h2 id="4-сводная-шпаргалка-reference">4. Сводная шпаргалка (Reference)</h2>
-<h3 id="41-особые-написания-в-коде-не-исправлять">4.1. Особые написания в коде (НЕ исправлять!)</h3>
-<div class="alert alert-warning">
-    <div class="alert-title">Внимание (WARNING)</div>
-<p>Следующие имена зашиты в движок именно в таком виде — пишите их <strong>символ в символ</strong>, не «исправляя» орфографию:</p>
-<ul>
-    <li><code>ControlBlock</code> дворников: <strong><code>Wippers</code></strong> <em>(с двумя <code>p</code>)</em></li>
-    <li>Типы звуков подвески: <strong><code>SuspentionSound_FR</code></strong>, <strong><code>SuspentionSound_FL</code></strong> <em>(через <code>t</code>)</em></li>
-    <li>Слот подсветки стрелки спидометра: <strong><code>SpeedometrArrow</code></strong> <em>(без буквы <code>e</code>)</em></li>
-    <li>Родительские материалы: <strong><code>MI_Mod_Emissive_Ikons</code></strong> <em>(через <code>k</code>)</em>, <strong><code>MI_Mod_Stiches</code></strong> <em>(без <code>t</code>)</em></li>
-    <li>Задняя ось в Акторе и <code>Vehicle.ini</code>: <strong><code>Back</code></strong> (<code>SuspensionBackLeft/Right</code>, <code>WheelBackLeft/Right</code>), а <strong>НЕ</strong> <code>Rear</code>!</li>
-</ul>
-
-</div>
-<hr>
-<h3 id="42-полная-таблица-всех-controlblock">4.2. Полная таблица всех <code>ControlBlock</code></h3>
-<table>
-    <thead>
-        <tr>
-            <th>Имя <code>ControlBlock</code></th>
-            <th>Куда вешается</th>
-            <th>Свойства (<code>Properties</code>: имя, тип, значения)</th>
-            <th class="text-center">Модуль</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong><code>Camera</code></strong></td>
-            <td><code>SceneComponent</code> / <code>CameraComponent</code></td>
-            <td><code>Type</code> (<code>String</code>: <code>ThirdPersonBack</code>, <code>ThirdPersonFront</code>, <code>FirstPerson</code>, <code>Windshield</code>, <code>TopDown</code>); опц. <code>ArmLength</code> (<code>Float</code>)</td>
-            <td class="text-center"><a href="./01_Minimal_Car_QuickStart.html">1</a>, <a href="./03_Interior_Dashboard_Cameras_Seats.html">3</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>Light</code></strong></td>
-            <td><code>BP_ExportSpotLight</code> / <code>SpotLightComponent</code></td>
-            <td><code>PhysicsOutput</code> (<code>StringArray</code>: <code>LowBeamIntensity</code>, <code>HighBeamIntensity</code>, <code>StopLightIntensity</code> и др.)</td>
-            <td class="text-center"><a href="./02_Exterior_Lights_and_World.html">2</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>LogicBox</code></strong></td>
-            <td><code>BoxCollision</code></td>
-            <td><em>(нет свойств)</em></td>
-            <td class="text-center"><a href="./02_Exterior_Lights_and_World.html">2</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>FuelTank</code></strong></td>
-            <td><code>SceneComponent</code> <em>(в нулевых трансформах родителя)</em></td>
-            <td><em>(нет свойств)</em></td>
-            <td class="text-center"><a href="./02_Exterior_Lights_and_World.html">2</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>RainBlocker</code></strong></td>
-            <td><code>StaticMeshComponent</code> <em>(с <code>MM_Wireframe</code>)</em></td>
-            <td><em>(нет свойств)</em></td>
-            <td class="text-center"><a href="./02_Exterior_Lights_and_World.html">2</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>SteeringWheel</code></strong></td>
-            <td><code>StaticMeshComponent</code> <em>(внутри <code>InteriorObjects</code>)</em></td>
-            <td><em>(нет свойств)</em></td>
-            <td class="text-center"><a href="./03_Interior_Dashboard_Cameras_Seats.html">3</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>SpeedArrow</code></strong></td>
-            <td><code>StaticMeshComponent</code> <em>(стрелка в позиции 0)</em></td>
-            <td><code>MaxAngle</code> (<code>Float</code>), <code>MaxValue</code> (<code>Float</code>)</td>
-            <td class="text-center"><a href="./03_Interior_Dashboard_Cameras_Seats.html">3</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>RPMArrow</code></strong></td>
-            <td><code>StaticMeshComponent</code> <em>(стрелка в позиции 0)</em></td>
-            <td><code>MaxAngle</code> (<code>Float</code>), <code>MaxValue</code> (<code>Float</code>)</td>
-            <td class="text-center"><a href="./03_Interior_Dashboard_Cameras_Seats.html">3</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>FuelArrow</code></strong></td>
-            <td><code>StaticMeshComponent</code> <em>(стрелка в позиции 0)</em></td>
-            <td><code>MaxAngle</code> (<code>Float</code>)</td>
-            <td class="text-center"><a href="./03_Interior_Dashboard_Cameras_Seats.html">3</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>CoolantTemperatureArrow</code></strong></td>
-            <td><code>StaticMeshComponent</code> <em>(стрелка в позиции 0)</em></td>
-            <td><code>MaxAngle</code> (<code>Float</code>), <code>MinValue</code> (<code>Float</code>), <code>MaxValue</code> (<code>Float</code>)</td>
-            <td class="text-center"><a href="./03_Interior_Dashboard_Cameras_Seats.html">3</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>SalonLights</code></strong></td>
-            <td><code>SceneComponent</code> <em>(или скопированный <code>DashboardController</code>)</em></td>
-            <td>Ключ = канал физики (<code>*Intensity</code>), значение = <code>StringArray</code> имён слотов материалов</td>
-            <td class="text-center"><a href="./03_Interior_Dashboard_Cameras_Seats.html">3</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>Seats</code></strong></td>
-            <td><code>StaticMeshComponent</code> <em>(с сокетами <code>&lt;Имя&gt;_Landing</code>)</em></td>
-            <td><code>Names</code> (<code>StringArray</code>, напр. <code>["Seat0"]</code>), опц. <code>DriverIndex</code> (<code>Int</code>, напр. <code>0</code>)</td>
-            <td class="text-center"><a href="./03_Interior_Dashboard_Cameras_Seats.html">3</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>CarToy</code></strong></td>
-            <td><code>SceneComponent</code> <em>(или <code>SM_Cosmonaft_Anim</code>)</em></td>
-            <td><em>(нет свойств)</em></td>
-            <td class="text-center"><a href="./03_Interior_Dashboard_Cameras_Seats.html">3</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>Mirror</code></strong></td>
-            <td><code>StaticMeshComponent</code> <em>(с сокетом <code>Camera</code> и UV1)</em></td>
-            <td>опц. <code>FOV</code> (<code>Float</code>, реком. <code>20–40</code>)</td>
-            <td class="text-center"><a href="./04_Mirrors_and_Wipers.html">4</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>Wippers</code></strong> <em>(два <code>p</code>!)</em></td>
-            <td><code>SkeletalMeshComponent</code> <em>(Animation Asset)</em></td>
-            <td><code>Side</code> (<code>String</code>: <code>Front</code> или <code>Rear</code>)</td>
-            <td class="text-center"><a href="./04_Mirrors_and_Wipers.html">4</a></td>
-        </tr>
-        <tr>
-            <td><strong><code>SoundEvent</code></strong></td>
-            <td><code>SceneComponent</code></td>
-            <td><code>Type</code> (<code>String</code>, обяз.); опц. <code>MinimumAttenuationDistance</code> / <code>MaximumAttenuationDistance</code> (<code>Float</code>); парой <code>Bank</code> (<code>String</code>) + <code>EventName</code> (<code>String</code>)</td>
-            <td class="text-center"><a href="./05_Sounds_and_FMOD.html">5</a></td>
-        </tr>
-    </tbody>
-</table>
-<hr>
-<h3 id="43-полный-справочник-всех-14-родительских-материалов-modmaterials">4.3. Полный справочник всех 14 родительских материалов (<code>ModMaterials</code>)</h3>
-<p>Папка в проекте: <code>Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/</code></p>
-<table>
-    <thead>
-        <tr>
-            <th>Материал</th>
-            <th>Назначение</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>MI_Mod_CarPaint</code></td>
-            <td>Окрашенные части кузова (поддерживает текстуру ливреи <code>Livery</code> с альфа-маской).</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_Exterior</code></td>
-            <td>Пластик, хром, неокрашенные элементы кузова, диски колёс, суппорты.</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_Tyre</code></td>
-            <td>Покрышки (шины) колёс.</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_Glass</code></td>
-            <td>Стёкла автомобиля и плафоны фар (прозрачные и цветные).</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_Emissive_Beam</code></td>
-            <td>Внешние светящиеся элементы кузова (лампы фар, поворотников, стоп-сигналов).</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_Wipers</code></td>
-            <td>Щётки и поводки стеклоочистителей (дворников).</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_Vehicle_Interior</code></td>
-            <td>Обшивка, торпедо, сиденья и основные поверхности салона.</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_PanelGlass</code></td>
-            <td>Защитное стекло приборной панели.</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_Stiches</code></td>
-            <td>Материалы салона с маской прозрачности (строчка сидений, оплётка руля).</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_Mirror</code></td>
-            <td>Материал плафона / корпуса центрального салонного зеркала.</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_Emissive_Ikons</code></td>
-            <td>Светящиеся иконки-индикаторы на приборной панели (дашборде).</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_Emissive_Panel</code></td>
-            <td>Светящиеся элементы приборной панели (стрелки, шкалы).</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_Emissive_Saloon</code></td>
-            <td>Подсвечиваемые кнопки в салоне (стеклоподъёмники, переключатели и т. п.).</td>
-        </tr>
-        <tr>
-            <td><code>MI_Mod_LicensePlate</code></td>
-            <td><strong>Не используется</strong> в модах (слот <code>LicensePlates</code> оставляется пустым, игра подставляет материал сама).</td>
-        </tr>
-    </tbody>
-</table>
-<hr>
-<h2 id="5-финальный-чек-лист-перед-публикацией-в-steam-workshop">5. Финальный чек-лист перед публикацией в Steam Workshop</h2>
-<ul class="checklist">
-    <li><input type="checkbox" disabled> Все файлы мода лежат строго внутри <code>Plugins/Mods/Content/&lt;ИмяМода&gt;/</code>, в именах нет кириллицы и пробелов.</li>
-    <li><input type="checkbox" disabled> Все текстуры имеют включённый <code>Virtual Texture Streaming</code> (метка <code>VT</code>), все <code>MRA</code>-карты имеют <code>Compression Settings = Masks (no sRGB)</code>, текстуры световых пятен <code>LFM_VehicleLightSpot</code> — <code>Alpha</code>.</li>
-    <li><input type="checkbox" disabled> Не использовано ни одного кастомного <code>Master Material</code> — только <code>Material Instance</code> от <code>MI_Mod_*</code>.</li>
-    <li><input type="checkbox" disabled> У Актора и всех компонентов <code>Scale = (1.0, 1.0, 1.0)</code>.</li>
-    <li><input type="checkbox" disabled> Физическая коллизия <code>BlockAllDynamic</code> настроена <strong>только</strong> на <code>Body</code>; на всех остальных узлах (колёса, суппорты, салон, стёкла, зеркала, дворники) выставлено <code>NoCollision</code> и отключено <code>Receives Decals</code>.</li>
-    <li><input type="checkbox" disabled> Все пути в <code>Vehicle.ini</code> и <code>options.xml</code> указывают на вашу папку (<code>../Plugins/Mods/Content/&lt;ИмяМода&gt;/...</code>) или общие пути <code>Common/...</code>, а перед точкой с запятой <code>;</code> нет пробелов.</li>
-    <li><input type="checkbox" disabled> На всех зеркалах добавлен сокет <code>Camera</code>, запущен <code>Generate UVs by Vertex Positions</code> и ассеты сохранены.</li>
-    <li><input type="checkbox" disabled> Все изменённые файлы в UE сохранены (<code>Ctrl + Shift + S</code>), все Blueprints скомпилированы (<strong>Compile</strong> без ошибок).</li>
-    <li><input type="checkbox" disabled> Мод собран через <code>build_mod_dlc.bat</code>, файл <code>\Saved\DLC\Windows\Mods.pak</code> переименован в <code>&lt;ИмяМода&gt;.pak</code> и проверен локально в <code>CityCarDriving2/Content/Paks/</code>.</li>
-    <li><input type="checkbox" disabled> Автомобиль протестирован днём, ночью (свет и приборка), в дождь (<code>RainBlocker</code> и дворники), на АЗС (<code>FuelTank</code>) и во всех камерах.</li>
-</ul>
+<p>В <strong><a href="./07_Custom_Blueprint_Logic.html">Модуле 7. Пользовательская логика</a></strong> вы узнаете, как получить доступ к физике из Blueprint и анимировать ключ зажигания.</p>
 
 </body>
 </html>

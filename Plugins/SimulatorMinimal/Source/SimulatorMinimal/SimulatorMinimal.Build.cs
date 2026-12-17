@@ -26,6 +26,9 @@ public class SimulatorMinimal : ModuleRules
 			new string[]
 			{
 				"Core",
+				"CoreUObject",
+				"Engine",
+				"PhysicsCore",
 				// ... add other public dependencies that you statically link with here ...
 			}
 			);
@@ -34,8 +37,6 @@ public class SimulatorMinimal : ModuleRules
 		PrivateDependencyModuleNames.AddRange(
 			new string[]
 			{
-				"CoreUObject",
-				"Engine",
 				"Slate",
 				"SlateCore",
 				// ... add private dependencies that you statically link with here ...	

@@ -6,7 +6,7 @@
 // All rights reserved.
 //
 // Date:       27.10.26
-// Author:     √ÛÍÓ Ã.¿.
+// Author:     –ì—É—Ä–∫–æ –ú.–ê.
 //------------------------------------------------------------------------------
 
 #pragma once
@@ -84,6 +84,22 @@ struct FCustomVehicleMultiSpecification
 	
 };
 
+USTRUCT(BlueprintType)
+struct FVehicleColorPreset
+{
+	GENERATED_BODY()
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "VehicleColorPreset")
+	FLinearColor Color = FLinearColor::White;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "VehicleColorPreset", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float Roughness = 0.75f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "VehicleColorPreset")
+	bool Metallic = false;
+	
+};
+
 UCLASS(BlueprintType)
 class UVehicleSpecifications : public UPrimaryDataAsset
 {
@@ -106,6 +122,9 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "VehicleSpecifications", meta = (TitleProperty = "DisplayName"))
 	TArray<FVehicleSpecificationValue>		TransmissionTypes;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "VehicleSpecifications")
+	TArray<FVehicleColorPreset>				ColorPresets;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "VehicleSpecifications|Custom", meta = (TitleProperty = "Name"))
 	TArray<FCustomVehicleSpecification>			CustomSpecifications;

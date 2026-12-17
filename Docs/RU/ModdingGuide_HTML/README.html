@@ -169,7 +169,7 @@
 </head>
 <body>
 <h1 id="руководство-по-созданию-автомобилей-модов-для-city-car-driving-20">Руководство по созданию автомобилей (модов) для City Car Driving 2.0</h1>
-<p><strong>Навигация:</strong> <strong>README</strong> | <a href="./01_Minimal_Car_QuickStart.html">01. Минимальный автомобиль</a> | <a href="./02_Exterior_Lights_and_World.html">02. Экстерьер, свет и мир</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <a href="./04_Mirrors_and_Wipers.html">04. Зеркала и дворники</a> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Комплектации, логика и шпаргалка</a></p>
+<p><strong>Навигация:</strong> <strong>README</strong> | <a href="./01_Minimal_Car_QuickStart.html">01. Минимальный автомобиль</a> | <a href="./02_Exterior_Lights_and_World.html">02. Экстерьер, свет и мир</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <a href="./04_Mirrors_and_Wipers.html">04. Зеркала и дворники</a> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Спецификации и настройка физики</a> | <a href="./07_Custom_Blueprint_Logic.html">07. Пользовательская логика</a> | <a href="./08_Vehicle_Interfaces.html">08. Справочник интерфейсов</a> | <a href="./09_Localization.html">09. Локализация</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Шпаргалка и финальная проверка</a></p>
 <hr>
 <p>Добро пожаловать в пошаговое руководство по созданию пользовательских автомобилей для <strong>City Car Driving 2.0</strong> на базе <strong>Unreal Engine 5.8</strong>.</p>
 <p>Руководство написано так, чтобы им мог пользоваться <strong>любой мододел — даже если вы никогда раньше не открывали Unreal Engine</strong>. Оно разбито на независимые модули по возрастанию сложности: начав с <strong>Модуля 1</strong>, вы соберёте и запустите в игре минимально рабочий автомобиль (кузов + 4 колеса), а затем шаг за шагом доведёте его до полноценного качественного мода.</p>
@@ -182,7 +182,11 @@ flowchart LR
     M2 --&gt; M3["Модуль 3&lt;br/&gt;Салон, приборка, камеры"]
     M3 --&gt; M4["Модуль 4&lt;br/&gt;Зеркала и дворники"]
     M4 --&gt; M5["Модуль 5&lt;br/&gt;Звуки и FMOD"]
-    M5 --&gt; M6["Модуль 6&lt;br/&gt;Комплектации, физика, шпаргалка"]
+    M5 --&gt; M6["Модуль 6&lt;br/&gt;Спецификации и физика"]
+    M6 --&gt; M7["Модуль 7&lt;br/&gt;Пользовательская логика"]
+    M7 --&gt; M8["Модуль 8&lt;br/&gt;Справочник интерфейсов"]
+    M8 --&gt; M9["Модуль 9&lt;br/&gt;Локализация"]
+    M9 --&gt; M10["Модуль 10&lt;br/&gt;Шпаргалка и проверка"]
 </pre>
 <table>
     <thead>
@@ -222,7 +226,7 @@ flowchart LR
             <td class="text-center"><strong>04</strong></td>
             <td><strong><a href="./04_Mirrors_and_Wipers.html">04. Зеркала заднего вида и дворники</a></strong></td>
             <td>Рекомендуется</td>
-            <td>Работающие зеркала заднего вида с настроенными камерами и анимированные стеклоочистители.</td>
+            <td>Работающие зеркала заднего вида с настроенными камерами, анимированные стеклоочистители и стёкла с каплями дождя и стиранием дворниками.</td>
         </tr>
         <tr>
             <td class="text-center"><strong>05</strong></td>
@@ -232,9 +236,33 @@ flowchart LR
         </tr>
         <tr>
             <td class="text-center"><strong>06</strong></td>
-            <td><strong><a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Комплектации, физика, кастомная логика и шпаргалка</a></strong></td>
+            <td><strong><a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Спецификации и настройка физики</a></strong></td>
             <td>Продвинутый</td>
-            <td>Характеристики на карточке и переключаемые опции комплектаций (<code>options.xml</code>), переход к тонкой настройке физики (<code>VehicleLib</code>), пользовательская Blueprint-логика и единая таблица-шпаргалка.</td>
+            <td>Характеристики автомобиля (<code>CustomSpecifications</code>), переключаемые опции (<code>MultiSpecifications</code>) и настройка физики (<code>VehicleLib</code>).</td>
+        </tr>
+        <tr>
+            <td class="text-center"><strong>07</strong></td>
+            <td><strong><a href="./07_Custom_Blueprint_Logic.html">07. Пользовательская логика</a></strong></td>
+            <td>Продвинутый</td>
+            <td>Работа с каналами физики в Blueprint и анимация ключа зажигания в <code>ABP_StarterKey</code>.</td>
+        </tr>
+        <tr>
+            <td class="text-center"><strong>08</strong></td>
+            <td><strong><a href="./08_Vehicle_Interfaces.html">08. Справочник интерфейсов</a></strong></td>
+            <td>Справочный</td>
+            <td>Функции, параметры, события и структуры данных <code>VehicleInterface</code> и <code>VehiclePhysicsInterface</code>.</td>
+        </tr>
+        <tr>
+            <td class="text-center"><strong>09</strong></td>
+            <td><strong><a href="./09_Localization.html">09. Локализация автомобиля</a></strong></td>
+            <td>Опционально</td>
+            <td>Название и характеристики автомобиля на карточке отображаются на выбранном языке игры.</td>
+        </tr>
+        <tr>
+            <td class="text-center"><strong>10</strong></td>
+            <td><strong><a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Шпаргалка и финальная проверка</a></strong></td>
+            <td>Рекомендуется</td>
+            <td>Точные имена в коде, таблица <code>ControlBlock</code>, справочник родительских материалов и проверка мода перед публикацией в Steam Workshop.</td>
         </tr>
     </tbody>
 </table>
@@ -252,10 +280,9 @@ flowchart LR
     <li>Для создания и упаковки модов (включая запуск <code>build_mod_dlc.bat</code>) <strong>достаточно стандартной установки UE 5.8 из Epic Games Store</strong> — Visual Studio или сторонние SDK устанавливать не нужно.</li>
 </ul>
 </li>
-    <li><strong>Шаблонный проект <code>CCD2_VehicleKit</code></strong> — скачайте <strong><code>CCD2_VehicleKit.zip</code></strong> со страницы GitHub Releases <em>(или склонируйте с Git LFS)</em>:
+    <li><strong>Шаблонный проект <code>CCD2_VehicleKit</code></strong> — скачайте с GitHub:
 <ul>
-    <li><a href="https://github.com/Forward-Development/CCD2_VehicleKit/releases/latest" target="_blank" rel="noopener">https://github.com/Forward-Development/CCD2_VehicleKit/releases/latest</a></li>
-    <li><strong>Не используйте <code>Code → Download ZIP</code> и <code>Source code (zip)</code></strong> — в этих архивах нет бинарных файлов Git LFS (<code>.dll</code>, <code>.uasset</code>, <code>.umap</code>), из-за чего возникает ошибка <code>UnrealEditor.exe - Bad Image (0xc000012f)</code>.</li>
+    <li><a href="https://github.com/Forward-Development/CCD2_VehicleKit/tree/main" target="_blank" rel="noopener">https://github.com/Forward-Development/CCD2_VehicleKit/tree/main</a></li>
     <li>Распакуйте проект в папку с <strong>коротким путём на латинице и без пробелов</strong>, например <code>D:\Modding\CCD2_VehicleKit\</code>.</li>
 </ul>
 </li>
@@ -335,7 +362,7 @@ flowchart LR
         </tr>
         <tr>
             <td><strong>Virtual Texture (<code>VT</code>)</strong></td>
-            <td>Специальный формат потоковой загрузки текстур, обязательный для всех текстур вашего мода.</td>
+            <td>Специальный формат потоковой загрузки текстур, обязательный для всех 3D-текстур вашего мода <em>(кроме UI-текстур превью <code>BaseTexture</code>/<code>VehicleMask</code> для <code>MI_Mod_VehicleIcon</code>, где VT должен быть выключен)</em>.</td>
         </tr>
         <tr>
             <td><strong>Blueprint Class (<code>Actor</code>, <code>V_*</code>)</strong></td>
@@ -375,8 +402,7 @@ flowchart LR
 </div>
 <hr>
 <h2 id="4-структура-папки-мода-и-пример-ciebensvgruppe">4. Структура папки мода и пример <code>CieBensVGruppe</code></h2>
-<p>Все файлы вашего автомобиля должны лежать внутри одной папки:<br>
-<code>Plugins/Mods/Content/&lt;ИмяМода&gt;/</code> (в Проводнике Windows) или <code>Plugins/Mods Content/&lt;ИмяМода&gt;/</code> (в Content Browser UE).</p>
+<p>Для каждого автомобиля создайте отдельную папку прямо в <code>Plugins/Mods/Content/</code>. Храните в ней ассеты, файлы физики и звуковые банки мода. В Проводнике Windows это <code>Plugins/Mods/Content/&lt;ИмяМода&gt;/</code>, в Content Browser UE — <code>Plugins/Mods Content/&lt;ИмяМода&gt;/</code>.</p>
 <pre><code class="language-text">Plugins/Mods/Content/&lt;ИмяМода&gt;/
 ├── V_&lt;ИмяМода&gt;.uasset         ← Актор автомобиля (Blueprint Class)
 ├── DA_&lt;ИмяМода&gt;.uasset        ← Паспорт/спецификация авто (PDA_PrototypedVehicleSpecification)
@@ -397,10 +423,7 @@ flowchart LR
 </ul>
 <div class="alert alert-note">
     <div class="alert-title">Примечание (NOTE)</div>
-<p><strong>Не нужно удалять <code>CieBensVGruppe</code> перед сборкой мода!</strong><br>
-В папке <code>CieBensVGruppe</code> лежит специальный игнор-лейбл <strong><code>L_IGNORE</code></strong> — благодаря ему при упаковке вашего мода через <code>build_mod_dlc.bat</code> эталонный автомобиль <strong>не попадёт</strong> в итоговый <code>.pak</code>.<br>
-Однако если вы решили делать свой автомобиль <em>на базе <code>CieBensVGruppe</code></em> (редактируя или дублируя её), то помимо переименования папки и ключевых ассетов <strong>обязательно удалите файл <code>L_IGNORE</code></strong> из папки автомобиля — иначе ваш мод не попадёт в <code>.pak</code>!</p>
-
+<p><strong>Пример <code>CieBensVGruppe</code> можно оставить в проекте.</strong> За один запуск <code>build_mod_dlc.bat</code> упакует каждый мод в отдельный файл. Если рядом с примером вы создали <code>MyFirstCar</code>, в <code>Saved/DLC/Windows/</code> появятся <code>CieBensVGruppe.pak</code> и <code>MyFirstCar.pak</code>. Для проверки и публикации своего автомобиля используйте только <code>MyFirstCar.pak</code>.</p>
 </div>
 <hr>
 <p><strong>Следующий шаг:</strong> переходите к <strong><a href="./01_Minimal_Car_QuickStart.html">Модулю 1. Минимальный автомобиль (Быстрый старт)</a></strong>, чтобы собрать и запустить в игре свою первую машину.</p>

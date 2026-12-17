@@ -62,12 +62,13 @@
 </head>
 <body>
 <h1 id="module-4-mirrors--wipers">Module 4. Mirrors &amp; Wipers</h1>
-<p><strong>Navigation:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Minimal Car</a> | <a href="./02_Exterior_Lights_and_World.html">02. Exterior, Lights &amp; World</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Interior, Dashboard &amp; Cameras</a> | <strong>04. Mirrors &amp; Wipers</strong> | <a href="./05_Sounds_and_FMOD.html">05. Sounds &amp; FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Specs, Logic &amp; Reference</a></p>
+<p><strong>Navigation:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Minimal Car</a> | <a href="./02_Exterior_Lights_and_World.html">02. Exterior, Lights &amp; World</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Interior, Dashboard &amp; Cameras</a> | <strong>04. Mirrors &amp; Wipers</strong> | <a href="./05_Sounds_and_FMOD.html">05. Sounds &amp; FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Specifications &amp; Physics Tuning</a> | <a href="./07_Custom_Blueprint_Logic.html">07. Custom Blueprint Logic</a> | <a href="./08_Vehicle_Interfaces.html">08. Vehicle Interface Reference</a> | <a href="./09_Localization.html">09. Localization</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Cheat Sheet &amp; Final Checklist</a></p>
 <hr>
-<p>In this module, you will configure two key driving-simulator features:</p>
+<p>In this module, you will configure three key driving-simulator features:</p>
 <ol>
     <li><strong>Rear-view mirrors</strong> (left, right, and interior center) — rendered live via dedicated capture cameras.</li>
-    <li><strong>Windshield wipers</strong> (front and optional rear) — driven by skeletal animation.</li>
+    <li><strong>Windshield wipers</strong> (front and optional rear) — driven by skeletal animation and erasing raindrops from the glass.</li>
+    <li><strong>Windows with raindrops (<code>Window</code>)</strong> — windshield, rear, and side glass with raindrop simulation and wiper wiping.</li>
 </ol>
 <hr>
 <h2 id="1-rear-view-mirrors-mirror">1. Rear-View Mirrors (<code>Mirror</code>)</h2>
@@ -158,13 +159,19 @@
 </li>
     <li>Create a Material Instance from <strong><code>MI_Mod_Wipers</code></strong> (<code>Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/MI_Mod_Wipers</code>) and assign it to the <code>Skeletal Mesh</code>.</li>
 </ol>
-<div class="alert alert-note">
-    <div class="alert-title">Note</div>
-<p><strong>About wiper wiping-zone sockets (visible in <code>CieBensVGruppe</code>):</strong><br>
-If you inspect <code>SM_CieBensVGruppe_Wipers</code>, you will see sockets like <code>LeftUpper</code>, <code>LeftBottom</code>, <code>RightUpper</code>, <code>RightBottom</code> on the bones. <strong>Wiper sockets are currently NOT used in modded vehicles and do not need to be created</strong> (glass raindrop wiping is not yet enabled for mods).</p>
-
-</div>
-<h3 id="23-attaching-wipers-in-actor-v_modname">2.3. Attaching Wipers in Actor <code>V_&lt;ModName&gt;</code></h3>
+<h3 id="23-setting-up-wiping-zone-sockets-for-raindrop-wiping">2.3. Setting Up Wiping-Zone Sockets (for Raindrop Wiping)</h3>
+<p>To enable wipers to erase raindrops from the windshield or rear window, add two sockets per wiper blade on the <strong>wiper skeleton</strong> marking the upper and lower tips of the rubber blade:</p>
+<ol>
+    <li>Double-click your wiper <code>Skeletal Mesh</code> (or <code>Skeleton</code>).</li>
+    <li>In the <strong>Skeleton Tree</strong>, right-click the moving blade bone → <strong>Add Socket</strong> and create a pair of sockets for the upper and lower ends of the blade (e.g., <code>LeftUpper</code> and <code>LeftBottom</code>, <code>RightUpper</code> and <code>RightBottom</code> for front wipers; <code>Upper</code> and <code>Bottom</code> for the rear wiper — see <code>SM_CieBensVGruppe_Wipers</code> and <code>SM_CieBensVGruppe_RearWipers</code> as a working reference).</li>
+    <li>Position the sockets right at the tips of the rubber blade close to the glass and scrub the animation to verify both sockets sweep smoothly along the glass.
+<ul>
+    <li><em>Tip:</em> if a bone was imported with a non-unit scale (e.g., <code>100</code>), rely on the visual position in the <code>Skeletal Mesh</code> viewport — socket <code>Relative Location</code> offsets are scaled by the bone scale.</li>
+</ul>
+</li>
+    <li>Click <strong>Save</strong>.</li>
+</ol>
+<h3 id="24-attaching-wipers-in-actor-v_modname">2.4. Attaching Wipers in Actor <code>V_&lt;ModName&gt;</code></h3>
 <div class="alert alert-warning">
     <div class="alert-title">Warning</div>
 <p><strong>Watch the exact <code>ControlBlock</code> spelling:</strong><br>
@@ -189,11 +196,99 @@ In the game code, this block is spelled <strong><code>Wippers</code></strong> �
     <li><strong><code>Rear</code></strong> — for the rear wiper.</li>
 </ul>
 </li>
+    <li><em>(For raindrop wiping)</em> Add property <strong><code>WiperSockets</code></strong> of type <strong><code>Control Property String Array</code></strong> listing socket pairs in <strong><code>&lt;UpperSocket&gt;:&lt;BottomSocket&gt;</code></strong> format:
+<ul>
+    <li>Example for front wipers (2 blades): <code>LeftUpper:LeftBottom</code>, <code>RightUpper:RightBottom</code>.</li>
+    <li>Example for rear wiper (1 blade): <code>Upper:Bottom</code>.</li>
+    <li><em>(Without <code>WiperSockets</code>, wipers still animate visually but will not erase raindrops from the glass.)</em></li>
+</ul>
+</li>
 </ul>
 </li>
     <li>Make sure <code>FrontWindshieldWiper_Resistance &gt; 0</code> (and <code>BackWindshieldWiper_Resistance &gt; 0</code> if you have a rear wiper) is set in <code>[CarElectrics]</code> inside <code>Vehicle.ini</code>.</li>
     <li>Click <strong>Compile</strong> and <strong>Save</strong>.</li>
 </ol>
+<hr>
+<h2 id="3-windows-with-raindrops-window">3. Windows with Raindrops (<code>Window</code>)</h2>
+<p>In City Car Driving 2.0, raindrops and wiper trails are rendered on dedicated window meshes using a Niagara simulation and dynamic glass material.</p>
+<h3 id="31-preparing--importing-window-meshes">3.1. Preparing &amp; Importing Window Meshes</h3>
+<ol>
+    <li>For <strong>each</strong> window (windshield, rear, front/rear side windows), prepare a pair of separate meshes (as in <code>CieBensVGruppe</code> — <code>SM_CieBensVGruppe_Windshield*_Inner</code> and <code>*_Outter</code>):
+<ul>
+    <li><strong><code>Inner</code></strong> — interior glass layer (runs raindrop simulation and wiper wiping; visible from inside the cabin).</li>
+    <li><strong><code>Outter</code></strong> — exterior glass layer (exterior glass appearance and reflections; does not run raindrops and needs no <code>ControlBlock</code>).</li>
+</ul>
+</li>
+    <li><strong>Strict local axis orientation for <code>Inner</code> meshes</strong> (same as mirrors):
+<ul>
+    <li>The glass mesh must lie in the local <strong><code>XY</code></strong> plane with <strong><code>+Z</code> pointing outward</strong> (glass normal).</li>
+    <li>Tilt/placement on the car body is controlled via component transform in <code>V_&lt;ModName&gt;</code>, not baked into the mesh's local rotation.</li>
+</ul>
+</li>
+    <li><strong>Import &amp; material in UE:</strong>
+<ul>
+    <li>On import, set <strong><code>Import Collisions = False</code></strong>, <strong><code>Fallback Collision Type = None</code></strong>, <strong><code>Build Nanite = False</code></strong>, and disable <strong><code>Import Materials</code></strong>.</li>
+    <li>Assign a <code>Material Instance</code> inheriting from <strong><code>MI_Mod_Glass</code></strong> (<code>Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/MI_Mod_Glass</code>) — in-game, <code>MI_Mod_Glass</code> already inherits from the <code>M_CarWindowGlass</code> raindrop shader, so your tint, color (<code>BaseColor</code>, <code>ThinColor</code>), <code>Rough</code>, and <code>Specular_int</code> settings are preserved. <em>(If slot 0 is left empty, the game assigns the base <code>MI_Mod_Glass</code> as a fallback.)</em></li>
+</ul>
+</li>
+</ol>
+<h3 id="32-generating-uvs-in-ue-generate-uvs-by-vertex-positions">3.2. Generating UVs in UE (<code>Generate UVs by Vertex Positions</code>)</h3>
+<p>Run this action on <strong>every</strong> interior window <code>StaticMesh</code> (<strong><code>Inner</code></strong>):</p>
+<ol>
+    <li>In the <strong>Content Browser</strong>, select your interior window mesh assets (<code>*_Inner</code>) and <strong>Right-Click</strong>.</li>
+    <li>Choose:
+<p><strong><code>Scripted Asset Actions → UV → Generate UVs by Vertex Positions</code></strong></p>
+</li>
+    <li>The script automatically:
+<ul>
+    <li>generates planar <strong>UV channel 1</strong> from local vertex <code>XY</code> positions;</li>
+    <li>writes mesh bounds (<code>MinBound</code> / <code>MaxBound</code>) into <code>AssetMeshBoundData</code>;</li>
+    <li>enables <strong><code>Allow CPU Access</code></strong>;</li>
+    <li>disables automatic Lightmap UV generation on UV channel 1 (<code>Generate Lightmap UVs = False</code>, <code>LightMapCoordinateIndex = 0</code>) so UE does not overwrite UV1 during mesh build.</li>
+</ul>
+</li>
+    <li>Check the Output Log for any warnings about Nanite or <code>Z</code>-axis extent, and <strong>be sure to save all window meshes</strong> (<code>Ctrl + Shift + S</code>).</li>
+</ol>
+<h3 id="33-attaching-windows-in-actor-v_modname">3.3. Attaching Windows in Actor <code>V_&lt;ModName&gt;</code></h3>
+<ol>
+    <li>Add a <code>StaticMeshComponent</code> for each window's outer (<code>Outter</code>) and inner (<code>Inner</code>) glass with <strong><code>NoCollision</code></strong>, <strong><code>Receives Decals = False</code></strong>, and <strong><code>Scale = (1.0, 1.0, 1.0)</code></strong>.</li>
+    <li>Place the windows on the vehicle body (attaching <code>Inner</code> as a child of <code>Outter</code> with a slight inward <code>Z</code> offset works cleanly, as in <code>V_CieBensVGruppe</code>).</li>
+    <li>On <strong>each interior (<code>Inner</code>)</strong> window component, add <code>Asset User Data → Control Asset Data</code> → <strong><code>ControlBlock</code></strong> named <strong><code>Window</code></strong> <em>(outer <code>Outter</code> windows do not need a <code>Window</code> block)</em>:</li>
+</ol>
+<table>
+    <thead>
+        <tr>
+            <th>Property</th>
+            <th>Type</th>
+            <th class="text-center">Required</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong><code>WiperSide</code></strong></td>
+            <td><code>Control Property String</code></td>
+            <td class="text-center">Optional</td>
+            <td><strong><code>Front</code></strong> — binds the window to front wipers; <strong><code>Rear</code></strong> — binds to the rear wiper. If omitted, creates a standard side window without wipers.</td>
+        </tr>
+        <tr>
+            <td><strong><code>DropsPixelsPerCm</code></strong></td>
+            <td><code>Control Property Int</code></td>
+            <td class="text-center">Optional</td>
+            <td>Raindrop render-target resolution in pixels per centimeter (<code>1..100</code>). Defaults to <strong><code>10</code></strong> for <code>WiperSide = Front</code> and <strong><code>8</code></strong> for all other windows.</td>
+        </tr>
+    </tbody>
+</table>
+<p><em>(For a standard side window, an empty <code>Window</code> block with no properties is enough — the game automatically tags it <code>WindowInner</code> and attaches the raindrop simulation.)</em></p>
+<ol start="4">
+    <li>Click <strong>Compile</strong> and <strong>Save</strong>.</li>
+</ol>
+<div class="alert alert-tip">
+    <div class="alert-title">Tip</div>
+<p><strong>In-Game Reference:</strong><br>
+You can inspect a complete working setup of window meshes, <code>AssetMeshBoundData</code>, wiper sockets, and <code>WiperSockets</code> in <code>Plugins/Mods Content/CieBensVGruppe/V_CieBensVGruppe</code>. For raindrop audio on the windshield and roof, configure <code>SoundEvent</code> with <code>RainWindow</code> and <code>RainRoof</code> in Module 5.</p>
+
+</div>
 <hr>
 <p><strong>Next step:</strong> continue to <strong><a href="./05_Sounds_and_FMOD.html">Module 5. Vehicle Sounds &amp; FMOD Studio</a></strong> to customize your car's audio.</p>
 

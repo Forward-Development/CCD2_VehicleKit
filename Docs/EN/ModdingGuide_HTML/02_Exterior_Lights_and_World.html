@@ -62,7 +62,7 @@
 </head>
 <body>
 <h1 id="module-2-exterior-lights-suspension--world-interaction">Module 2. Exterior, Lights, Suspension &amp; World Interaction</h1>
-<p><strong>Navigation:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Minimal Car</a> | <strong>02. Exterior, Lights &amp; World</strong> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Interior, Dashboard &amp; Cameras</a> | <a href="./04_Mirrors_and_Wipers.html">04. Mirrors &amp; Wipers</a> | <a href="./05_Sounds_and_FMOD.html">05. Sounds &amp; FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Specs, Logic &amp; Reference</a></p>
+<p><strong>Navigation:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Minimal Car</a> | <strong>02. Exterior, Lights &amp; World</strong> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Interior, Dashboard &amp; Cameras</a> | <a href="./04_Mirrors_and_Wipers.html">04. Mirrors &amp; Wipers</a> | <a href="./05_Sounds_and_FMOD.html">05. Sounds &amp; FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Specifications &amp; Physics Tuning</a> | <a href="./07_Custom_Blueprint_Logic.html">07. Custom Blueprint Logic</a> | <a href="./08_Vehicle_Interfaces.html">08. Vehicle Interface Reference</a> | <a href="./09_Localization.html">09. Localization</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Cheat Sheet &amp; Final Checklist</a></p>
 <hr>
 <p>After completing <a href="./01_Minimal_Car_QuickStart.html">Module 1</a>, your vehicle already drives. In this module we polish the exterior and connect the car to the game world:</p>
 <ul>
@@ -120,6 +120,17 @@
 <h3 id="12-exterior-parent-materials">1.2. Exterior Parent Materials</h3>
 <h4 id="painted-body--mi_mod_carpaint">Painted Body — <code>MI_Mod_CarPaint</code></h4>
 <p>Controls the base paint color and finish, and supports a <code>Livery</code> texture with an alpha mask.</p>
+<div class="alert alert-note">
+    <div class="alert-title">Note</div>
+<p><strong>Automatic In-Game Repainting &amp; <code>ControlBlock</code> <code>CarPaint</code>:</strong><br>
+In-game, any material slot inheriting from <strong><code>MI_Mod_CarPaint</code></strong> on any <code>StaticMeshComponent</code> or <code>SkeletalMeshComponent</code> of your Actor is <strong>automatically registered as paintable</strong> (works for both menu <code>Color Presets</code> and the in-game paint shop).</p>
+<p>To override automatic discovery on a specific mesh component, attach an optional <strong><code>ControlBlock</code></strong> named <strong><code>CarPaint</code></strong> (<code>Asset User Data → Control Asset Data → Control Blocks</code>):</p>
+<ul>
+    <li><strong><code>Exclude</code></strong> (<code>Control Property Bool</code>): when <code>True</code>, excludes the entire component from painting.</li>
+    <li><strong><code>SlotNames</code></strong> (<code>Control Property String Array</code>): explicitly lists the <code>Material Slot Name</code>s on this mesh to paint (instead of auto-detecting <code>MI_Mod_CarPaint</code> slots).</li>
+</ul>
+
+</div>
 <figure class="doc-figure">
     <img src="./images/m2_mat_carpaint.png" alt="Material Instance parameters for MI_Mod_CarPaint" loading="lazy">
     <figcaption>Material Instance parameters for MI_Mod_CarPaint</figcaption>
@@ -141,8 +152,7 @@
 <div class="alert alert-note">
     <div class="alert-title">Note</div>
 <p><strong>About Glass (<code>Inner</code> / <code>Outer</code>) and Raindrops:</strong><br>
-Raindrops on windows are not yet implemented for modded vehicles, so there are currently no strict mesh-splitting rules for glass — simply assign <code>MI_Mod_Glass</code> to your glass meshes.<br>
-However, <strong>in future updates</strong> (when raindrop rendering and wiper clearing are enabled for mods), windows will need to be split into outer and inner meshes (<code>*_Outer</code> and <code>*_Inner</code>), as already demonstrated in <code>CieBensVGruppe/Meshes/</code>.</p>
+In-game, <code>MI_Mod_Glass</code> supports raindrop simulation and wiper wiping. To enable raindrops on your windows, split glass into outer and inner meshes (<code>*_Outter</code> and <code>*_Inner</code>, as in <code>CieBensVGruppe/Meshes/</code>) and configure the <code>*_Inner</code> windows following <strong><a href="./04_Mirrors_and_Wipers.html#3-windows-with-raindrops-window">Module 4 (Section 3. Windows with Raindrops)</a></strong>.</p>
 
 </div>
 <hr>
@@ -423,6 +433,11 @@ flowchart TD
     <img src="./images/m2_license_plate_uv.png" alt="Required UV layout for vehicle license plates" loading="lazy">
     <figcaption>Required UV layout for vehicle license plates</figcaption>
 </figure>
+<div class="alert alert-tip">
+    <div class="alert-title">Tip</div>
+<p><strong>Check the orientation of the UV layout!</strong> Make sure the license plate texture appears upright and is not mirrored. To check this, temporarily apply a test texture with text or numbers.</p>
+
+</div>
 <hr>
 <h2 id="5-game-world-interaction">5. Game World Interaction</h2>
 <p>These 3 components are optional for minimal driving, but essential for full integration with simulator features (gas stations, in-game triggers, rain).</p>
@@ -438,10 +453,22 @@ flowchart TD
     <figcaption>BoxCollision setup for LogicBox world interaction</figcaption>
 </figure>
 <h3 id="52-fuel-tank-fueltank">5.2. Fuel Tank (<code>FuelTank</code>)</h3>
-<p>Enables refueling at gas stations.</p>
+<p>To enable refueling at gas stations, specify the position of the fuel filler neck, the side of the vehicle with the fuel door, and the fuel tank capacity.</p>
 <ol>
-    <li>Add a <strong><code>SceneComponent</code></strong> (<code>+ Add → Scene</code>) attached to a parent with <strong>zero transforms relative to root</strong> (e.g., directly under <code>DefaultSceneRoot</code> or <code>Body</code>).</li>
-    <li>Add a <code>ControlBlock</code> named <strong><code>FuelTank</code></strong> (no properties needed — its presence alone enables the feature).</li>
+    <li>In the <code>V_&lt;ModName&gt;</code> Actor, add a <strong><code>SceneComponent</code></strong> (<code>+ Add → Scene</code>) and attach it to a parent with <strong>zero transforms relative to the root</strong> (e.g., directly under <code>DefaultSceneRoot</code> or <code>Body</code>).</li>
+    <li>Set the component’s <strong><code>Location</code></strong> to the position of the fuel filler neck on your vehicle.</li>
+    <li>The game uses the component’s <strong><code>Forward Vector</code></strong> (local <code>+X</code> axis) to determine which side of the vehicle the fuel door is on. Rotate the component so that its <code>+X</code> axis points outward from the body:
+<ul>
+    <li><strong>Fuel door on the left</strong> — <code>Rotation Z = -90°</code>.</li>
+    <li><strong>Fuel door on the right</strong> — <code>Rotation Z = 90°</code>.</li>
+</ul>
+</li>
+    <li>Add a <code>ControlBlock</code> named <strong><code>FuelTank</code></strong> to the component (no properties needed).</li>
+    <li>In the <code>[FuelTank]</code> section of your mod’s <strong><code>Vehicle.ini</code></strong> file, set the tank capacity in liters. For example, for a 70-liter tank:
+<pre><code class="language-ini">[FuelTank]
+Volume = 70
+</code></pre>
+</li>
 </ol>
 <h3 id="53-blocking-raindrops-inside-the-cabin-rainblocker">5.3. Blocking Raindrops Inside the Cabin (<code>RainBlocker</code>)</h3>
 <p>Prevents falling rain particles from passing through the roof into the interior:</p>

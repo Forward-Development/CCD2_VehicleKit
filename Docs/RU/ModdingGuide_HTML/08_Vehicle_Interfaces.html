@@ -1,0 +1,1008 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модуль 8. Справочник интерфейсов</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true });</script>
+    <style>
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2328;
+            background-color: #ffffff;
+        }
+        h1, h2, h3, h4 {
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+        h1 {
+            font-size: 2em;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid #d0d7de;
+        }
+        h2 {
+            font-size: 1.5em;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid #d0d7de;
+        }
+        h3 {
+            font-size: 1.25em;
+        }
+        hr {
+            height: 0.25em;
+            padding: 0;
+            margin: 24px 0;
+            background-color: #d0d7de;
+            border: 0;
+        }
+        a {
+            color: #0969da;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 16px 0;
+        }
+        th, td {
+            border: 1px solid #d0d7de;
+            padding: 8px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #f6f8fa;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f6f8fa;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-right {
+            text-align: right;
+        }
+        code {
+            background: #eff1f3;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 85%;
+        }
+        pre {
+            background: #f6f8fa;
+            padding: 14px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #d0d7de;
+        }
+        pre code {
+            background: transparent;
+            padding: 0;
+            font-size: 100%;
+        }
+        pre.mermaid {
+            background: #ffffff;
+            text-align: center;
+        }
+        .alert {
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-left: 4px solid;
+            border-radius: 6px;
+            background: #f6f8fa;
+        }
+        .alert-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .alert p:last-child, .alert ul:last-child, .alert ol:last-child {
+            margin-bottom: 0;
+        }
+        .alert-note {
+            border-left-color: #0969da;
+            background-color: #ddf4ff;
+        }
+        .alert-note .alert-title { color: #0969da; }
+        .alert-tip {
+            border-left-color: #1a7f37;
+            background-color: #dafbe1;
+        }
+        .alert-tip .alert-title { color: #1a7f37; }
+        .alert-important {
+            border-left-color: #8250df;
+            background-color: #fbefff;
+        }
+        .alert-important .alert-title { color: #8250df; }
+        .alert-warning {
+            border-left-color: #9a6700;
+            background-color: #fff8c5;
+        }
+        .alert-warning .alert-title { color: #9a6700; }
+        .alert-caution {
+            border-left-color: #cf222e;
+            background-color: #ffebe9;
+        }
+        .alert-caution .alert-title { color: #cf222e; }
+        ul.checklist {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        ul.checklist li {
+            margin-bottom: 8px;
+        }
+        ul.checklist input[type="checkbox"] {
+            margin-right: 8px;
+        }
+        figure.doc-figure {
+            margin: 16px 0;
+            padding: 10px;
+            background: #f6f8fa;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            text-align: center;
+        }
+        figure.doc-figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+        figure.doc-figure figcaption {
+            margin-top: 8px;
+            font-size: 0.9em;
+            color: #57606a;
+        }
+        body { overflow-wrap: anywhere; }
+        @media (max-width: 760px) {
+            body { padding: 14px; }
+            table { display: block; overflow-x: auto; overflow-wrap: normal; }
+        }
+    </style>
+</head>
+<body>
+<h1 id="модуль-8-справочник-интерфейсов">Модуль 8. Справочник интерфейсов</h1>
+<p><strong>Навигация:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Минимальный автомобиль</a> | <a href="./02_Exterior_Lights_and_World.html">02. Экстерьер, свет и мир</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <a href="./04_Mirrors_and_Wipers.html">04. Зеркала и дворники</a> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Спецификации и настройка физики</a> | <a href="./07_Custom_Blueprint_Logic.html">07. Пользовательская логика</a> | <strong>08. Справочник интерфейсов</strong> | <a href="./09_Localization.html">09. Локализация</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Шпаргалка и финальная проверка</a></p>
+<hr>
+<p>Оба интерфейса доступны на Pawn автомобиля игрока. Как получить Pawn из компонента и обработать изменение <code>Ignition</code>, показано в <a href="./07_Custom_Blueprint_Logic.html">Модуле 7</a>.</p>
+<p><strong><a href="#1-справочник-vehicleinterface">1. Справочник VehicleInterface</a></strong> — автомобиль, инициализация физики и присоединённые транспортные средства.</p>
+<p><strong><a href="#2-справочник-vehiclephysicsinterface">2. Справочник VehiclePhysicsInterface</a></strong> — детали, колёса, каналы физики, состояния и столкновения.</p>
+<hr>
+<h2 id="1-справочник-vehicleinterface">1. Справочник VehicleInterface</h2>
+<p>В таблицах приведены названия нод Blueprint. В заголовочном файле <code>VehicleInterface.h</code> интерфейс объявлен как <code>UVehicleInterface</code>, а его функции — в <code>IVehicleInterface</code>.</p>
+<ul>
+    <li><a href="#11-основные-функции">1.1. Основные функции</a></li>
+    <li><a href="#12-инициализация-физики">1.2. Инициализация физики</a></li>
+    <li><a href="#13-присоединённые-транспортные-средства">1.3. Присоединённые транспортные средства</a></li>
+</ul>
+<h3 id="11-основные-функции">1.1. Основные функции</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Get Actor</code></td>
+            <td>—</td>
+            <td><code>Actor</code></td>
+            <td>Возвращает Актор автомобиля.</td>
+        </tr>
+        <tr>
+            <td><code>Get Root Mesh</code></td>
+            <td>—</td>
+            <td><code>Mesh Component</code></td>
+            <td>Возвращает основной меш автомобиля.</td>
+        </tr>
+        <tr>
+            <td><code>Get Transform</code></td>
+            <td>—</td>
+            <td><code>Transform</code></td>
+            <td>Возвращает положение, вращение и масштаб автомобиля.</td>
+        </tr>
+        <tr>
+            <td><code>Get Physics</code></td>
+            <td>—</td>
+            <td><code>Vehicle Physics Interface</code></td>
+            <td>Возвращает интерфейс физики автомобиля.</td>
+        </tr>
+        <tr>
+            <td><code>Has Valid Physics</code></td>
+            <td>—</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет готовность физической модели.</td>
+        </tr>
+        <tr>
+            <td><code>Is Ghost</code></td>
+            <td>—</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет, находится ли автомобиль в режиме призрака (Ghost).</td>
+        </tr>
+    </tbody>
+</table>
+<h3 id="12-инициализация-физики">1.2. Инициализация физики</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Subscribe on Physics Initialized</code></td>
+            <td><code>Event</code> (FOnPhysicsInitializedAction)</td>
+            <td>—</td>
+            <td>Вызывает обработчик при инициализации физики.</td>
+        </tr>
+        <tr>
+            <td><code>Unsubscribe on Physics Initialized</code></td>
+            <td><code>Event</code> (FOnPhysicsInitializedAction)</td>
+            <td>—</td>
+            <td>Отменяет подписку на инициализацию физики.</td>
+        </tr>
+    </tbody>
+</table>
+<p>Если <strong>Has Valid Physics</strong> возвращает <code>True</code>, физика уже доступна. В противном случае можно подписаться на инициализацию. Делегат <code>FOnPhysicsInitializedAction</code> передаёт параметр <code>Physics</code> типа <code>Vehicle Physics Interface</code>.</p>
+<h3 id="13-присоединённые-транспортные-средства">1.3. Присоединённые транспортные средства</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Get Master</code></td>
+            <td>—</td>
+            <td><code>Vehicle Interface</code></td>
+            <td>Возвращает ведущее транспортное средство.</td>
+        </tr>
+        <tr>
+            <td><code>Get Attachments</code></td>
+            <td>—</td>
+            <td><code>Vehicle Interface[]</code></td>
+            <td>Возвращает массив присоединённых транспортных средств.</td>
+        </tr>
+        <tr>
+            <td><code>Attach</code></td>
+            <td><code>Attachment</code> (Vehicle Interface), <code>Config Name</code> (String)</td>
+            <td>—</td>
+            <td>Присоединяет транспортное средство по указанной конфигурации.</td>
+        </tr>
+        <tr>
+            <td><code>Detach</code></td>
+            <td><code>Attachment</code> (Vehicle Interface)</td>
+            <td>—</td>
+            <td>Отсоединяет указанное транспортное средство.</td>
+        </tr>
+        <tr>
+            <td><code>Subscribe on Attach</code></td>
+            <td><code>On Attach Action</code> (FOnAttachSignature)</td>
+            <td>—</td>
+            <td>Подписывается на присоединение.</td>
+        </tr>
+        <tr>
+            <td><code>Unsubscribe on Attach</code></td>
+            <td><code>On Attach Action</code> (FOnAttachSignature)</td>
+            <td>—</td>
+            <td>Отменяет подписку на присоединение.</td>
+        </tr>
+        <tr>
+            <td><code>Subscribe on Detach</code></td>
+            <td><code>On Attach Action</code> (FOnAttachSignature)</td>
+            <td>—</td>
+            <td>Подписывается на отсоединение.</td>
+        </tr>
+        <tr>
+            <td><code>Unsubscribe on Detach</code></td>
+            <td><code>On Attach Action</code> (FOnAttachSignature)</td>
+            <td>—</td>
+            <td>Отменяет подписку на отсоединение.</td>
+        </tr>
+    </tbody>
+</table>
+<div class="alert alert-note">
+    <div class="alert-title">Примечание (NOTE)</div>
+<p>Оба события вызываются только на ведущем транспортном средстве. Делегат <code>FOnAttachSignature</code> передаёт две ссылки типа <code>Vehicle Interface</code>. <code>Master</code> — ведущее транспортное средство, <code>Slave</code> — присоединяемое или отсоединяемое.</p>
+</div>
+<hr>
+<h2 id="2-справочник-vehiclephysicsinterface">2. Справочник VehiclePhysicsInterface</h2>
+<p>В <code>VehiclePhysicsInterface.h</code> объявлены интерфейс <code>UVehiclePhysicsInterface</code>, его функции в <code>IVehiclePhysicsInterface</code> и две структуры данных.</p>
+<ul>
+    <li><a href="#21-общая-информация">2.1. Общая информация</a></li>
+    <li><a href="#22-детали-автомобиля-details">2.2. Детали автомобиля (Details)</a></li>
+    <li><a href="#23-физические-параметры-деталей">2.3. Физические параметры деталей</a></li>
+    <li><a href="#24-колёса-автомобиля">2.4. Колёса автомобиля</a></li>
+    <li><a href="#25-входные-каналы-input">2.5. Входные каналы (Input)</a></li>
+    <li><a href="#26-подписка-на-изменение-входных-каналов">2.6. Подписка на изменение входных каналов</a></li>
+    <li><a href="#27-выходные-каналы-output">2.7. Выходные каналы (Output)</a></li>
+    <li><a href="#28-состояния-компонентов-state">2.8. Состояния компонентов (State)</a></li>
+    <li><a href="#29-столкновения-автомобиля">2.9. Столкновения автомобиля</a></li>
+</ul>
+<h3 id="21-общая-информация">2.1. Общая информация</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Get Vehicle</code></td>
+            <td>—</td>
+            <td><code>Vehicle Interface</code></td>
+            <td>Возвращает интерфейс автомобиля, которому принадлежит физическая модель.</td>
+        </tr>
+        <tr>
+            <td><code>Get Options</code></td>
+            <td>—</td>
+            <td><code>Map&lt;String, String&gt;</code></td>
+            <td>Возвращает пары «имя — значение» опций, использованных при создании физической модели.</td>
+        </tr>
+        <tr>
+            <td><code>Is Simulation Started</code></td>
+            <td>—</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет, запущена ли симуляция.</td>
+        </tr>
+        <tr>
+            <td><code>Is Frozen</code></td>
+            <td>—</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет, заморожена ли симуляция.</td>
+        </tr>
+    </tbody>
+</table>
+<p><strong>VehicleLib</strong> · <a href="../VehicleLib_HTML/01_Architecture_and_Config.html#22-система-комплектаций-optionsxml-и-переопределение-секций-в-vehicleini">Комплектации и options.xml</a></p>
+<h3 id="22-детали-автомобиля-details">2.2. Детали автомобиля (Details)</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Get Detail Count</code></td>
+            <td>—</td>
+            <td><code>Integer</code></td>
+            <td>Количество деталей автомобиля.</td>
+        </tr>
+        <tr>
+            <td><code>Get Detail Index</code></td>
+            <td><code>Detail Name</code> (Name)</td>
+            <td><code>Integer</code></td>
+            <td>Находит деталь по имени. Возвращает <code>-1</code>, если имя не найдено.</td>
+        </tr>
+        <tr>
+            <td><code>Get Detail Name</code></td>
+            <td><code>Detail Index</code> (Integer)</td>
+            <td><code>Name</code></td>
+            <td>Возвращает имя детали по индексу.</td>
+        </tr>
+        <tr>
+            <td><code>Get Root Detail Index</code></td>
+            <td>—</td>
+            <td><code>Integer</code></td>
+            <td>Индекс корневой физической детали.</td>
+        </tr>
+        <tr>
+            <td><code>Is Detail Physical</code></td>
+            <td><code>Detail Index</code> (Integer)</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет, представлена ли деталь в физической симуляции.</td>
+        </tr>
+        <tr>
+            <td><code>Get Detail Transform</code></td>
+            <td><code>Detail Index</code> (Integer)</td>
+            <td><code>Transform</code></td>
+            <td>Трансформация детали в мировых координатах.</td>
+        </tr>
+        <tr>
+            <td><code>Get Detail Local Bounds</code></td>
+            <td><code>Detail Index</code> (Integer)</td>
+            <td><code>Box Sphere Bounds</code></td>
+            <td>Границы детали в локальных координатах.</td>
+        </tr>
+        <tr>
+            <td><code>Get Detail Mesh</code></td>
+            <td><code>Detail Index</code> (Integer)</td>
+            <td><code>Mesh Component</code></td>
+            <td>Компонент меша указанной детали.</td>
+        </tr>
+    </tbody>
+</table>
+<div class="alert alert-tip">
+    <div class="alert-title">Совет (TIP)</div>
+<p>Если вы регулярно обращаетесь к одной детали, найдите её через <strong>Get Detail Index</strong> один раз и сохраните индекс. Перед использованием убедитесь, что результат отличается от <code>-1</code>.</p>
+</div>
+<h3 id="23-физические-параметры-деталей">2.3. Физические параметры деталей</h3>
+<p>Эти функции доступны для физических деталей. Проверьте индекс через <strong>Is Detail Physical</strong>. В параметрах <code>Detail</code> и <code>Detail Index</code> указывается индекс детали.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Get Detail Mass</code></td>
+            <td><code>Detail Index</code> (Integer)</td>
+            <td><code>Double</code></td>
+            <td>Масса детали в килограммах.</td>
+        </tr>
+        <tr>
+            <td><code>Get Detail Com</code></td>
+            <td><code>Detail Index</code> (Integer)</td>
+            <td><code>Vector</code></td>
+            <td>Положение центра масс в мировых координатах.</td>
+        </tr>
+        <tr>
+            <td><code>Get Detail Com Offset</code></td>
+            <td><code>Detail Index</code> (Integer)</td>
+            <td><code>Vector</code></td>
+            <td>Смещение центра масс в локальных координатах.</td>
+        </tr>
+        <tr>
+            <td><code>Set Detail Com Offset</code></td>
+            <td><code>Offset</code> (Vector), <code>Detail Index</code> (Integer)</td>
+            <td>—</td>
+            <td>Задаёт локальное смещение центра масс.</td>
+        </tr>
+        <tr>
+            <td><code>Get Detail Linear Velocity</code></td>
+            <td><code>Detail Index</code> (Integer)</td>
+            <td><code>Vector</code></td>
+            <td>Линейная скорость центра масс в мировых координатах, см/с.</td>
+        </tr>
+        <tr>
+            <td><code>Set Detail Linear Velocity</code></td>
+            <td><code>Velocity</code> (Vector), <code>Detail</code> (Integer)</td>
+            <td>—</td>
+            <td>Задаёт линейную скорость центра масс в мировых координатах, см/с.</td>
+        </tr>
+        <tr>
+            <td><code>Get Detail Angular Velocity</code></td>
+            <td><code>Detail Index</code> (Integer)</td>
+            <td><code>Vector</code></td>
+            <td>Угловая скорость вокруг центра масс в мировых координатах, рад/с.</td>
+        </tr>
+        <tr>
+            <td><code>Set Detail Angular Velocity</code></td>
+            <td><code>Velocity</code> (Vector), <code>Detail</code> (Integer)</td>
+            <td>—</td>
+            <td>Задаёт угловую скорость в мировых координатах, рад/с.</td>
+        </tr>
+    </tbody>
+</table>
+<div class="alert alert-note">
+    <div class="alert-title">Примечание (NOTE)</div>
+<p><strong>Get Detail Linear Velocity</strong> возвращает вектор в см/с. Выходной канал <code>Speed</code> возвращает скорость автомобиля в м/с.</p>
+</div>
+<h3 id="24-колёса-автомобиля">2.4. Колёса автомобиля</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Get Wheel Count</code></td>
+            <td>—</td>
+            <td><code>Integer</code></td>
+            <td>Количество колёс автомобиля.</td>
+        </tr>
+        <tr>
+            <td><code>Get Wheel Contact</code></td>
+            <td><code>Wheel Index</code> (Integer)</td>
+            <td><code>Wheel Contact</code></td>
+            <td>Данные о контакте колеса с поверхностью.</td>
+        </tr>
+        <tr>
+            <td><code>Get Wheel Transform</code></td>
+            <td><code>Wheel Index</code> (Integer)</td>
+            <td><code>Transform</code></td>
+            <td>Мировая трансформация колеса с учётом системы координат Unreal Engine.</td>
+        </tr>
+        <tr>
+            <td><code>Get Wheel Radius</code></td>
+            <td><code>Wheel Index</code> (Integer)</td>
+            <td><code>Double</code></td>
+            <td>Радиус колеса.</td>
+        </tr>
+        <tr>
+            <td><code>Get Wheel Width</code></td>
+            <td><code>Wheel Index</code> (Integer)</td>
+            <td><code>Double</code></td>
+            <td>Ширина колеса.</td>
+        </tr>
+        <tr>
+            <td><code>Get Wheel Detail Index</code></td>
+            <td><code>Wheel Index</code> (Integer)</td>
+            <td><code>Integer</code></td>
+            <td>Индекс детали, связанной с колесом.</td>
+        </tr>
+    </tbody>
+</table>
+<p><strong>VehicleLib</strong> · <a href="../VehicleLib_HTML/05_Components_Chassis_and_Subsystems.html#1-подвеска-и-рулевое-управление">Подвеска и рулевое управление</a></p>
+<h4 id="структура-wheel-contact-fwheelcontact">Структура Wheel Contact (<code>FWheelContact</code>)</h4>
+<p>Для просмотра полей результата <strong>Get Wheel Contact</strong> используйте <strong>Break Wheel Contact</strong> или <strong>Split Struct Pin</strong>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Поле</th>
+            <th>Тип</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Has Contact</code></td>
+            <td><code>Boolean</code></td>
+            <td>Есть ли контакт с поверхностью.</td>
+        </tr>
+        <tr>
+            <td><code>Position</code></td>
+            <td><code>Vector</code></td>
+            <td>Положение точки контакта.</td>
+        </tr>
+        <tr>
+            <td><code>Rotation</code></td>
+            <td><code>Rotator</code></td>
+            <td>Ориентация плоскости контакта. Ось <code>X</code> направлена вперёд, <code>Z</code> — вверх по подвеске.</td>
+        </tr>
+        <tr>
+            <td><code>Material</code></td>
+            <td><code>Physical Material</code></td>
+            <td>Физический материал поверхности.</td>
+        </tr>
+        <tr>
+            <td><code>Force</code></td>
+            <td><code>Vector</code></td>
+            <td>Сила, передаваемая колесом на подвеску, в локальных координатах колеса.</td>
+        </tr>
+        <tr>
+            <td><code>Torque</code></td>
+            <td><code>Vector</code></td>
+            <td>Момент, передаваемый колесом на подвеску, в локальных координатах колеса.</td>
+        </tr>
+        <tr>
+            <td><code>Slip Velocity</code></td>
+            <td><code>Vector</code></td>
+            <td>Скорость скольжения. <code>X</code> — продольная, <code>Y</code> — поперечная составляющая, <code>Z = 0</code>.</td>
+        </tr>
+        <tr>
+            <td><code>Burnout Power</code></td>
+            <td><code>Vector</code></td>
+            <td>Вектор скольжения в плоскости контакта. Длина соответствует энергии, выделяемой за секунду.</td>
+        </tr>
+        <tr>
+            <td><code>Contact Patch Area</code></td>
+            <td><code>Double</code></td>
+            <td>Текущая площадь пятна контакта.</td>
+        </tr>
+    </tbody>
+</table>
+<div class="alert alert-tip">
+    <div class="alert-title">Совет (TIP)</div>
+<p>Перед обработкой данных проверьте <code>Has Contact</code>. По <code>Material</code> и <code>Slip Velocity</code> можно подобрать эффект для конкретного покрытия и интенсивности скольжения.</p>
+</div>
+<h3 id="25-входные-каналы-input">2.5. Входные каналы (Input)</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Get Input Bool</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Boolean</code></td>
+            <td>Читает логическое значение входа.</td>
+        </tr>
+        <tr>
+            <td><code>Get Input Int</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Integer</code></td>
+            <td>Читает целочисленное значение входа.</td>
+        </tr>
+        <tr>
+            <td><code>Get Input Double</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Double</code></td>
+            <td>Читает вещественное значение входа.</td>
+        </tr>
+        <tr>
+            <td><code>Set Input Bool</code></td>
+            <td><code>Name</code> (String), <code>Input</code> (Boolean)</td>
+            <td>—</td>
+            <td>Задаёт логическое значение входа.</td>
+        </tr>
+        <tr>
+            <td><code>Set Input Int</code></td>
+            <td><code>Name</code> (String), <code>Input</code> (Integer)</td>
+            <td>—</td>
+            <td>Задаёт целочисленное значение входа.</td>
+        </tr>
+        <tr>
+            <td><code>Set Input Double</code></td>
+            <td><code>Name</code> (String), <code>Input</code> (Double)</td>
+            <td>—</td>
+            <td>Задаёт вещественное значение входа.</td>
+        </tr>
+        <tr>
+            <td><code>Has Input</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет наличие канала любого типа.</td>
+        </tr>
+        <tr>
+            <td><code>Has Input Bool</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет наличие входа типа Boolean.</td>
+        </tr>
+        <tr>
+            <td><code>Has Input Int</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет наличие входа типа Integer.</td>
+        </tr>
+        <tr>
+            <td><code>Has Input Double</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет наличие входа типа Real.</td>
+        </tr>
+    </tbody>
+</table>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Name</th>
+            <th>Значение</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Get Input Int</code></td>
+            <td><code>Ignition</code></td>
+            <td>Положение ключа зажигания</td>
+        </tr>
+        <tr>
+            <td><code>Get Input Double</code></td>
+            <td><code>Accelerator</code></td>
+            <td>Положение педали газа</td>
+        </tr>
+        <tr>
+            <td><code>Get Input Double</code></td>
+            <td><code>Brake</code></td>
+            <td>Положение педали тормоза</td>
+        </tr>
+        <tr>
+            <td><code>Get Input Double</code></td>
+            <td><code>Steering</code></td>
+            <td>Положение рулевого управления</td>
+        </tr>
+    </tbody>
+</table>
+<p><strong>VehicleLib</strong> · <a href="../VehicleLib_HTML/02_Named_IO_and_States.html#21-входные-каналы-inputelements-и-inputprocessors--один-вход-на-строку">Входные каналы</a></p>
+<h3 id="26-подписка-на-изменение-входных-каналов">2.6. Подписка на изменение входных каналов</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Subscribe on Input Bool</code></td>
+            <td><code>Name</code> (String), <code>Event</code> (FOnInputBoolChange)</td>
+            <td>—</td>
+            <td>Подписывается на изменение входа типа Boolean.</td>
+        </tr>
+        <tr>
+            <td><code>Subscribe on Input Int</code></td>
+            <td><code>Name</code> (String), <code>Event</code> (FOnInputIntChange)</td>
+            <td>—</td>
+            <td>Подписывается на изменение входа типа Integer.</td>
+        </tr>
+        <tr>
+            <td><code>Subscribe on Input Double</code></td>
+            <td><code>Name</code> (String), <code>Event</code> (FOnInputDoubleChange)</td>
+            <td>—</td>
+            <td>Подписывается на изменение входа типа Real.</td>
+        </tr>
+        <tr>
+            <td><code>Unsubscribe on Input Bool</code></td>
+            <td><code>Name</code> (String), <code>Event</code> (FOnInputBoolChange)</td>
+            <td>—</td>
+            <td>Отменяет подписку на вход типа Boolean.</td>
+        </tr>
+        <tr>
+            <td><code>Unsubscribe on Input Int</code></td>
+            <td><code>Name</code> (String), <code>Event</code> (FOnInputIntChange)</td>
+            <td>—</td>
+            <td>Отменяет подписку на вход типа Integer.</td>
+        </tr>
+        <tr>
+            <td><code>Unsubscribe on Input Double</code></td>
+            <td><code>Name</code> (String), <code>Event</code> (FOnInputDoubleChange)</td>
+            <td>—</td>
+            <td>Отменяет подписку на вход типа Real.</td>
+        </tr>
+    </tbody>
+</table>
+<p>Каждый обработчик получает <code>Vehicle</code> типа <code>Vehicle Interface</code>, предыдущее значение <code>Prev</code> и новое значение <code>Curr</code>. Тип обоих значений определяется делегатом. Для отмены подписки передайте то же имя канала и тот же обработчик.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Делегат</th>
+            <th>Prev / Curr</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>FOnInputBoolChange</code></td>
+            <td><code>Boolean</code></td>
+        </tr>
+        <tr>
+            <td><code>FOnInputIntChange</code></td>
+            <td><code>Integer</code></td>
+        </tr>
+        <tr>
+            <td><code>FOnInputDoubleChange</code></td>
+            <td><code>Double</code></td>
+        </tr>
+    </tbody>
+</table>
+<h3 id="27-выходные-каналы-output">2.7. Выходные каналы (Output)</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Get Output Bool</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Boolean</code></td>
+            <td>Читает логическое значение выхода.</td>
+        </tr>
+        <tr>
+            <td><code>Get Output Int</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Integer</code></td>
+            <td>Читает целочисленное значение выхода.</td>
+        </tr>
+        <tr>
+            <td><code>Get Output Double</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Double</code></td>
+            <td>Читает вещественное значение выхода.</td>
+        </tr>
+        <tr>
+            <td><code>Has Output</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет наличие канала любого типа.</td>
+        </tr>
+        <tr>
+            <td><code>Has Output Bool</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет наличие выхода типа Boolean.</td>
+        </tr>
+        <tr>
+            <td><code>Has Output Int</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет наличие выхода типа Integer.</td>
+        </tr>
+        <tr>
+            <td><code>Has Output Double</code></td>
+            <td><code>Name</code> (String)</td>
+            <td><code>Boolean</code></td>
+            <td>Проверяет наличие выхода типа Real.</td>
+        </tr>
+    </tbody>
+</table>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Name</th>
+            <th>Значение</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Get Output Double</code></td>
+            <td><code>Speed</code></td>
+            <td>Скорость автомобиля, м/с</td>
+        </tr>
+        <tr>
+            <td><code>Get Output Double</code></td>
+            <td><code>RPM</code></td>
+            <td>Обороты двигателя, об/мин</td>
+        </tr>
+        <tr>
+            <td><code>Get Output Double</code></td>
+            <td><code>Voltage</code></td>
+            <td>Напряжение в цепи зажигания, В</td>
+        </tr>
+    </tbody>
+</table>
+<div class="alert alert-note">
+    <div class="alert-title">Примечание (NOTE)</div>
+<p>Чтобы получить скорость в км/ч, умножьте <code>Speed</code> на <code>3.6</code>. Чтение выходов присоединённых транспортных средств пока не поддерживается.</p>
+</div>
+<p><strong>VehicleLib</strong> · <a href="../VehicleLib_HTML/02_Named_IO_and_States.html#23-выходные-каналы-outputelements--один-выход-на-строку">Выходные каналы</a></p>
+<h3 id="28-состояния-компонентов-state">2.8. Состояния компонентов (State)</h3>
+<p>Доступные состояния задаются в секции <code>&lt;StateElements&gt;</code> XML-схемы. В <code>Name</code> укажите имя состояния, а в <code>State</code> — новое значение.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Set State Bool</code></td>
+            <td><code>Name</code> (String), <code>State</code> (Boolean)</td>
+            <td>—</td>
+            <td>Задаёт логическое значение состояния.</td>
+        </tr>
+        <tr>
+            <td><code>Set State Int</code></td>
+            <td><code>Name</code> (String), <code>State</code> (Integer)</td>
+            <td>—</td>
+            <td>Задаёт целочисленное значение состояния.</td>
+        </tr>
+        <tr>
+            <td><code>Set State Double</code></td>
+            <td><code>Name</code> (String), <code>State</code> (Double)</td>
+            <td>—</td>
+            <td>Задаёт вещественное значение состояния.</td>
+        </tr>
+    </tbody>
+</table>
+<p><strong>VehicleLib</strong> · <a href="../VehicleLib_HTML/02_Named_IO_and_States.html#22-канал-состояний-stateelements--одно-состояние-на-строку">Состояния</a></p>
+<h3 id="29-столкновения-автомобиля">2.9. Столкновения автомобиля</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Функция</th>
+            <th>Параметры</th>
+            <th>Результат</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Get Collisions</code></td>
+            <td>—</td>
+            <td><code>Collisions → Vehicle Collision Info[]</code></td>
+            <td>Записывает текущие столкновения в выходной массив <code>Collisions</code>.</td>
+        </tr>
+        <tr>
+            <td><code>Subscribe on Collision</code></td>
+            <td><code>Event</code> (FOnVehicleCollision)</td>
+            <td>—</td>
+            <td>Подписывается на столкновения автомобиля.</td>
+        </tr>
+        <tr>
+            <td><code>Unsubscribe on Collision</code></td>
+            <td><code>Event</code> (FOnVehicleCollision)</td>
+            <td>—</td>
+            <td>Отменяет подписку на столкновения.</td>
+        </tr>
+    </tbody>
+</table>
+<p>Делегат <code>FOnVehicleCollision</code> передаёт автомобиль <code>Vehicle</code> типа <code>Vehicle Interface</code> и данные столкновения <code>Info</code> типа <code>Vehicle Collision Info</code>.</p>
+<h4 id="структура-vehicle-collision-info-fvehiclecollisioninfo">Структура Vehicle Collision Info (<code>FVehicleCollisionInfo</code>)</h4>
+<table>
+    <thead>
+        <tr>
+            <th>Поле</th>
+            <th>Тип</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Location</code></td>
+            <td><code>Vector</code></td>
+            <td>Точка столкновения в мировых координатах.</td>
+        </tr>
+        <tr>
+            <td><code>Normal</code></td>
+            <td><code>Vector</code></td>
+            <td>Нормаль поверхности в точке столкновения.</td>
+        </tr>
+        <tr>
+            <td><code>Accumulated Impulse</code></td>
+            <td><code>Vector</code></td>
+            <td>Накопленный импульс с учётом нормальной составляющей и трения.</td>
+        </tr>
+        <tr>
+            <td><code>Contact Delta Velocity</code></td>
+            <td><code>Vector</code></td>
+            <td>Разность скоростей контактирующих точек.</td>
+        </tr>
+        <tr>
+            <td><code>Penetration Depth</code></td>
+            <td><code>Double</code></td>
+            <td>Глубина проникновения при контакте.</td>
+        </tr>
+        <tr>
+            <td><code>Self Component</code></td>
+            <td><code>Primitive Component</code></td>
+            <td>Компонент автомобиля, принявший удар.</td>
+        </tr>
+        <tr>
+            <td><code>Other Component</code></td>
+            <td><code>Primitive Component</code></td>
+            <td>Компонент, с которым столкнулся автомобиль.</td>
+        </tr>
+    </tbody>
+</table>
+<div class="alert alert-tip">
+    <div class="alert-title">Совет (TIP)</div>
+<p>Для эффекта удара используйте <code>Location</code> как точку появления эффекта, а <code>Normal</code> — для его ориентации. По <code>Self Component</code> можно определить, какая часть автомобиля участвовала в столкновении.</p>
+</div>
+<hr>
+<p>Перейдите к <strong><a href="./09_Localization.html">Модулю 9. Локализация автомобиля</a></strong>, чтобы перевести название и характеристики автомобиля для карточки в меню.</p>
+
+</body>
+</html>

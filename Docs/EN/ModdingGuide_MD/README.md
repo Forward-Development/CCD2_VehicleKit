@@ -1,6 +1,6 @@
 # Vehicle Modding Guide for City Car Driving 2.0
 
-**Navigation:** **README** | [01. Minimal Car](./01_Minimal_Car_QuickStart.md) | [02. Exterior, Lights & World](./02_Exterior_Lights_and_World.md) | [03. Interior, Dashboard & Cameras](./03_Interior_Dashboard_Cameras_Seats.md) | [04. Mirrors & Wipers](./04_Mirrors_and_Wipers.md) | [05. Sounds & FMOD](./05_Sounds_and_FMOD.md) | [06. Specs, Logic & Reference](./06_Advanced_Specs_Logic_and_Reference.md)
+**Navigation:** **README** | [01. Minimal Car](./01_Minimal_Car_QuickStart.md) | [02. Exterior, Lights & World](./02_Exterior_Lights_and_World.md) | [03. Interior, Dashboard & Cameras](./03_Interior_Dashboard_Cameras_Seats.md) | [04. Mirrors & Wipers](./04_Mirrors_and_Wipers.md) | [05. Sounds & FMOD](./05_Sounds_and_FMOD.md) | [06. Specifications & Physics Tuning](./06_Advanced_Specs_Logic_and_Reference.md) | [07. Custom Blueprint Logic](./07_Custom_Blueprint_Logic.md) | [08. Vehicle Interface Reference](./08_Vehicle_Interfaces.md) | [09. Localization](./09_Localization.md) | [10. Cheat Sheet & Final Checklist](./10_Cheat_Sheet_and_Final_Checklist.md)
 
 ---
 
@@ -19,7 +19,11 @@ flowchart LR
     M2 --> M3["Module 3<br/>Interior, Dashboard & Cameras"]
     M3 --> M4["Module 4<br/>Mirrors & Wipers"]
     M4 --> M5["Module 5<br/>Sounds & FMOD"]
-    M5 --> M6["Module 6<br/>Specs, Physics & Reference"]
+    M5 --> M6["Module 6<br/>Specifications & Physics"]
+    M6 --> M7["Module 7<br/>Custom Blueprint Logic"]
+    M7 --> M8["Module 8<br/>Vehicle Interface Reference"]
+    M8 --> M9["Module 9<br/>Localization"]
+    M9 --> M10["Module 10<br/>Cheat Sheet & Checklist"]
 ```
 
 | # | Module | Priority | Outcome After Completing |
@@ -28,9 +32,13 @@ flowchart LR
 | **01** | **[01. Minimal Car (Quick Start)](./01_Minimal_Car_QuickStart.md)** | **Required (MVP)** | A packaged `.pak` containing a minimal working car (body, 4 wheels, basic camera, physics, menu specification), tested locally in-game and ready for Steam Workshop. |
 | **02** | **[02. Exterior, Lights, Suspension & World Interaction](./02_Exterior_Lights_and_World.md)** | Recommended | Full exterior PBR materials, non-rotating brake calipers (`Suspension*`), emissive lamps & real light sources, license plates, refueling (`FuelTank`), world interaction (`LogicBox`), and rain blocking (`RainBlocker`). |
 | **03** | **[03. Interior, Dashboard, Cameras & Driver Seating](./03_Interior_Dashboard_Cameras_Seats.md)** | Recommended | Cabin interior, rotating steering wheel, working dashboard needles & warning lights, all 5 game cameras, driver seating, and cabin toy mount. |
-| **04** | **[04. Mirrors & Wipers](./04_Mirrors_and_Wipers.md)** | Recommended | Working rear-view mirrors with render cameras and animated windshield wipers. |
+| **04** | **[04. Mirrors & Wipers](./04_Mirrors_and_Wipers.md)** | Recommended | Working rear-view mirrors with render cameras, animated windshield wipers, and raindrop glass with wiper wiping. |
 | **05** | **[05. Vehicle Sounds & FMOD Studio](./05_Sounds_and_FMOD.md)** | Optional | Positioning & picking built-in game sounds, or creating completely custom sound banks in FMOD Studio. |
-| **06** | **[06. Configurations, Physics, Custom Logic & Reference](./06_Advanced_Specs_Logic_and_Reference.md)** | Advanced | Vehicle card stats, switchable options (`options.xml`), deep physics tuning (`VehicleLib`), custom Blueprint logic, and the all-in-one cheat sheet. |
+| **06** | **[06. Specifications & Physics Tuning](./06_Advanced_Specs_Logic_and_Reference.md)** | Advanced | Vehicle specifications (`CustomSpecifications`), switchable options (`MultiSpecifications`), and physics tuning (`VehicleLib`). |
+| **07** | **[07. Custom Blueprint Logic](./07_Custom_Blueprint_Logic.md)** | Advanced | Read physics channels in Blueprint and animate the ignition key in `ABP_StarterKey`. |
+| **08** | **[08. Vehicle Interface Reference](./08_Vehicle_Interfaces.md)** | Reference | Functions, parameters, events, and data structures for `VehicleInterface` and `VehiclePhysicsInterface`. |
+| **09** | **[09. Vehicle Localization](./09_Localization.md)** | Optional | The vehicle card shows the name and specifications in the language selected in the game. |
+| **10** | **[10. Cheat Sheet & Final Checklist](./10_Cheat_Sheet_and_Final_Checklist.md)** | Recommended | Exact names used in code, the `ControlBlock` table, parent materials, and a checklist for publishing to the Steam Workshop. |
 
 > [!TIP]
 > **Dedicated Physics Tuning Reference:**
@@ -42,9 +50,8 @@ flowchart LR
 
 1. **Unreal Engine 5.8** — download and install via **Epic Games Launcher** (*Unreal Engine → Library → Engine Versions → `+` → 5.8*).
    - A standard **UE 5.8 installation from the Epic Games Store is all you need** to create and package mods (including running `build_mod_dlc.bat`) — you do not need to install Visual Studio or extra SDKs.
-2. **Template project `CCD2_VehicleKit`** — download **`CCD2_VehicleKit.zip`** from GitHub Releases *(or clone with Git LFS)*:
-   - <https://github.com/Forward-Development/CCD2_VehicleKit/releases/latest>
-   - **Do NOT use `Code → Download ZIP` or `Source code (zip)`** — those archives omit Git LFS binaries (`.dll`, `.uasset`, `.umap`) and will cause `UnrealEditor.exe - Bad Image (0xc000012f)`.
+2. **Template project `CCD2_VehicleKit`** — download from GitHub:
+   - <https://github.com/Forward-Development/CCD2_VehicleKit/tree/main>
    - Extract the project to a **short path using Latin characters only and no spaces**, e.g. `D:\Modding\CCD2_VehicleKit\`.
 3. **3D Editor** (Blender, 3ds Max, Maya, or any software capable of `.fbx` export).
 4. *(Module 5 only, if you want fully custom sounds)* **FMOD Studio 2.03.14** and template projects:
@@ -93,7 +100,7 @@ By default, Unreal Engine hides plugin folders. To see the Mods folder:
 | **Static Mesh (`SM_*`)** | A rigid 3D model without bones (body, wheels, interior, steering wheel, gauge needles). |
 | **Skeletal Mesh (`SK_*`)** | A 3D model with a skeleton and animations (used for wipers in CCD 2.0 mods). |
 | **Master Material / Material Instance (`MI_*`)** | A Master Material is a base shader. Custom Master Materials are **not supported** in mods — instead, you create a **Material Instance** (inheriting from a provided `MI_Mod_*` parent) and simply plug in your own textures and colors. |
-| **Virtual Texture (`VT`)** | A streaming texture format required for all textures used in your mod. |
+| **Virtual Texture (`VT`)** | A streaming texture format required for all 3D textures used in your mod *(except UI preview textures `BaseTexture`/`VehicleMask` for `MI_Mod_VehicleIcon`, where VT must be disabled)*. |
 | **Blueprint Class (`Actor`, `V_*`)** | The container for your vehicle. Inside it, you assemble the body, wheels, cameras, lights, interior, and attach game properties. After editing a Blueprint, always click **Compile** (top-left) and **Save**. |
 | **Component** | An individual element inside an Actor (shown in the left **Components** tree):<br>• `StaticMeshComponent` — renders a 3D mesh;<br>• `SceneComponent` — an invisible 3D point (used for cameras, sound emitters, fuel tank, or grouping);<br>• `BoxCollision` — an invisible bounding box (used for `LogicBox`). |
 | **Collision** | Simplified physical geometry used for impacts with the road and obstacles. On a vehicle, **only `Body`** has physical collision. |
@@ -110,8 +117,7 @@ By default, Unreal Engine hides plugin folders. To see the Mods folder:
 
 ## 4. Mod Folder Structure & Sample Vehicle `CieBensVGruppe`
 
-All files for your vehicle must reside inside a single folder:
-`Plugins/Mods/Content/<ModName>/` (in Windows Explorer) or `Plugins/Mods Content/<ModName>/` (in UE Content Browser).
+Create a separate folder for each vehicle directly under `Plugins/Mods/Content/`. Keep the vehicle assets, physics files, and sound banks in that folder. The folder appears as `Plugins/Mods/Content/<ModName>/` in Windows Explorer and `Plugins/Mods Content/<ModName>/` in the UE Content Browser.
 
 ```text
 Plugins/Mods/Content/<ModName>/
@@ -134,9 +140,7 @@ A complete, fully configured example car is included at `Plugins/Mods/Content/Ci
 - **Or build your mod from scratch** in a new folder `Plugins/Mods/Content/<ModName>/` — this is the clean workflow followed in the modules below.
 
 > [!NOTE]
-> **You do NOT need to delete `CieBensVGruppe` before building your mod!**
-> Inside the `CieBensVGruppe` folder there is a special ignore label named **`L_IGNORE`** — thanks to it, `CieBensVGruppe` will **not** be packed into your `.pak` when you run `build_mod_dlc.bat`.
-> However, if you decide to build your own car *by editing or duplicating `CieBensVGruppe`*, in addition to renaming the folder and key assets you **must delete the `L_IGNORE` file** from your vehicle's folder — otherwise your car will be excluded from the `.pak`!
+> **You can keep `CieBensVGruppe` in the project.** A single run of `build_mod_dlc.bat` packages each mod separately. If you create `MyFirstCar` alongside the sample, you’ll find both `CieBensVGruppe.pak` and `MyFirstCar.pak` in `Saved/DLC/Windows/`. Use only `MyFirstCar.pak` to test and publish your vehicle.
 
 ---
 

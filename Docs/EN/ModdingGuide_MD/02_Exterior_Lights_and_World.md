@@ -1,6 +1,6 @@
 # Module 2. Exterior, Lights, Suspension & World Interaction
 
-**Navigation:** [README](./README.md) | [01. Minimal Car](./01_Minimal_Car_QuickStart.md) | **02. Exterior, Lights & World** | [03. Interior, Dashboard & Cameras](./03_Interior_Dashboard_Cameras_Seats.md) | [04. Mirrors & Wipers](./04_Mirrors_and_Wipers.md) | [05. Sounds & FMOD](./05_Sounds_and_FMOD.md) | [06. Specs, Logic & Reference](./06_Advanced_Specs_Logic_and_Reference.md)
+**Navigation:** [README](./README.md) | [01. Minimal Car](./01_Minimal_Car_QuickStart.md) | **02. Exterior, Lights & World** | [03. Interior, Dashboard & Cameras](./03_Interior_Dashboard_Cameras_Seats.md) | [04. Mirrors & Wipers](./04_Mirrors_and_Wipers.md) | [05. Sounds & FMOD](./05_Sounds_and_FMOD.md) | [06. Specifications & Physics Tuning](./06_Advanced_Specs_Logic_and_Reference.md) | [07. Custom Blueprint Logic](./07_Custom_Blueprint_Logic.md) | [08. Vehicle Interface Reference](./08_Vehicle_Interfaces.md) | [09. Localization](./09_Localization.md) | [10. Cheat Sheet & Final Checklist](./10_Cheat_Sheet_and_Final_Checklist.md)
 
 ---
 
@@ -37,6 +37,14 @@ Controls the base paint color and finish, and supports a `Livery` texture with a
 
 ![Material Instance parameters for MI_Mod_CarPaint](./images/m2_mat_carpaint.png)
 
+> [!NOTE]
+> **Automatic In-Game Repainting & `ControlBlock` `CarPaint`:**
+> In-game, any material slot inheriting from **`MI_Mod_CarPaint`** on any `StaticMeshComponent` or `SkeletalMeshComponent` of your Actor is **automatically registered as paintable** (works for both menu `Color Presets` and the in-game paint shop).
+>
+> To override automatic discovery on a specific mesh component, attach an optional **`ControlBlock`** named **`CarPaint`** (`Asset User Data → Control Asset Data → Control Blocks`):
+> - **`Exclude`** (`Control Property Bool`): when `True`, excludes the entire component from painting.
+> - **`SlotNames`** (`Control Property String Array`): explicitly lists the `Material Slot Name`s on this mesh to paint (instead of auto-detecting `MI_Mod_CarPaint` slots).
+
 #### Trim, Chrome, Rims & Unpainted Parts — `MI_Mod_Exterior`
 Used for any exterior elements that should **not** receive the base vehicle paint (plastic trim, grilles, chrome, underbody, wheel rims, calipers).
 
@@ -52,8 +60,7 @@ Used for transparent or tinted headlight lenses as well as windshields and side/
 
 > [!NOTE]
 > **About Glass (`Inner` / `Outer`) and Raindrops:**
-> Raindrops on windows are not yet implemented for modded vehicles, so there are currently no strict mesh-splitting rules for glass — simply assign `MI_Mod_Glass` to your glass meshes.
-> However, **in future updates** (when raindrop rendering and wiper clearing are enabled for mods), windows will need to be split into outer and inner meshes (`*_Outer` and `*_Inner`), as already demonstrated in `CieBensVGruppe/Meshes/`.
+> In-game, `MI_Mod_Glass` supports raindrop simulation and wiper wiping. To enable raindrops on your windows, split glass into outer and inner meshes (`*_Outter` and `*_Inner`, as in `CieBensVGruppe/Meshes/`) and configure the `*_Inner` windows following **[Module 4 (Section 3. Windows with Raindrops)](./04_Mirrors_and_Wipers.md#3-windows-with-raindrops-window)**.
 
 ---
 
@@ -195,6 +202,9 @@ License plates are generated dynamically by the game:
 
 ![Required UV layout for vehicle license plates](./images/m2_license_plate_uv.png)
 
+> [!TIP]
+> **Check the orientation of the UV layout!** Make sure the license plate texture appears upright and is not mirrored. To check this, temporarily apply a test texture with text or numbers.
+
 ---
 
 ## 5. Game World Interaction
@@ -210,9 +220,19 @@ Allows interactive objects, barriers, parking zones, and in-game triggers to det
 ![BoxCollision setup for LogicBox world interaction](./images/m2_logicbox_mesh.png)
 
 ### 5.2. Fuel Tank (`FuelTank`)
-Enables refueling at gas stations.
-1. Add a **`SceneComponent`** (`+ Add → Scene`) attached to a parent with **zero transforms relative to root** (e.g., directly under `DefaultSceneRoot` or `Body`).
-2. Add a `ControlBlock` named **`FuelTank`** (no properties needed — its presence alone enables the feature).
+To enable refueling at gas stations, specify the position of the fuel filler neck, the side of the vehicle with the fuel door, and the fuel tank capacity.
+1. In the `V_<ModName>` Actor, add a **`SceneComponent`** (`+ Add → Scene`) and attach it to a parent with **zero transforms relative to the root** (e.g., directly under `DefaultSceneRoot` or `Body`).
+2. Set the component’s **`Location`** to the position of the fuel filler neck on your vehicle.
+3. The game uses the component’s **`Forward Vector`** (local `+X` axis) to determine which side of the vehicle the fuel door is on. Rotate the component so that its `+X` axis points outward from the body:
+   - **Fuel door on the left** — `Rotation Z = -90°`.
+   - **Fuel door on the right** — `Rotation Z = 90°`.
+4. Add a `ControlBlock` named **`FuelTank`** to the component (no properties needed).
+5. In the `[FuelTank]` section of your mod’s **`Vehicle.ini`** file, set the tank capacity in liters. For example, for a 70-liter tank:
+
+   ```ini
+   [FuelTank]
+   Volume = 70
+   ```
 
 ### 5.3. Blocking Raindrops Inside the Cabin (`RainBlocker`)
 Prevents falling rain particles from passing through the roof into the interior:

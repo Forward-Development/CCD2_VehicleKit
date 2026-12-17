@@ -1,12 +1,13 @@
 # Module 4. Mirrors & Wipers
 
-**Navigation:** [README](./README.md) | [01. Minimal Car](./01_Minimal_Car_QuickStart.md) | [02. Exterior, Lights & World](./02_Exterior_Lights_and_World.md) | [03. Interior, Dashboard & Cameras](./03_Interior_Dashboard_Cameras_Seats.md) | **04. Mirrors & Wipers** | [05. Sounds & FMOD](./05_Sounds_and_FMOD.md) | [06. Specs, Logic & Reference](./06_Advanced_Specs_Logic_and_Reference.md)
+**Navigation:** [README](./README.md) | [01. Minimal Car](./01_Minimal_Car_QuickStart.md) | [02. Exterior, Lights & World](./02_Exterior_Lights_and_World.md) | [03. Interior, Dashboard & Cameras](./03_Interior_Dashboard_Cameras_Seats.md) | **04. Mirrors & Wipers** | [05. Sounds & FMOD](./05_Sounds_and_FMOD.md) | [06. Specifications & Physics Tuning](./06_Advanced_Specs_Logic_and_Reference.md) | [07. Custom Blueprint Logic](./07_Custom_Blueprint_Logic.md) | [08. Vehicle Interface Reference](./08_Vehicle_Interfaces.md) | [09. Localization](./09_Localization.md) | [10. Cheat Sheet & Final Checklist](./10_Cheat_Sheet_and_Final_Checklist.md)
 
 ---
 
-In this module, you will configure two key driving-simulator features:
+In this module, you will configure three key driving-simulator features:
 1. **Rear-view mirrors** (left, right, and interior center) — rendered live via dedicated capture cameras.
-2. **Windshield wipers** (front and optional rear) — driven by skeletal animation.
+2. **Windshield wipers** (front and optional rear) — driven by skeletal animation and erasing raindrops from the glass.
+3. **Windows with raindrops (`Window`)** — windshield, rear, and side glass with raindrop simulation and wiper wiping.
 
 ---
 
@@ -78,11 +79,15 @@ Wipers in City Car Driving 2.0 are driven by **skeletal animation**.
    - This creates a `Skeletal Mesh`, `Skeleton`, and `Animation Sequence`.
 2. Create a Material Instance from **`MI_Mod_Wipers`** (`Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/MI_Mod_Wipers`) and assign it to the `Skeletal Mesh`.
 
-> [!NOTE]
-> **About wiper wiping-zone sockets (visible in `CieBensVGruppe`):**
-> If you inspect `SM_CieBensVGruppe_Wipers`, you will see sockets like `LeftUpper`, `LeftBottom`, `RightUpper`, `RightBottom` on the bones. **Wiper sockets are currently NOT used in modded vehicles and do not need to be created** (glass raindrop wiping is not yet enabled for mods).
+### 2.3. Setting Up Wiping-Zone Sockets (for Raindrop Wiping)
+To enable wipers to erase raindrops from the windshield or rear window, add two sockets per wiper blade on the **wiper skeleton** marking the upper and lower tips of the rubber blade:
+1. Double-click your wiper `Skeletal Mesh` (or `Skeleton`).
+2. In the **Skeleton Tree**, right-click the moving blade bone → **Add Socket** and create a pair of sockets for the upper and lower ends of the blade (e.g., `LeftUpper` and `LeftBottom`, `RightUpper` and `RightBottom` for front wipers; `Upper` and `Bottom` for the rear wiper — see `SM_CieBensVGruppe_Wipers` and `SM_CieBensVGruppe_RearWipers` as a working reference).
+3. Position the sockets right at the tips of the rubber blade close to the glass and scrub the animation to verify both sockets sweep smoothly along the glass.
+   - *Tip:* if a bone was imported with a non-unit scale (e.g., `100`), rely on the visual position in the `Skeletal Mesh` viewport — socket `Relative Location` offsets are scaled by the bone scale.
+4. Click **Save**.
 
-### 2.3. Attaching Wipers in Actor `V_<ModName>`
+### 2.4. Attaching Wipers in Actor `V_<ModName>`
 
 > [!WARNING]
 > **Watch the exact `ControlBlock` spelling:**
@@ -98,8 +103,59 @@ Wipers in City Car Driving 2.0 are driven by **skeletal animation**.
    - Add property **`Side`** of type **`Control Property String`**:
      - **`Front`** — for front wipers;
      - **`Rear`** — for the rear wiper.
+   - *(For raindrop wiping)* Add property **`WiperSockets`** of type **`Control Property String Array`** listing socket pairs in **`<UpperSocket>:<BottomSocket>`** format:
+     - Example for front wipers (2 blades): `LeftUpper:LeftBottom`, `RightUpper:RightBottom`.
+     - Example for rear wiper (1 blade): `Upper:Bottom`.
+     - *(Without `WiperSockets`, wipers still animate visually but will not erase raindrops from the glass.)*
 5. Make sure `FrontWindshieldWiper_Resistance > 0` (and `BackWindshieldWiper_Resistance > 0` if you have a rear wiper) is set in `[CarElectrics]` inside `Vehicle.ini`.
 6. Click **Compile** and **Save**.
+
+---
+
+## 3. Windows with Raindrops (`Window`)
+
+In City Car Driving 2.0, raindrops and wiper trails are rendered on dedicated window meshes using a Niagara simulation and dynamic glass material.
+
+### 3.1. Preparing & Importing Window Meshes
+1. For **each** window (windshield, rear, front/rear side windows), prepare a pair of separate meshes (as in `CieBensVGruppe` — `SM_CieBensVGruppe_Windshield*_Inner` and `*_Outter`):
+   - **`Inner`** — interior glass layer (runs raindrop simulation and wiper wiping; visible from inside the cabin).
+   - **`Outter`** — exterior glass layer (exterior glass appearance and reflections; does not run raindrops and needs no `ControlBlock`).
+2. **Strict local axis orientation for `Inner` meshes** (same as mirrors):
+   - The glass mesh must lie in the local **`XY`** plane with **`+Z` pointing outward** (glass normal).
+   - Tilt/placement on the car body is controlled via component transform in `V_<ModName>`, not baked into the mesh's local rotation.
+3. **Import & material in UE:**
+   - On import, set **`Import Collisions = False`**, **`Fallback Collision Type = None`**, **`Build Nanite = False`**, and disable **`Import Materials`**.
+   - Assign a `Material Instance` inheriting from **`MI_Mod_Glass`** (`Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/MI_Mod_Glass`) — in-game, `MI_Mod_Glass` already inherits from the `M_CarWindowGlass` raindrop shader, so your tint, color (`BaseColor`, `ThinColor`), `Rough`, and `Specular_int` settings are preserved. *(If slot 0 is left empty, the game assigns the base `MI_Mod_Glass` as a fallback.)*
+
+### 3.2. Generating UVs in UE (`Generate UVs by Vertex Positions`)
+Run this action on **every** interior window `StaticMesh` (**`Inner`**):
+1. In the **Content Browser**, select your interior window mesh assets (`*_Inner`) and **Right-Click**.
+2. Choose:
+   **`Scripted Asset Actions → UV → Generate UVs by Vertex Positions`**
+3. The script automatically:
+   - generates planar **UV channel 1** from local vertex `XY` positions;
+   - writes mesh bounds (`MinBound` / `MaxBound`) into `AssetMeshBoundData`;
+   - enables **`Allow CPU Access`**;
+   - disables automatic Lightmap UV generation on UV channel 1 (`Generate Lightmap UVs = False`, `LightMapCoordinateIndex = 0`) so UE does not overwrite UV1 during mesh build.
+4. Check the Output Log for any warnings about Nanite or `Z`-axis extent, and **be sure to save all window meshes** (`Ctrl + Shift + S`).
+
+### 3.3. Attaching Windows in Actor `V_<ModName>`
+1. Add a `StaticMeshComponent` for each window's outer (`Outter`) and inner (`Inner`) glass with **`NoCollision`**, **`Receives Decals = False`**, and **`Scale = (1.0, 1.0, 1.0)`**.
+2. Place the windows on the vehicle body (attaching `Inner` as a child of `Outter` with a slight inward `Z` offset works cleanly, as in `V_CieBensVGruppe`).
+3. On **each interior (`Inner`)** window component, add `Asset User Data → Control Asset Data` → **`ControlBlock`** named **`Window`** *(outer `Outter` windows do not need a `Window` block)*:
+
+| Property | Type | Required | Description |
+| --- | --- | :-: | --- |
+| **`WiperSide`** | `Control Property String` | Optional | **`Front`** — binds the window to front wipers; **`Rear`** — binds to the rear wiper. If omitted, creates a standard side window without wipers. |
+| **`DropsPixelsPerCm`** | `Control Property Int` | Optional | Raindrop render-target resolution in pixels per centimeter (`1..100`). Defaults to **`10`** for `WiperSide = Front` and **`8`** for all other windows. |
+
+   *(For a standard side window, an empty `Window` block with no properties is enough — the game automatically tags it `WindowInner` and attaches the raindrop simulation.)*
+
+4. Click **Compile** and **Save**.
+
+> [!TIP]
+> **In-Game Reference:**
+> You can inspect a complete working setup of window meshes, `AssetMeshBoundData`, wiper sockets, and `WiperSockets` in `Plugins/Mods Content/CieBensVGruppe/V_CieBensVGruppe`. For raindrop audio on the windshield and roof, configure `SoundEvent` with `RainWindow` and `RainRoof` in Module 5.
 
 ---
 

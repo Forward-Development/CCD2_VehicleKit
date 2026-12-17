@@ -169,7 +169,7 @@
 </head>
 <body>
 <h1 id="модуль-1-быстрый-старт-минимально-рабочий-автомобиль">Модуль 1. Быстрый старт: минимально рабочий автомобиль</h1>
-<p><strong>Навигация:</strong> <a href="./README.html">README</a> | <strong>01. Минимальный автомобиль</strong> | <a href="./02_Exterior_Lights_and_World.html">02. Экстерьер, свет и мир</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <a href="./04_Mirrors_and_Wipers.html">04. Зеркала и дворники</a> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Комплектации, логика и шпаргалка</a></p>
+<p><strong>Навигация:</strong> <a href="./README.html">README</a> | <strong>01. Минимальный автомобиль</strong> | <a href="./02_Exterior_Lights_and_World.html">02. Экстерьер, свет и мир</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <a href="./04_Mirrors_and_Wipers.html">04. Зеркала и дворники</a> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Спецификации и настройка физики</a> | <a href="./07_Custom_Blueprint_Logic.html">07. Пользовательская логика</a> | <a href="./08_Vehicle_Interfaces.html">08. Справочник интерфейсов</a> | <a href="./09_Localization.html">09. Локализация</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Шпаргалка и финальная проверка</a></p>
 <hr>
 <p>В этом модуле вы пройдёте <strong>весь минимально необходимый путь с нуля</strong>: подготовите и импортируете кузов и 4 колеса, назначите базовые материалы, подключите минимальную физику, соберёте Актор автомобиля с базовой камерой, оформите паспорт автомобиля (<code>DA_*</code>), соберёте <code>.pak</code>, протестируете его локально в <strong>City Car Driving 2.0</strong> и узнаете, как опубликовать мод в Steam Workshop.</p>
 <div class="alert alert-note">
@@ -271,7 +271,14 @@ PowerCurves = ../Plugins/Mods/Content/MyFirstCar/Engine.csv</code></pre>
     <li><strong>Масштаб модели:</strong>
 <ul>
     <li>В Unreal Engine автомобиль должен иметь реальные размеры в сантиметрах (например, длина ~450 см, ширина ~180 см, высота ~150 см).</li>
-    <li>Если вы моделировали в Blender в метрах (<code>Unit Scale = 1.0</code>) и при экспорте с масштабом возникают ошибки — увеличьте модель в Blender в <strong>100 раз</strong> и обязательно примените трансформации (<strong><code>Ctrl + A</code> → <code>Apply All Transforms</code></strong>), либо работайте сразу в сантиметрах (<code>Scene Properties → Units → Metric</code>, <code>Unit Scale = 0.01</code>, <code>Length = Centimeters</code>) с применённым <code>Scale = 1.0</code>.</li>
+    <li>Перед началом моделирования настройте единицы измерения сцены Blender для работы с Unreal Engine. В разделе <strong>Scene Properties → Units</strong> установите следующие параметры:
+<ul>
+    <li><strong>Unit System:</strong> <code>Metric</code></li>
+    <li><strong>Unit Scale:</strong> <code>0.01</code></li>
+    <li><strong>Length:</strong> <code>Centimeters</code></li>
+</ul>
+</li>
+    <li>Моделируйте автомобиль в реальных размерах. Перед экспортом убедитесь, что масштаб всех объектов применён (<code>Scale = 1.0, 1.0, 1.0</code>).</li>
 </ul>
 </li>
     <li><strong>Направление осей при экспорте FBX (<code>File → Export → FBX</code>):</strong>
@@ -323,8 +330,6 @@ PowerCurves = ../Plugins/Mods/Content/MyFirstCar/Engine.csv</code></pre>
     <li><strong><code>Offset Uniform Scale</code></strong> и <strong><code>Build Scale</code></strong> — оставьте <strong><code>1.0</code></strong> (стоят по умолчанию).</li>
 </ul>
 </li>
-</ol>
-<ol>
     <li>Нажмите <strong>Import All</strong>.</li>
     <li><strong>Быстрая проверка размера после импорта:</strong> дважды кликните на импортированный меш кузова. В левом верхнем углу 3D-окна посмотрите строку <strong><code>Approx Size</code></strong>. Для обычного легкового авто цифры должны быть порядка <code>450 × 180 × 150</code> (в сантиметрах). Если видите <code>4 × 2 × 1</code> — модель экспортировалась в 100 раз меньше, вернитесь к Шагу 2.1!</li>
 </ol>
@@ -338,7 +343,7 @@ PowerCurves = ../Plugins/Mods/Content/MyFirstCar/Engine.csv</code></pre>
     <img src="./images/m1_collision_menu.png" alt="Меню Collision — выбор Auto Convex Collision" loading="lazy">
     <figcaption>Меню Collision — выбор Auto Convex Collision</figcaption>
 </figure>
-<ol>
+<ol start="3">
     <li>Откроется панель <strong><code>Convex Decomposition</code></strong> с тремя параметрами:
 <ul>
     <li><strong><code>Hull Count</code></strong> — для легковых автомобилей не имеет смысла ставить больше <strong><code>1</code></strong>. Если присутствует открытый кузов (например, пикап) или иные вогнутые части, данное число можно увеличить.</li>
@@ -351,7 +356,7 @@ PowerCurves = ../Plugins/Mods/Content/MyFirstCar/Engine.csv</code></pre>
     <img src="./images/m1_collision_convex_decomposition.png" alt="Панель Convex Decomposition для настройки автоколлизии кузова" loading="lazy">
     <figcaption>Панель Convex Decomposition для настройки автоколлизии кузова</figcaption>
 </figure>
-<ol>
+<ol start="4">
     <li>Нажмите <strong><code>Apply</code></strong> и сохраните ассет (<strong>Save</strong> / <code>Ctrl + S</code>).<br>
 <em>(Любую созданную коллизию можно удалить, выделив её в 3D-окне и нажав <strong><code>Delete</code></strong>.)</em></li>
 </ol>
@@ -378,7 +383,7 @@ PowerCurves = ../Plugins/Mods/Content/MyFirstCar/Engine.csv</code></pre>
 <h4 id="подготовка-текстур-если-импортируете-свои-текстуры">Подготовка текстур (если импортируете свои текстуры)</h4>
 <p>Перетащите текстуры (<code>.png</code> / <code>.tga</code>) в папку <code>MyFirstCar/Textures</code>. Для каждой импортированной текстуры откройте её двойным кликом:</p>
 <ol>
-    <li><strong>Virtual Texture (обязательно для ВСЕХ текстур мода!):</strong> в панели <strong>Details</strong> справа в поиске введите <code>Virtual</code> и поставьте галочку <strong><code>Virtual Texture Streaming</code></strong>. В углу миниатюры текстуры появится метка <code>VT</code>.</li>
+    <li><strong>Virtual Texture (обязательно для всех 3D-текстур мода!):</strong> в панели <strong>Details</strong> справа в поиске введите <code>Virtual</code> и поставьте галочку <strong><code>Virtual Texture Streaming</code></strong>. В углу миниатюры текстуры появится метка <code>VT</code>. <em>(Исключение: UI-текстуры превью автомобиля и маски для <code>MI_Mod_VehicleIcon</code> должны оставаться <strong>без</strong> <code>Virtual Texture Streaming</code>.)</em></li>
 </ol>
 <figure class="doc-figure">
     <img src="./images/m1_texture_virtual_texture.png" alt="Включение Virtual Texture Streaming на текстуре" loading="lazy">
@@ -408,7 +413,7 @@ PowerCurves = ../Plugins/Mods/Content/MyFirstCar/Engine.csv</code></pre>
     <li>Откройте каждый созданный <code>MI_*</code> двойным кликом, поставьте галочки слева от нужных параметров (цвет / текстуры), выберите свои текстуры и нажмите <strong>Save</strong>.</li>
     <li>Откройте Static Mesh кузова и колёс двойным кликом и в панели <strong>Details → Material Slots</strong> назначьте созданные <code>MI_*</code> в соответствующие слоты. Нажмите <strong>Save</strong>.</li>
 </ol>
-<p><em>(Подробный разбор всех 14 материалов <code>MI_Mod_*</code>, ливрей, стёкол и фар — в <a href="./02_Exterior_Lights_and_World.html">Модуле 2</a> и <a href="./03_Interior_Dashboard_Cameras_Seats.html">Модуле 3</a>.)</em></p>
+<p><em>(Подробный разбор всех 15 материалов <code>MI_Mod_*</code>, покраски кузова, ливрей, стёкол и фар — в <a href="./02_Exterior_Lights_and_World.html">Модуле 2</a> и <a href="./03_Interior_Dashboard_Cameras_Seats.html">Модуле 3</a>.)</em></p>
 <hr>
 <h2 id="шаг-4-сборка-минимального-актора-автомобиля-v_myfirstcar">Шаг 4. Сборка минимального Актора автомобиля (<code>V_MyFirstCar</code>)</h2>
 <p>Актор автомобиля — это Blueprint-контейнер, в котором собираются кузов, колёса и камеры.</p>
@@ -595,7 +600,13 @@ InteraxleDistance = 2.75   ; = (MountFront.X - MountBack.X)</code></pre>
     <li>Заполните <strong>обязательные спецификации</strong> (секция <strong>Vehicle Specifications</strong>):
 <ul>
     <li><strong><code>Name</code>:</strong> отображаемое название автомобиля в игре (можно писать текст напрямую, <code>String Table</code> создавать не обязательно).</li>
-    <li><strong><code>Image</code>:</strong> превью-картинка автомобиля для меню (импортируйте любую <code>.png</code> картинку в <code>Textures/</code> с включённым Virtual Texture или временно выберите существующую из шаблона).</li>
+    <li><strong><code>Image</code>:</strong> превью автомобиля для меню. Поддерживаются два варианта:
+<ul>
+    <li><em>Простой (статичное превью):</em> любая <code>Texture2D</code> (<code>.png</code>, с <strong>выключенным</strong> <code>Virtual Texture Streaming</code>).</li>
+    <li><em>Окрашиваемое превью (рекомендуется):</em> создайте <code>Material Instance</code> от <strong><code>MI_Mod_VehicleIcon</code></strong> (например, <code>Materials/MI_MyFirstCar_VehicleIcon</code>), укажите в параметре <strong><code>BaseTexture</code></strong> рендер авто, а в <strong><code>VehicleMask</code></strong> — чёрно-белую маску окрашиваемых деталей кузова (белое = перекрашивается, чёрное = нет; у обеих текстур <strong><code>Virtual Texture Streaming = False</code></strong>). Тогда карточка машины в меню будет менять цвет при выборе пресета! <em>(Готовый пример: <code>CieBensVGruppe/Materials/MI_CieBensVGruppe_VehicleIcon</code>.)</em></li>
+</ul>
+</li>
+    <li><strong><code>Color Presets</code>:</strong> палитра заводских цветов автомобиля, доступная игроку в меню выбора транспорта (Песочница / Автошкола). По умолчанию уже заполнена стандартным набором цветов из <code>PDA_PrototypedVehicleSpecification</code> — вы можете оставить его как есть или настроить свою палитру (у каждого пресета задаются <code>Color</code>, <code>Roughness</code> от <code>0.0</code> до <code>1.0</code> и <code>Metallic</code>).</li>
     <li><strong><code>Class</code>:</strong> выберите класс автомобиля из выпадающего списка (например, <code>Economy</code>).</li>
     <li><strong><code>Engine Types</code>:</strong> нажмите <code>+</code>, чтобы добавить <strong>минимум один</strong> тип двигателя — это поле обязательно, так как именно оно определяет тип топлива (<code>Fuel Type</code>: <code>Gasoline</code>, <code>Diesel</code> и т. д.).</li>
     <li><strong><code>Transmission Types</code>:</strong> желательно сразу добавить два варианта — <code>Automatic</code> и <code>Manual</code> — и привязать их к <code>options.xml</code>:
@@ -625,15 +636,20 @@ InteraxleDistance = 2.75   ; = (MountFront.X - MountBack.X)</code></pre>
 <ol>
     <li>Убедитесь, что все файлы в редакторе UE сохранены (<strong>File → Save All</strong>). Редактор можно закрыть или оставить открытым.</li>
     <li>В корневой папке проекта <code>CCD2_VehicleKit</code> найдите и запустите двойным кликом скрипт <strong><code>build_mod_dlc.bat</code></strong>.</li>
-    <li>Дождитесь завершения работы консоли. При успешной сборке в конце появится строка:
-<pre><code class="language-text">DLC build successful: ...\Saved\DLC\Windows\Mods.pak</code></pre>
-<p><em>(Эталонный автомобиль <code>CieBensVGruppe</code> помечен специальным игнор-лейблом <code>L_IGNORE</code> и в ваш <code>.pak</code> не попадёт.)</em></p>
+    <li>Дождитесь сообщения <code>DLC build successful</code>. Скрипт выведет путь к папке сборки и список файлов. Для проекта с эталонным автомобилем и вашим <code>MyFirstCar</code> вывод будет выглядеть так.
+<pre><code class="language-text">DLC build successful: D:\Modding\CCD2_VehicleKit\Saved\DLC\Windows\
+  - CieBensVGruppe.pak
+  - MyFirstCar.pak</code></pre>
 </li>
-    <li>Перейдите в папку <code>\Saved\DLC\Windows\</code>, найдите файл <strong><code>Mods.pak</code></strong> и <strong>переименуйте его</strong> по имени вашего мода, например <strong><code>MyFirstCar.pak</code></strong>.</li>
+    <li>Откройте <code>Saved\DLC\Windows\</code> в папке проекта. Каждый мод получает <strong>отдельный <code>.pak</code> с именем своей папки</strong>. Для <code>Plugins/Mods/Content/MyFirstCar/</code> возьмите <strong><code>MyFirstCar.pak</code></strong>. Переименовывать файл не нужно.</li>
 </ol>
+<div class="alert alert-note">
+    <div class="alert-title">Примечание (NOTE)</div>
+<p><strong>Если файл мода не появился</strong>, проверьте, что в папке мода есть сохранённые ассеты, например <code>V_MyFirstCar</code> и <code>DA_MyFirstCar</code>. Скрипт создаёт пакет, только если Unreal Engine подготовил к сборке хотя бы один <code>.uasset</code> из этой папки или её подпапок. Папки с одними конфигами пропускаются.</p>
+</div>
 <h3 id="72-локальное-тестирование-в-игре-ccd-20-до-публикации">7.2. Локальное тестирование в игре CCD 2.0 (до публикации)</h3>
 <ol>
-    <li>Скопируйте переименованный файл <strong><code>MyFirstCar.pak</code></strong> в папку с установленной игрой:
+    <li>Для проверки своего автомобиля скопируйте только <strong><code>MyFirstCar.pak</code></strong> в папку <code>Paks</code> установленной игры.
 <pre><code class="language-text">&lt;Папка установки игры&gt;\CityCarDriving2\Content\Paks\</code></pre>
 </li>
     <li>Запустите <strong>City Car Driving 2.0</strong> и выберите ваш автомобиль в меню выбора транспорта.</li>
@@ -649,7 +665,7 @@ InteraxleDistance = 2.75   ; = (MountFront.X - MountBack.X)</code></pre>
     <li><input type="checkbox" disabled> При лёгком столкновении с бордюром/стеной срабатывает коллизия <code>Body</code>.</li>
 </ul>
 <h3 id="74-публикация-в-steam-workshop">7.4. Публикация в Steam Workshop</h3>
-<p>Когда мод проверен и готов к публикации для других игроков, воспользуйтесь официальной инструкцией по загрузке в Steam Workshop (<strong>пункт 4</strong>):</p>
+<p>Для публикации подготовьте тот же <strong><code>MyFirstCar.pak</code></strong>, который вы проверили в игре. Следуйте <strong>пункту 4</strong> официальной инструкции по загрузке мода в Steam Workshop.</p>
 <ul>
     <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3763865332" target="_blank" rel="noopener">https://steamcommunity.com/sharedfiles/filedetails/?id=3763865332</a></li>
 </ul>

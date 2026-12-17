@@ -62,7 +62,7 @@
 </head>
 <body>
 <h1 id="vehicle-modding-guide-for-city-car-driving-20">Vehicle Modding Guide for City Car Driving 2.0</h1>
-<p><strong>Navigation:</strong> <strong>README</strong> | <a href="./01_Minimal_Car_QuickStart.html">01. Minimal Car</a> | <a href="./02_Exterior_Lights_and_World.html">02. Exterior, Lights &amp; World</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Interior, Dashboard &amp; Cameras</a> | <a href="./04_Mirrors_and_Wipers.html">04. Mirrors &amp; Wipers</a> | <a href="./05_Sounds_and_FMOD.html">05. Sounds &amp; FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Specs, Logic &amp; Reference</a></p>
+<p><strong>Navigation:</strong> <strong>README</strong> | <a href="./01_Minimal_Car_QuickStart.html">01. Minimal Car</a> | <a href="./02_Exterior_Lights_and_World.html">02. Exterior, Lights &amp; World</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Interior, Dashboard &amp; Cameras</a> | <a href="./04_Mirrors_and_Wipers.html">04. Mirrors &amp; Wipers</a> | <a href="./05_Sounds_and_FMOD.html">05. Sounds &amp; FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Specifications &amp; Physics Tuning</a> | <a href="./07_Custom_Blueprint_Logic.html">07. Custom Blueprint Logic</a> | <a href="./08_Vehicle_Interfaces.html">08. Vehicle Interface Reference</a> | <a href="./09_Localization.html">09. Localization</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Cheat Sheet &amp; Final Checklist</a></p>
 <hr>
 <p>Welcome to the step-by-step guide for creating custom vehicle mods for <strong>City Car Driving 2.0</strong> using <strong>Unreal Engine 5.8</strong>.</p>
 <p>This documentation is written so that <strong>any modder can follow it — even if you have never opened Unreal Engine before</strong>. It is organized into progressive modules by priority: starting with <strong>Module 1</strong>, you will build, package, and drive a minimal working vehicle (a body + 4 wheels) in-game, and then upgrade it step by step into a complete, polished mod.</p>
@@ -75,7 +75,11 @@ flowchart LR
     M2 --&gt; M3["Module 3&lt;br/&gt;Interior, Dashboard &amp; Cameras"]
     M3 --&gt; M4["Module 4&lt;br/&gt;Mirrors &amp; Wipers"]
     M4 --&gt; M5["Module 5&lt;br/&gt;Sounds &amp; FMOD"]
-    M5 --&gt; M6["Module 6&lt;br/&gt;Specs, Physics &amp; Reference"]
+    M5 --&gt; M6["Module 6&lt;br/&gt;Specifications &amp; Physics"]
+    M6 --&gt; M7["Module 7&lt;br/&gt;Custom Blueprint Logic"]
+    M7 --&gt; M8["Module 8&lt;br/&gt;Vehicle Interface Reference"]
+    M8 --&gt; M9["Module 9&lt;br/&gt;Localization"]
+    M9 --&gt; M10["Module 10&lt;br/&gt;Cheat Sheet &amp; Checklist"]
 </pre>
 <table>
     <thead>
@@ -115,7 +119,7 @@ flowchart LR
             <td class="text-center"><strong>04</strong></td>
             <td><strong><a href="./04_Mirrors_and_Wipers.html">04. Mirrors &amp; Wipers</a></strong></td>
             <td>Recommended</td>
-            <td>Working rear-view mirrors with render cameras and animated windshield wipers.</td>
+            <td>Working rear-view mirrors with render cameras, animated windshield wipers, and raindrop glass with wiper wiping.</td>
         </tr>
         <tr>
             <td class="text-center"><strong>05</strong></td>
@@ -125,9 +129,33 @@ flowchart LR
         </tr>
         <tr>
             <td class="text-center"><strong>06</strong></td>
-            <td><strong><a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Configurations, Physics, Custom Logic &amp; Reference</a></strong></td>
+            <td><strong><a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Specifications &amp; Physics Tuning</a></strong></td>
             <td>Advanced</td>
-            <td>Vehicle card stats, switchable options (<code>options.xml</code>), deep physics tuning (<code>VehicleLib</code>), custom Blueprint logic, and the all-in-one cheat sheet.</td>
+            <td>Vehicle specifications (<code>CustomSpecifications</code>), switchable options (<code>MultiSpecifications</code>), and physics tuning (<code>VehicleLib</code>).</td>
+        </tr>
+        <tr>
+            <td class="text-center"><strong>07</strong></td>
+            <td><strong><a href="./07_Custom_Blueprint_Logic.html">07. Custom Blueprint Logic</a></strong></td>
+            <td>Advanced</td>
+            <td>Read physics channels in Blueprint and animate the ignition key in <code>ABP_StarterKey</code>.</td>
+        </tr>
+        <tr>
+            <td class="text-center"><strong>08</strong></td>
+            <td><strong><a href="./08_Vehicle_Interfaces.html">08. Vehicle Interface Reference</a></strong></td>
+            <td>Reference</td>
+            <td>Functions, parameters, events, and data structures for <code>VehicleInterface</code> and <code>VehiclePhysicsInterface</code>.</td>
+        </tr>
+        <tr>
+            <td class="text-center"><strong>09</strong></td>
+            <td><strong><a href="./09_Localization.html">09. Vehicle Localization</a></strong></td>
+            <td>Optional</td>
+            <td>The vehicle card shows the name and specifications in the language selected in the game.</td>
+        </tr>
+        <tr>
+            <td class="text-center"><strong>10</strong></td>
+            <td><strong><a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Cheat Sheet &amp; Final Checklist</a></strong></td>
+            <td>Recommended</td>
+            <td>Exact names used in code, the <code>ControlBlock</code> table, parent materials, and a checklist for publishing to the Steam Workshop.</td>
         </tr>
     </tbody>
 </table>
@@ -145,10 +173,9 @@ Alongside this guide sits the complete engineering reference for vehicle physics
     <li>A standard <strong>UE 5.8 installation from the Epic Games Store is all you need</strong> to create and package mods (including running <code>build_mod_dlc.bat</code>) — you do not need to install Visual Studio or extra SDKs.</li>
 </ul>
 </li>
-    <li><strong>Template project <code>CCD2_VehicleKit</code></strong> — download <strong><code>CCD2_VehicleKit.zip</code></strong> from GitHub Releases <em>(or clone with Git LFS)</em>:
+    <li><strong>Template project <code>CCD2_VehicleKit</code></strong> — download from GitHub:
 <ul>
-    <li><a href="https://github.com/Forward-Development/CCD2_VehicleKit/releases/latest" target="_blank" rel="noopener">https://github.com/Forward-Development/CCD2_VehicleKit/releases/latest</a></li>
-    <li><strong>Do NOT use <code>Code → Download ZIP</code> or <code>Source code (zip)</code></strong> — those archives omit Git LFS binaries (<code>.dll</code>, <code>.uasset</code>, <code>.umap</code>) and will cause <code>UnrealEditor.exe - Bad Image (0xc000012f)</code>.</li>
+    <li><a href="https://github.com/Forward-Development/CCD2_VehicleKit/tree/main" target="_blank" rel="noopener">https://github.com/Forward-Development/CCD2_VehicleKit/tree/main</a></li>
     <li>Extract the project to a <strong>short path using Latin characters only and no spaces</strong>, e.g. <code>D:\Modding\CCD2_VehicleKit\</code>.</li>
 </ul>
 </li>
@@ -228,7 +255,7 @@ Right-click any folder in the Content Browser and select <strong>Show in Explore
         </tr>
         <tr>
             <td><strong>Virtual Texture (<code>VT</code>)</strong></td>
-            <td>A streaming texture format required for all textures used in your mod.</td>
+            <td>A streaming texture format required for all 3D textures used in your mod <em>(except UI preview textures <code>BaseTexture</code>/<code>VehicleMask</code> for <code>MI_Mod_VehicleIcon</code>, where VT must be disabled)</em>.</td>
         </tr>
         <tr>
             <td><strong>Blueprint Class (<code>Actor</code>, <code>V_*</code>)</strong></td>
@@ -268,8 +295,7 @@ The project includes the <code>SimulatorMinimal</code> editor plugin. As soon as
 </div>
 <hr>
 <h2 id="4-mod-folder-structure--sample-vehicle-ciebensvgruppe">4. Mod Folder Structure &amp; Sample Vehicle <code>CieBensVGruppe</code></h2>
-<p>All files for your vehicle must reside inside a single folder:<br>
-<code>Plugins/Mods/Content/&lt;ModName&gt;/</code> (in Windows Explorer) or <code>Plugins/Mods Content/&lt;ModName&gt;/</code> (in UE Content Browser).</p>
+<p>Create a separate folder for each vehicle directly under <code>Plugins/Mods/Content/</code>. Keep the vehicle assets, physics files, and sound banks in that folder. The folder appears as <code>Plugins/Mods/Content/&lt;ModName&gt;/</code> in Windows Explorer and <code>Plugins/Mods Content/&lt;ModName&gt;/</code> in the UE Content Browser.</p>
 <pre><code class="language-text">Plugins/Mods/Content/&lt;ModName&gt;/
 ├── V_&lt;ModName&gt;.uasset         ← Vehicle Actor (Blueprint Class)
 ├── DA_&lt;ModName&gt;.uasset        ← Vehicle specification (PDA_PrototypedVehicleSpecification)
@@ -290,10 +316,7 @@ The project includes the <code>SimulatorMinimal</code> editor plugin. As soon as
 </ul>
 <div class="alert alert-note">
     <div class="alert-title">Note</div>
-<p><strong>You do NOT need to delete <code>CieBensVGruppe</code> before building your mod!</strong><br>
-Inside the <code>CieBensVGruppe</code> folder there is a special ignore label named <strong><code>L_IGNORE</code></strong> — thanks to it, <code>CieBensVGruppe</code> will <strong>not</strong> be packed into your <code>.pak</code> when you run <code>build_mod_dlc.bat</code>.<br>
-However, if you decide to build your own car <em>by editing or duplicating <code>CieBensVGruppe</code></em>, in addition to renaming the folder and key assets you <strong>must delete the <code>L_IGNORE</code> file</strong> from your vehicle's folder — otherwise your car will be excluded from the <code>.pak</code>!</p>
-
+<p><strong>You can keep <code>CieBensVGruppe</code> in the project.</strong> A single run of <code>build_mod_dlc.bat</code> packages each mod separately. If you create <code>MyFirstCar</code> alongside the sample, you’ll find both <code>CieBensVGruppe.pak</code> and <code>MyFirstCar.pak</code> in <code>Saved/DLC/Windows/</code>. Use only <code>MyFirstCar.pak</code> to test and publish your vehicle.</p>
 </div>
 <hr>
 <p><strong>Next step:</strong> proceed to <strong><a href="./01_Minimal_Car_QuickStart.html">Module 1. Minimal Car (Quick Start)</a></strong> to build and drive your first vehicle in-game.</p>

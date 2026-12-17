@@ -1,0 +1,263 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7. Custom Blueprint Logic</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true });</script>
+    <style>
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2328;
+            background-color: #ffffff;
+        }
+        h1, h2, h3, h4 {
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+        h1 { font-size: 2em; padding-bottom: 0.3em; border-bottom: 1px solid #d0d7de; }
+        h2 { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid #d0d7de; }
+        h3 { font-size: 1.25em; }
+        hr { height: 0.25em; padding: 0; margin: 24px 0; background-color: #d0d7de; border: 0; }
+        a { color: #0969da; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+        th, td { border: 1px solid #d0d7de; padding: 8px 12px; text-align: left; vertical-align: top; }
+        th { background: #f6f8fa; font-weight: 600; }
+        tr:nth-child(even) { background: #f6f8fa; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        code { background: #eff1f3; padding: 2px 5px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 85%; }
+        pre { background: #f6f8fa; padding: 14px; border-radius: 6px; overflow-x: auto; border: 1px solid #d0d7de; }
+        pre code { background: transparent; padding: 0; font-size: 100%; }
+        pre.mermaid { background: #ffffff; text-align: center; }
+        .alert { padding: 12px 16px; margin: 16px 0; border-left: 4px solid; border-radius: 6px; background: #f6f8fa; }
+        .alert-title { font-weight: 600; margin-bottom: 6px; }
+        .alert p:last-child, .alert ul:last-child, .alert ol:last-child { margin-bottom: 0; }
+        .alert-note { border-left-color: #0969da; background-color: #ddf4ff; }
+        .alert-note .alert-title { color: #0969da; }
+        .alert-tip { border-left-color: #1a7f37; background-color: #dafbe1; }
+        .alert-tip .alert-title { color: #1a7f37; }
+        .alert-important { border-left-color: #8250df; background-color: #fbefff; }
+        .alert-important .alert-title { color: #8250df; }
+        .alert-warning { border-left-color: #9a6700; background-color: #fff8c5; }
+        .alert-warning .alert-title { color: #9a6700; }
+        .alert-caution { border-left-color: #cf222e; background-color: #ffebe9; }
+        .alert-caution .alert-title { color: #cf222e; }
+        ul.checklist { list-style-type: none; padding-left: 0; }
+        ul.checklist li { margin-bottom: 8px; }
+        ul.checklist input[type="checkbox"] { margin-right: 8px; }
+        figure.doc-figure { margin: 16px 0; padding: 10px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; text-align: center; }
+        figure.doc-figure img { max-width: 100%; height: auto; border-radius: 4px; display: block; margin: 0 auto; }
+        figure.doc-figure figcaption { margin-top: 8px; font-size: 0.9em; color: #57606a; }
+        body { overflow-wrap: anywhere; }
+        @media (max-width: 760px) {
+            body { padding: 14px; }
+            table { display: block; overflow-x: auto; overflow-wrap: normal; }
+        }
+    </style>
+</head>
+<body>
+<h1 id="module-7-custom-blueprint-logic">Module 7. Custom Blueprint Logic</h1>
+<p><strong>Navigation:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Minimal Car</a> | <a href="./02_Exterior_Lights_and_World.html">02. Exterior, Lights &amp; World</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Interior, Dashboard &amp; Cameras</a> | <a href="./04_Mirrors_and_Wipers.html">04. Mirrors &amp; Wipers</a> | <a href="./05_Sounds_and_FMOD.html">05. Sounds &amp; FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Specifications &amp; Physics Tuning</a> | <strong>07. Custom Blueprint Logic</strong> | <a href="./08_Vehicle_Interfaces.html">08. Vehicle Interface Reference</a> | <a href="./09_Localization.html">09. Localization</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Cheat Sheet &amp; Final Checklist</a></p>
+<hr>
+<p>In this module, you’ll read vehicle physics data in Blueprint and respond to player input. The working example from <code>CieBensVGruppe</code> shows how the key turns smoothly when the player switches on the ignition and engages the starter.</p>
+<ul>
+    <li><a href="#1-creating-custom-logic">1. Creating Custom Logic</a></li>
+    <li><a href="#2-accessing-the-vehicle">2. Accessing the Vehicle</a></li>
+    <li><a href="#3-working-with-vehiclelib-channels">3. Working with VehicleLib Channels</a></li>
+    <li><a href="#4-worked-example--turning-the-ignition-key">4. Worked Example — Turning the Ignition Key</a></li>
+</ul>
+<hr>
+<h2 id="1-creating-custom-logic">1. Creating Custom Logic</h2>
+<p>To add custom vehicle behavior, right-click in the <strong>Content Browser</strong>, select <strong>Blueprint Class → Actor Component</strong>, and add the component to <code>V_&lt;ModName&gt;</code>. An actor component can control an active spoiler, extra gauges, or wheel slip effects. For skeletal mesh animations, use an <strong>Animation Blueprint</strong>.</p>
+<div class="alert alert-caution">
+    <div class="alert-title">Caution</div>
+<p><strong>Keep custom logic out of the Vehicle Actor’s Event Graph.</strong> Leave <strong>Control Asset Data</strong> empty on your custom <code>ActorComponent</code>. Assigning a <code>ControlBlock</code> lets the game handle it as a built-in component.</p>
+</div>
+<hr>
+<h2 id="2-accessing-the-vehicle">2. Accessing the Vehicle</h2>
+<p>At runtime, <strong>the player’s vehicle Pawn already implements both interfaces</strong>. Inside your <code>ActorComponent</code>, <strong>Get Owner</strong> returns this Pawn. Use it as the <strong>Target</strong> for interface calls.</p>
+<h3 id="21-vehicleinterface">2.1. VehicleInterface</h3>
+<p>Use this interface to access the vehicle itself. <strong>Get Root Mesh</strong> returns its main mesh, <strong>Get Physics</strong> provides the physics interface, and <strong>Has Valid Physics</strong> checks whether the physics model is ready. This interface also manages attached vehicles.</p>
+<h3 id="22-vehiclephysicsinterface">2.2. VehiclePhysicsInterface</h3>
+<p>Use this interface to read and set physics inputs, read outputs, set states, and subscribe to events. You can also query a part’s velocity, check wheel contact with the road, or respond to collisions.</p>
+<figure class="doc-figure">
+    <img src="./images/m7_interfaces.png" alt="Calling VehicleInterface and VehiclePhysicsInterface functions" loading="lazy">
+    <figcaption>Calling VehicleInterface and VehiclePhysicsInterface functions</figcaption>
+</figure>
+<p>The screenshot shows two ways to call an interface. A successful <strong>Cast To</strong> gives you an interface reference you can reuse. A <strong>Message</strong> call (envelope icon) takes the Pawn directly. In either case, <strong>Get Input Int</strong> reads an integer physics input and <strong>Get Root Mesh</strong> returns the vehicle mesh.</p>
+<div class="alert alert-tip">
+    <div class="alert-title">Tip</div>
+<p>In an <strong>Animation Blueprint</strong>, use <strong>Try Get Pawn Owner</strong> to get the vehicle Pawn. <strong>Get Owning Component</strong> returns the skeletal mesh component itself. In the example below, it controls when the key animation updates.</p>
+</div>
+<p><strong>Function and event reference in Module 8</strong> · <a href="./08_Vehicle_Interfaces.html#1-vehicleinterface-reference">VehicleInterface</a> · <a href="./08_Vehicle_Interfaces.html#2-vehiclephysicsinterface-reference">VehiclePhysicsInterface</a></p>
+<hr>
+<h2 id="3-working-with-vehiclelib-channels">3. Working with VehicleLib Channels</h2>
+<p>Each channel in the physics XML has an external name and a data type. Use the external <code>Name</code> in the Blueprint <strong>Name</strong> field. For example, in <code>AwdAuto.xml</code> the input <code>Ignition</code> passes its value to the <code>IgnitionKey</code> component. Enter <code>Ignition</code> in <strong>Get Input Int</strong>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Channel</th>
+            <th>Purpose</th>
+            <th>Examples</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Input</strong></td>
+            <td>Control inputs</td>
+            <td><code>Ignition</code>, <code>Accelerator</code></td>
+        </tr>
+        <tr>
+            <td><strong>Output</strong></td>
+            <td>Simulation outputs</td>
+            <td><code>RPM</code>, <code>Speed</code></td>
+        </tr>
+        <tr>
+            <td><strong>State</strong></td>
+            <td>Internal component states</td>
+            <td>Values defined in <code>&lt;StateElements&gt;</code></td>
+        </tr>
+    </tbody>
+</table>
+<p>The channel type determines the function suffix. VehicleLib uses <code>Boolean</code> for <code>Bool</code>, <code>Integer</code> for <code>Int</code>, and <code>Real</code> for <code>Double</code>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>VehicleLib</th>
+            <th>Blueprint</th>
+            <th>Input</th>
+            <th>Output</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Boolean</code></td>
+            <td><code>Boolean</code></td>
+            <td><code>Get Input Bool</code></td>
+            <td><code>Get Output Bool</code></td>
+        </tr>
+        <tr>
+            <td><code>Integer</code></td>
+            <td><code>Integer</code></td>
+            <td><code>Get Input Int</code></td>
+            <td><code>Get Output Int</code></td>
+        </tr>
+        <tr>
+            <td><code>Real</code></td>
+            <td><code>Double</code></td>
+            <td><code>Get Input Double</code></td>
+            <td><code>Get Output Double</code></td>
+        </tr>
+    </tbody>
+</table>
+<p>Use <strong>Get Input</strong> for a single reading. To respond to changes, use the matching <strong>Subscribe on Input</strong> function. The ignition key only needs an event when its position changes, so there’s no need to poll <code>Ignition</code> on <strong>Event Tick</strong>.</p>
+<p><strong>VehicleLib</strong> · <a href="../VehicleLib_HTML/02_Named_IO_and_States.html#1-structure-of-inputelements-inputprocessors-outputelements-and-stateelements-sections">Channel definitions</a> · <a href="../VehicleLib_HTML/02_Named_IO_and_States.html#21-input-channels-inputelements-and-inputprocessors--one-input-per-row">Input channels</a> · <a href="../VehicleLib_HTML/02_Named_IO_and_States.html#22-state-channels-stateelements--one-state-per-row">States</a> · <a href="../VehicleLib_HTML/02_Named_IO_and_States.html#23-output-channels-outputelements--one-output-per-row">Output channels</a></p>
+<hr>
+<h2 id="4-worked-example--turning-the-ignition-key">4. Worked Example — Turning the Ignition Key</h2>
+<p>Open <code>V_CieBensVGruppe</code> and locate the <code>StarterKey</code> component. The example assets are in <code>Plugins/Mods/Content/CieBensVGruppe/</code>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Asset</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Meshes/SM_CieBensVGruppe_StarterKey</code></td>
+            <td>Key skeletal mesh</td>
+        </tr>
+        <tr>
+            <td><code>Meshes/SM_CieBensVGruppe_StarterKey_Skeleton</code></td>
+            <td>Key skeleton</td>
+        </tr>
+        <tr>
+            <td><code>Blueprints/ABP_StarterKey</code></td>
+            <td>Key logic and animation</td>
+        </tr>
+    </tbody>
+</table>
+<h3 id="41-key-mesh">4.1. Key Mesh</h3>
+<p>The key is a <strong>Skeletal Mesh</strong> with one bone, <code>Bone01</code>. Its rotation axis runs through the center of the lock. An offset axis would make the key swing in an arc. The vehicle’s skeletal mesh component uses <code>ABP_StarterKey</code> as its <strong>Animation Blueprint</strong>.</p>
+<figure class="doc-figure">
+    <img src="./images/m7_starter_key.png" alt="Position of Bone01 relative to the ignition key" loading="lazy">
+    <figcaption>Position of Bone01 relative to the ignition key</figcaption>
+</figure>
+<h3 id="42-reading-the-key-position">4.2. Reading the Key Position</h3>
+<p>The <code>Ignition</code> input is an <code>Integer</code>. In <code>ABP_StarterKey</code>, each of its three values corresponds to a different angle.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Ignition</th>
+            <th>Key position</th>
+            <th>TargetRotate (Z)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>0</code></td>
+            <td>Off</td>
+            <td>0°</td>
+        </tr>
+        <tr>
+            <td><code>1</code></td>
+            <td>Ignition on</td>
+            <td>60°</td>
+        </tr>
+        <tr>
+            <td><code>2</code></td>
+            <td>Starter engaged</td>
+            <td>90°</td>
+        </tr>
+    </tbody>
+</table>
+<p>The angles and rotation axis depend on the mesh. Only <code>Z</code> changes in this example. Two <code>Rotator</code> variables store the current rotation (<code>CurrentRotation</code>) and the target (<code>TargetRotate</code>).</p>
+<figure class="doc-figure">
+    <img src="./images/m7_ignition_event.png" alt="Subscribing to Ignition and choosing the target angle from Curr" loading="lazy">
+    <figcaption>Subscribing to Ignition and choosing the target angle from Curr</figcaption>
+</figure>
+<p>On <strong>Event Blueprint Begin Play</strong>, the animation gets the Pawn through <strong>Try Get Pawn Owner</strong>, subscribes to <code>Ignition</code> with <strong>Subscribe on Input Int</strong>, and enables updates. When the input changes, <code>OnReceive</code> receives the vehicle (<code>Vehicle</code>), previous value (<code>Prev</code>), and new value (<code>Curr</code>).</p>
+<p><code>OnReceive</code> turns updates back on through <strong>Set Enable</strong>. <strong>Switch on Int</strong> uses <code>Curr</code> to select the angle and updates <code>TargetRotate</code>. For example, when the input changes from <code>2</code> to <code>1</code>, the key returns from 90° to 60°.</p>
+<p><strong>VehicleLib</strong> · <a href="../VehicleLib_HTML/05_Components_Chassis_and_Subsystems.html#25-ignitionkeyprocessor--ignition-switch-controller">Ignition switch controller (IgnitionKeyProcessor)</a></p>
+<h3 id="43-smoothing-the-rotation">4.3. Smoothing the Rotation</h3>
+<figure class="doc-figure">
+    <img src="./images/m7_animation_update.png" alt="Updating the key rotation until the movement finishes" loading="lazy">
+    <figcaption>Updating the key rotation until the movement finishes</figcaption>
+</figure>
+<p>While the animation is active, <strong>Event Blueprint Update Animation</strong> calls <code>InterpolateCurrentToTargetRotate</code>. It moves the key toward its target using the elapsed time since the last frame (<code>Delta Time X</code>). Higher <code>Speed</code> values make the key turn faster. The example uses <code>Speed = 10.0</code>.</p>
+<figure class="doc-figure">
+    <img src="./images/m7_rotation_interp.png" alt="InterpolateCurrentToTargetRotate and its completion check" loading="lazy">
+    <figcaption>InterpolateCurrentToTargetRotate and its completion check</figcaption>
+</figure>
+<p><strong>RInterp To</strong> calculates the next rotation. The <code>Current Rotate</code> parameter is passed by reference, so <strong>Set Rotator (by ref)</strong> writes the result directly to <code>CurrentRotation</code>. When the rotations match within a tolerance of <code>0.001</code>, the function returns <code>Finished = True</code> and <strong>Set Enable</strong> turns updates off.</p>
+<h3 id="44-rotating-the-bone-in-the-animgraph">4.4. Rotating the Bone in the AnimGraph</h3>
+<figure class="doc-figure">
+    <img src="./images/m7_key_animgraph.png" alt="Applying CurrentRotation to Bone01" loading="lazy">
+    <figcaption>Applying CurrentRotation to Bone01</figcaption>
+</figure>
+<p>In the <strong>AnimGraph</strong>, <strong>Transform (Modify) Bone</strong> applies <code>CurrentRotation</code> to <code>Bone01</code>. With <code>Alpha = 1.0</code>, the full rotation takes effect. <strong>Local To Component</strong> and <strong>Component To Local</strong> convert the pose to component space and back.</p>
+<h3 id="45-pausing-updates-while-idle">4.5. Pausing Updates While Idle</h3>
+<figure class="doc-figure">
+    <img src="./images/m7_key_enable.png" alt="SetEnable controls animation playback and component updates" loading="lazy">
+    <figcaption>SetEnable controls animation playback and component updates</figcaption>
+</figure>
+<p><code>SetEnable</code> gets the key component through <strong>Get Owning Component</strong>. When <code>Enable = True</code>, it resumes animation and enables the component’s <strong>Tick</strong>. When <code>Enable = False</code>, <strong>Pause Anims</strong> becomes <code>True</code> and <strong>Set Component Tick Enabled</strong> stops per-frame updates on that component. The <code>Ignition</code> subscription stays active.</p>
+<div class="alert alert-tip">
+    <div class="alert-title">Tip</div>
+<p>Test the sequence <code>0 → 1 → 2 → 1 → 0</code> in the game. The key should move smoothly through <code>0° → 60° → 90° → 60° → 0°</code> and respond again after a pause. You can use the same approach for steering column switches, buttons, and levers.</p>
+</div>
+<hr>
+<p>Open <strong><a href="./08_Vehicle_Interfaces.html">Module 8. Vehicle Interface Reference</a></strong> for the functions, event parameters, and structure fields of both interfaces.</p>
+
+</body>
+</html>

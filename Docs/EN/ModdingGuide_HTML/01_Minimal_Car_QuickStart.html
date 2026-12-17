@@ -62,7 +62,7 @@
 </head>
 <body>
 <h1 id="module-1-quick-start-minimal-working-vehicle">Module 1. Quick Start: Minimal Working Vehicle</h1>
-<p><strong>Navigation:</strong> <a href="./README.html">README</a> | <strong>01. Minimal Car</strong> | <a href="./02_Exterior_Lights_and_World.html">02. Exterior, Lights &amp; World</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Interior, Dashboard &amp; Cameras</a> | <a href="./04_Mirrors_and_Wipers.html">04. Mirrors &amp; Wipers</a> | <a href="./05_Sounds_and_FMOD.html">05. Sounds &amp; FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Specs, Logic &amp; Reference</a></p>
+<p><strong>Navigation:</strong> <a href="./README.html">README</a> | <strong>01. Minimal Car</strong> | <a href="./02_Exterior_Lights_and_World.html">02. Exterior, Lights &amp; World</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Interior, Dashboard &amp; Cameras</a> | <a href="./04_Mirrors_and_Wipers.html">04. Mirrors &amp; Wipers</a> | <a href="./05_Sounds_and_FMOD.html">05. Sounds &amp; FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Specifications &amp; Physics Tuning</a> | <a href="./07_Custom_Blueprint_Logic.html">07. Custom Blueprint Logic</a> | <a href="./08_Vehicle_Interfaces.html">08. Vehicle Interface Reference</a> | <a href="./09_Localization.html">09. Localization</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Cheat Sheet &amp; Final Checklist</a></p>
 <hr>
 <p>In this module, you will go <strong>from an empty folder to a drivable vehicle in-game</strong>: prepare and import a body and 4 wheels, assign basic materials, hook up minimal physics, assemble the Vehicle Actor with a basic camera, create the specification asset (<code>DA_*</code>), build a <code>.pak</code>, test it locally in <strong>City Car Driving 2.0</strong>, and learn how to publish it to Steam Workshop.</p>
 <div class="alert alert-note">
@@ -164,7 +164,14 @@ In Unreal Engine, 1 unit = <strong>1 centimeter</strong>, the front of the car f
     <li><strong>Model scale:</strong>
 <ul>
     <li>In Unreal Engine, the car must have real-world dimensions in centimeters (e.g., length ~450 cm, width ~180 cm, height ~150 cm).</li>
-    <li>If you modeled in Blender in meters (<code>Unit Scale = 1.0</code>) and export scaling causes issues, scale the model up by <strong>100x</strong> directly in Blender and apply transforms (<strong><code>Ctrl + A</code> → <code>Apply All Transforms</code></strong>), or work in centimeters from the start (<code>Scene Properties → Units → Metric</code>, <code>Unit Scale = 0.01</code>, <code>Length = Centimeters</code>) with <code>Scale = 1.0</code> applied.</li>
+    <li>Before you start modeling, configure the Blender scene units for Unreal Engine. Under <strong>Scene Properties → Units</strong>, set the following values:
+<ul>
+    <li><strong>Unit System:</strong> <code>Metric</code></li>
+    <li><strong>Unit Scale:</strong> <code>0.01</code></li>
+    <li><strong>Length:</strong> <code>Centimeters</code></li>
+</ul>
+</li>
+    <li>Model the car at its real-world dimensions. Before exporting, make sure you have applied the scale to all objects (<code>Scale = 1.0, 1.0, 1.0</code>).</li>
 </ul>
 </li>
     <li><strong>Axis orientation in FBX Export (<code>File → Export → FBX</code>):</strong>
@@ -216,8 +223,6 @@ In Unreal Engine, 1 unit = <strong>1 centimeter</strong>, the front of the car f
     <li><strong><code>Offset Uniform Scale</code></strong> and <strong><code>Build Scale</code></strong> — leave both at <strong><code>1.0</code></strong> (default).</li>
 </ul>
 </li>
-</ol>
-<ol>
     <li>Click <strong>Import All</strong>.</li>
     <li><strong>Quick size check after import:</strong> double-click the imported body mesh. In the top-left of the 3D viewport, check <strong><code>Approx Size</code></strong>. A regular passenger car should read around <code>450 × 180 × 150</code> (centimeters). If it reads <code>4 × 2 × 1</code>, the model exported 100x too small — return to Step 2.1!</li>
 </ol>
@@ -231,7 +236,7 @@ In Unreal Engine, 1 unit = <strong>1 centimeter</strong>, the front of the car f
     <img src="./images/m1_collision_menu.png" alt="Collision menu — selecting Auto Convex Collision" loading="lazy">
     <figcaption>Collision menu — selecting Auto Convex Collision</figcaption>
 </figure>
-<ol>
+<ol start="3">
     <li>The <strong><code>Convex Decomposition</code></strong> panel opens with three parameters:
 <ul>
     <li><strong><code>Hull Count</code></strong> — for passenger cars, there is no reason to set this higher than <strong><code>1</code></strong>. If the vehicle has an open truck bed or other pronounced concave areas, you can increase this number.</li>
@@ -244,7 +249,7 @@ In Unreal Engine, 1 unit = <strong>1 centimeter</strong>, the front of the car f
     <img src="./images/m1_collision_convex_decomposition.png" alt="Convex Decomposition panel for body auto-collision settings" loading="lazy">
     <figcaption>Convex Decomposition panel for body auto-collision settings</figcaption>
 </figure>
-<ol>
+<ol start="4">
     <li>Click <strong><code>Apply</code></strong> and save the asset (<strong>Save</strong> / <code>Ctrl + S</code>).<br>
 <em>(Any collision shape can be removed at any time by selecting it in the 3D viewport and pressing <strong><code>Delete</code></strong>.)</em></li>
 </ol>
@@ -271,7 +276,7 @@ You must strictly create <strong>Material Instances</strong> inheriting from the
 <h4 id="preparing-textures-if-importing-your-own">Preparing Textures (if importing your own)</h4>
 <p>Drag your textures (<code>.png</code> / <code>.tga</code>) into <code>MyFirstCar/Textures</code>. Double-click each imported texture:</p>
 <ol>
-    <li><strong>Virtual Texture (required for ALL mod textures!):</strong> in <strong>Details</strong> (right panel), search <code>Virtual</code> and enable <strong><code>Virtual Texture Streaming</code></strong>. A <code>VT</code> badge will appear in the texture thumbnail corner.</li>
+    <li><strong>Virtual Texture (required for all 3D mod textures!):</strong> in <strong>Details</strong> (right panel), search <code>Virtual</code> and enable <strong><code>Virtual Texture Streaming</code></strong>. A <code>VT</code> badge will appear in the texture thumbnail corner. <em>(Exception: UI preview and mask textures for <code>MI_Mod_VehicleIcon</code> must have <code>Virtual Texture Streaming</code> <strong>disabled</strong>.)</em></li>
 </ol>
 <figure class="doc-figure">
     <img src="./images/m1_texture_virtual_texture.png" alt="Enabling Virtual Texture Streaming on a texture" loading="lazy">
@@ -301,7 +306,7 @@ You must strictly create <strong>Material Instances</strong> inheriting from the
     <li>Double-click each <code>MI_*</code>, check the boxes next to parameters you want to override (color/textures), assign your textures, and click <strong>Save</strong>.</li>
     <li>Open the body and wheel Static Meshes and assign your <code>MI_*</code> assets to their <strong>Material Slots</strong> in Details. Click <strong>Save</strong>.</li>
 </ol>
-<p><em>(Full reference for all 14 <code>MI_Mod_*</code> materials, liveries, glass, and lights is in <a href="./02_Exterior_Lights_and_World.html">Module 2</a> and <a href="./03_Interior_Dashboard_Cameras_Seats.html">Module 3</a>.)</em></p>
+<p><em>(Full reference for all 15 <code>MI_Mod_*</code> materials, body painting, liveries, glass, and lights is in <a href="./02_Exterior_Lights_and_World.html">Module 2</a> and <a href="./03_Interior_Dashboard_Cameras_Seats.html">Module 3</a>.)</em></p>
 <hr>
 <h2 id="step-4-assembling-the-minimal-vehicle-actor-v_myfirstcar">Step 4. Assembling the Minimal Vehicle Actor (<code>V_MyFirstCar</code>)</h2>
 <p>The Vehicle Actor is a Blueprint container holding the body, wheels, and cameras.</p>
@@ -488,7 +493,13 @@ InteraxleDistance = 2.75   ; = (MountFront.X - MountBack.X)</code></pre>
     <li>Fill out the <strong>mandatory specifications</strong> (<strong>Vehicle Specifications</strong> section):
 <ul>
     <li><strong><code>Name</code>:</strong> the vehicle's display name in-game (type text directly; no String Table is needed).</li>
-    <li><strong><code>Image</code>:</strong> menu preview image (import any <code>.png</code> into <code>Textures/</code> with Virtual Texture enabled, or temporarily pick an existing one).</li>
+    <li><strong><code>Image</code>:</strong> menu preview for your vehicle. Two options are supported:
+<ul>
+    <li><em>Simple (static preview):</em> any <code>Texture2D</code> (<code>.png</code> with <code>Virtual Texture Streaming</code> <strong>disabled</strong>).</li>
+    <li><em>Tintable preview (recommended):</em> create a <code>Material Instance</code> inheriting from <strong><code>MI_Mod_VehicleIcon</code></strong> (e.g., <code>Materials/MI_MyFirstCar_VehicleIcon</code>), assign the vehicle preview render to <strong><code>BaseTexture</code></strong> and a black-and-white mask of paintable body areas to <strong><code>VehicleMask</code></strong> (white = tinted, black = unchanged; both textures must have <strong><code>Virtual Texture Streaming = False</code></strong>). The vehicle card in the menu will then recolor dynamically when switching paint presets! <em>(Reference example: <code>CieBensVGruppe/Materials/MI_CieBensVGruppe_VehicleIcon</code>.)</em></li>
+</ul>
+</li>
+    <li><strong><code>Color Presets</code>:</strong> factory paint palette available to the player in the vehicle selection menu (Sandbox / Driving School). Pre-populated with default presets from <code>PDA_PrototypedVehicleSpecification</code> — keep them as-is or customize your own (<code>Color</code>, <code>Roughness</code> from <code>0.0</code> to <code>1.0</code>, and <code>Metallic</code>).</li>
     <li><strong><code>Class</code>:</strong> choose the vehicle class from the dropdown (e.g., <code>Economy</code>).</li>
     <li><strong><code>Engine Types</code>:</strong> click <code>+</code> to add <strong>at least one</strong> engine entry — required because it defines the vehicle's <strong><code>Fuel Type</code></strong> (<code>Gasoline</code>, <code>Diesel</code>, etc.).</li>
     <li><strong><code>Transmission Types</code>:</strong> it is best to add both <code>Automatic</code> and <code>Manual</code> and bind them to <code>options.xml</code>:
@@ -518,15 +529,20 @@ InteraxleDistance = 2.75   ; = (MountFront.X - MountBack.X)</code></pre>
 <ol>
     <li>Make sure all UE assets are saved (<strong>File → Save All</strong>).</li>
     <li>In the root of <code>CCD2_VehicleKit</code>, double-click <strong><code>build_mod_dlc.bat</code></strong>.</li>
-    <li>Wait for the console to finish. On success, you will see:
-<pre><code class="language-text">DLC build successful: ...\Saved\DLC\Windows\Mods.pak</code></pre>
-<p><em>(The sample vehicle <code>CieBensVGruppe</code> contains the <code>L_IGNORE</code> label and is automatically excluded from your <code>.pak</code>.)</em></p>
+    <li>Wait for <code>DLC build successful</code>. The script prints the output folder and lists the files in it. For a project with the sample vehicle and <code>MyFirstCar</code>, the output looks like this.
+<pre><code class="language-text">DLC build successful: D:\Modding\CCD2_VehicleKit\Saved\DLC\Windows\
+  - CieBensVGruppe.pak
+  - MyFirstCar.pak</code></pre>
 </li>
-    <li>Open <code>\Saved\DLC\Windows\</code>, find <strong><code>Mods.pak</code></strong>, and <strong>rename it</strong> to your mod's name, e.g. <strong><code>MyFirstCar.pak</code></strong>.</li>
+    <li>Open <code>Saved\DLC\Windows\</code> in your project. Each mod gets <strong>its own <code>.pak</code> named after its folder</strong>. For <code>Plugins/Mods/Content/MyFirstCar/</code>, use <strong><code>MyFirstCar.pak</code></strong>. No renaming is needed.</li>
 </ol>
+<div class="alert alert-note">
+    <div class="alert-title">Note</div>
+<p><strong>If your package is missing</strong>, check that the mod folder contains saved assets such as <code>V_MyFirstCar</code> and <code>DA_MyFirstCar</code>. Unreal Engine must cook at least one <code>.uasset</code> from the folder or its subfolders for the script to create a package. Folders containing only configuration files are skipped.</p>
+</div>
 <h3 id="72-local-testing-in-city-car-driving-20-before-publishing">7.2. Local Testing in City Car Driving 2.0 (Before Publishing)</h3>
 <ol>
-    <li>Copy your renamed <strong><code>MyFirstCar.pak</code></strong> into your installed game folder:
+    <li>To test your vehicle, copy only <strong><code>MyFirstCar.pak</code></strong> to the installed game’s <code>Paks</code> folder.
 <pre><code class="language-text">&lt;Game Install Directory&gt;\CityCarDriving2\Content\Paks\</code></pre>
 </li>
     <li>Launch <strong>City Car Driving 2.0</strong> and pick your car in the vehicle selection menu.</li>
@@ -542,7 +558,7 @@ InteraxleDistance = 2.75   ; = (MountFront.X - MountBack.X)</code></pre>
     <li><input type="checkbox" disabled> Lightly touching a curb or wall triggers <code>Body</code> collision properly.</li>
 </ul>
 <h3 id="74-publishing-to-steam-workshop">7.4. Publishing to Steam Workshop</h3>
-<p>When your mod is tested and ready to share, follow <strong>Step 4</strong> of the official Steam Workshop publishing guide:</p>
+<p>Publish the same <strong><code>MyFirstCar.pak</code></strong> that you tested in the game. Follow <strong>Step 4</strong> of the official Steam Workshop publishing guide.</p>
 <ul>
     <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3763865332" target="_blank" rel="noopener">https://steamcommunity.com/sharedfiles/filedetails/?id=3763865332</a></li>
 </ul>

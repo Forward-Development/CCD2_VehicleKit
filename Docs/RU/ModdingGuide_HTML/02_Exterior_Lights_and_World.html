@@ -169,7 +169,7 @@
 </head>
 <body>
 <h1 id="модуль-2-экстерьер-оптика-подвеска-и-взаимодействие-с-миром">Модуль 2. Экстерьер, оптика, подвеска и взаимодействие с миром</h1>
-<p><strong>Навигация:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Минимальный автомобиль</a> | <strong>02. Экстерьер, свет и мир</strong> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <a href="./04_Mirrors_and_Wipers.html">04. Зеркала и дворники</a> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Комплектации, логика и шпаргалка</a></p>
+<p><strong>Навигация:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Минимальный автомобиль</a> | <strong>02. Экстерьер, свет и мир</strong> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <a href="./04_Mirrors_and_Wipers.html">04. Зеркала и дворники</a> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Спецификации и настройка физики</a> | <a href="./07_Custom_Blueprint_Logic.html">07. Пользовательская логика</a> | <a href="./08_Vehicle_Interfaces.html">08. Справочник интерфейсов</a> | <a href="./09_Localization.html">09. Локализация</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Шпаргалка и финальная проверка</a></p>
 <hr>
 <p>После прохождения <a href="./01_Minimal_Car_QuickStart.html">Модуля 1</a> ваш автомобиль уже ездит. В этом модуле мы доведём до ума внешний вид и взаимодействие с игровым миром:</p>
 <ul>
@@ -227,6 +227,17 @@
 <h3 id="12-родительские-материалы-экстерьера">1.2. Родительские материалы экстерьера</h3>
 <h4 id="окрашенная-часть-кузова-mi_mod_carpaint">Окрашенная часть кузова — <code>MI_Mod_CarPaint</code></h4>
 <p>Позволяет настраивать базовую краску автомобиля, её блеск/металлик, а также подключать текстуру ливреи (<code>Livery</code>) с маской в альфа-канале.</p>
+<div class="alert alert-note">
+    <div class="alert-title">Примечание (NOTE)</div>
+<p><strong>Автоматическая перекраска в игре и <code>ControlBlock</code> <code>CarPaint</code>:</strong><br>
+В игре все слоты материалов, созданные от <strong><code>MI_Mod_CarPaint</code></strong> на любых <code>StaticMeshComponent</code> и <code>SkeletalMeshComponent</code> вашего Актора, <strong>автоматически регистрируются в системе покраски</strong> (работает и выбор цвета из <code>Color Presets</code> в меню, и перекраска в мастерской).</p>
+<p>Если нужно переопределить это поведение для конкретного меша, добавьте на компонент опциональный <strong><code>ControlBlock</code></strong> с именем <strong><code>CarPaint</code></strong> (<code>Asset User Data → Control Asset Data → Control Blocks</code>):</p>
+<ul>
+    <li><strong><code>Exclude</code></strong> (<code>Control Property Bool</code>): при <code>True</code> компонент полностью исключается из покраски.</li>
+    <li><strong><code>SlotNames</code></strong> (<code>Control Property String Array</code>): явный список имён слотов (<code>Material Slot Name</code>) на этом меше, которые должны краситься (вместо автопоиска по <code>MI_Mod_CarPaint</code>).</li>
+</ul>
+
+</div>
 <figure class="doc-figure">
     <img src="./images/m2_mat_carpaint.png" alt="Параметры Material Instance от MI_Mod_CarPaint" loading="lazy">
     <figcaption>Параметры Material Instance от MI_Mod_CarPaint</figcaption>
@@ -248,8 +259,7 @@
 <div class="alert alert-note">
     <div class="alert-title">Примечание (NOTE)</div>
 <p><strong>Про стёкла (<code>Inner</code> / <code>Outer</code>) и капли дождя на стекле:</strong><br>
-На текущий момент функционал капель дождя на стёклах в пользовательских (модерских) автомобилях ещё не реализован, поэтому жёстких требований по разделению стёкол нет — достаточно назначить <code>MI_Mod_Glass</code> на ваши меши стёкол.<br>
-Однако <strong>на будущее</strong> (когда поддержка капель и стирания дворниками появится для модов) потребуется разделять стёкла на внешние и внутренние поверхности (<code>*_Outer</code> и <code>*_Inner</code>), как это уже сделано в эталонной модели <code>CieBensVGruppe/Meshes/</code>.</p>
+В игре <code>MI_Mod_Glass</code> поддерживает симуляцию капель дождя и стирания дворниками. Чтобы включить капли на стёклах, разделяйте стёкла на наружные и внутренние меши (<code>*_Outter</code> и <code>*_Inner</code>, как в <code>CieBensVGruppe/Meshes/</code>), и настройте внутренние <code>*_Inner</code>-стёкла по инструкции в <strong><a href="./04_Mirrors_and_Wipers.html#3-стёкла-с-каплями-дождя-window">Модуле 4 (раздел 3. Стёкла с каплями дождя)</a></strong>.</p>
 
 </div>
 <hr>
@@ -530,6 +540,11 @@ flowchart TD
     <img src="./images/m2_license_plate_uv.png" alt="Требуемая UV-развёртка для автомобильного номерного знака" loading="lazy">
     <figcaption>Требуемая UV-развёртка для автомобильного номерного знака</figcaption>
 </figure>
+<div class="alert alert-tip">
+    <div class="alert-title">Совет (TIP)</div>
+<p><strong>Проверьте ориентацию UV-развёртки!</strong> Убедитесь, что текстура номерного знака отображается правильно, без поворота и зеркального отражения. Для проверки можно временно назначить тестовую текстуру с текстом или цифрами.</p>
+
+</div>
 <hr>
 <h2 id="5-взаимодействие-с-игровым-миром">5. Взаимодействие с игровым миром</h2>
 <p>Эти 3 компонента не обязательны для базового старта, но необходимы, чтобы автомобиль полноценно работал со всеми механиками симулятора (АЗС, внутриигровые триггеры, дождь).</p>
@@ -545,10 +560,22 @@ flowchart TD
     <figcaption>Настройка BoxCollision для зоны взаимодействия LogicBox</figcaption>
 </figure>
 <h3 id="52-топливный-бак-fueltank">5.2. Топливный бак (<code>FuelTank</code>)</h3>
-<p>Отвечает за работу заправки на АЗС.</p>
+<p>Для корректной работы заправки на АЗС необходимо указать расположение заливной горловины, сторону топливного лючка и объём топливного бака.</p>
 <ol>
-    <li>Добавьте <strong><code>SceneComponent</code></strong> (<code>+ Add → Scene</code>) и прикрепите его к компоненту с <strong>нулевыми трансформами относительно корня</strong> (например, напрямую к <code>DefaultSceneRoot</code> или <code>Body</code>).</li>
-    <li>Выставьте его позицию в районе лючка бензобака (если требуется) и добавьте <code>ControlBlock</code> с именем <strong><code>FuelTank</code></strong> (свойств добавлять не нужно — важен сам факт наличия блока).</li>
+    <li>В Акторе <code>V_&lt;ИмяМода&gt;</code> добавьте <strong><code>SceneComponent</code></strong> (<code>+ Add → Scene</code>) и прикрепите его к компоненту с <strong>нулевыми трансформами относительно корня</strong> (например, напрямую к <code>DefaultSceneRoot</code> или <code>Body</code>).</li>
+    <li>Выставьте <strong><code>Location</code></strong> компонента в месте расположения заливной горловины вашего автомобиля.</li>
+    <li>Сторону расположения топливного лючка игра определяет по <strong><code>Forward Vector</code></strong> компонента (локальная ось <code>+X</code>). Поверните компонент так, чтобы его ось <code>+X</code> была направлена наружу от кузова:
+<ul>
+    <li><strong>Лючок слева</strong> — <code>Rotation Z = -90°</code>.</li>
+    <li><strong>Лючок справа</strong> — <code>Rotation Z = 90°</code>.</li>
+</ul>
+</li>
+    <li>Добавьте на компонент <code>ControlBlock</code> с именем <strong><code>FuelTank</code></strong> (свойств добавлять не нужно).</li>
+    <li>В файле <strong><code>Vehicle.ini</code></strong> вашего мода в секции <code>[FuelTank]</code> задайте объём топливного бака в литрах. Например, для бака объёмом 70 литров:
+<pre><code class="language-ini">[FuelTank]
+Volume = 70
+</code></pre>
+</li>
 </ol>
 <h3 id="53-исключение-капель-дождя-из-салона-rainblocker">5.3. Исключение капель дождя из салона (<code>RainBlocker</code>)</h3>
 <p>Чтобы капли падающего дождя не пролетали сквозь крышу внутрь салона:</p>

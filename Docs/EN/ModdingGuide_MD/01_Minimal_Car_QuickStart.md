@@ -1,6 +1,6 @@
 # Module 1. Quick Start: Minimal Working Vehicle
 
-**Navigation:** [README](./README.md) | **01. Minimal Car** | [02. Exterior, Lights & World](./02_Exterior_Lights_and_World.md) | [03. Interior, Dashboard & Cameras](./03_Interior_Dashboard_Cameras_Seats.md) | [04. Mirrors & Wipers](./04_Mirrors_and_Wipers.md) | [05. Sounds & FMOD](./05_Sounds_and_FMOD.md) | [06. Specs, Logic & Reference](./06_Advanced_Specs_Logic_and_Reference.md)
+**Navigation:** [README](./README.md) | **01. Minimal Car** | [02. Exterior, Lights & World](./02_Exterior_Lights_and_World.md) | [03. Interior, Dashboard & Cameras](./03_Interior_Dashboard_Cameras_Seats.md) | [04. Mirrors & Wipers](./04_Mirrors_and_Wipers.md) | [05. Sounds & FMOD](./05_Sounds_and_FMOD.md) | [06. Specifications & Physics Tuning](./06_Advanced_Specs_Logic_and_Reference.md) | [07. Custom Blueprint Logic](./07_Custom_Blueprint_Logic.md) | [08. Vehicle Interface Reference](./08_Vehicle_Interfaces.md) | [09. Localization](./09_Localization.md) | [10. Cheat Sheet & Final Checklist](./10_Cheat_Sheet_and_Final_Checklist.md)
 
 ---
 
@@ -97,7 +97,11 @@ PowerCurves = ../Plugins/Mods/Content/MyFirstCar/Engine.csv
 Recommendations for exporting **FBX** from **Blender**:
 1. **Model scale:**
    - In Unreal Engine, the car must have real-world dimensions in centimeters (e.g., length ~450 cm, width ~180 cm, height ~150 cm).
-   - If you modeled in Blender in meters (`Unit Scale = 1.0`) and export scaling causes issues, scale the model up by **100x** directly in Blender and apply transforms (**`Ctrl + A` → `Apply All Transforms`**), or work in centimeters from the start (`Scene Properties → Units → Metric`, `Unit Scale = 0.01`, `Length = Centimeters`) with `Scale = 1.0` applied.
+   - Before you start modeling, configure the Blender scene units for Unreal Engine. Under **Scene Properties → Units**, set the following values:
+     - **Unit System:** `Metric`
+     - **Unit Scale:** `0.01`
+     - **Length:** `Centimeters`
+   - Model the car at its real-world dimensions. Before exporting, make sure you have applied the scale to all objects (`Scale = 1.0, 1.0, 1.0`).
 2. **Axis orientation in FBX Export (`File → Export → FBX`):**
    - Under **Transform**, set:
      - **Forward:** `-X Forward`
@@ -172,7 +176,7 @@ Import the wheels into `MyFirstCar/Meshes` the same way, **with one critical dif
 
 #### Preparing Textures (if importing your own)
 Drag your textures (`.png` / `.tga`) into `MyFirstCar/Textures`. Double-click each imported texture:
-1. **Virtual Texture (required for ALL mod textures!):** in **Details** (right panel), search `Virtual` and enable **`Virtual Texture Streaming`**. A `VT` badge will appear in the texture thumbnail corner.
+1. **Virtual Texture (required for all 3D mod textures!):** in **Details** (right panel), search `Virtual` and enable **`Virtual Texture Streaming`**. A `VT` badge will appear in the texture thumbnail corner. *(Exception: UI preview and mask textures for `MI_Mod_VehicleIcon` must have `Virtual Texture Streaming` **disabled**.)*
 
 ![Enabling Virtual Texture Streaming on a texture](./images/m1_texture_virtual_texture.png)
 
@@ -192,7 +196,7 @@ To make your car look clean right away, create 3 basic **Material Instances**:
 3. Double-click each `MI_*`, check the boxes next to parameters you want to override (color/textures), assign your textures, and click **Save**.
 4. Open the body and wheel Static Meshes and assign your `MI_*` assets to their **Material Slots** in Details. Click **Save**.
 
-*(Full reference for all 14 `MI_Mod_*` materials, liveries, glass, and lights is in [Module 2](./02_Exterior_Lights_and_World.md) and [Module 3](./03_Interior_Dashboard_Cameras_Seats.md).)*
+*(Full reference for all 15 `MI_Mod_*` materials, body painting, liveries, glass, and lights is in [Module 2](./02_Exterior_Lights_and_World.md) and [Module 3](./03_Interior_Dashboard_Cameras_Seats.md).)*
 
 ---
 
@@ -350,13 +354,16 @@ For the game to discover your vehicle and list it in the garage menu, create a *
 
 6. Fill out the **mandatory specifications** (**Vehicle Specifications** section):
    - **`Name`:** the vehicle's display name in-game (type text directly; no String Table is needed).
-   - **`Image`:** menu preview image (import any `.png` into `Textures/` with Virtual Texture enabled, or temporarily pick an existing one).
+   - **`Image`:** menu preview for your vehicle. Two options are supported:
+     - *Simple (static preview):* any `Texture2D` (`.png` with `Virtual Texture Streaming` **disabled**).
+     - *Tintable preview (recommended):* create a `Material Instance` inheriting from **`MI_Mod_VehicleIcon`** (e.g., `Materials/MI_MyFirstCar_VehicleIcon`), assign the vehicle preview render to **`BaseTexture`** and a black-and-white mask of paintable body areas to **`VehicleMask`** (white = tinted, black = unchanged; both textures must have **`Virtual Texture Streaming = False`**). The vehicle card in the menu will then recolor dynamically when switching paint presets! *(Reference example: `CieBensVGruppe/Materials/MI_CieBensVGruppe_VehicleIcon`.)*
    - **`Class`:** choose the vehicle class from the dropdown (e.g., `Economy`).
    - **`Engine Types`:** click `+` to add **at least one** engine entry — required because it defines the vehicle's **`Fuel Type`** (`Gasoline`, `Diesel`, etc.).
    - **`Transmission Types`:** it is best to add both `Automatic` and `Manual` and bind them to `options.xml`:
      - For `Index [0]` (`Automatic`): enable **`Bound to Option`**, set **`Option Name = TransmissionType`**, **`Option Value = Auto`**.
      - For `Index [1]` (`Manual`): enable **`Bound to Option`**, set **`Option Name = TransmissionType`**, **`Option Value = Manual`**.
      - `Option Name` and `Option Value` must **match `options.xml` character for character**!
+   - **`Color Presets`:** factory paint palette available to the player in the vehicle selection menu (Sandbox / Driving School). Pre-populated with default presets from `PDA_PrototypedVehicleSpecification` — keep them as-is or customize your own (`Color`, `Roughness` from `0.0` to `1.0`, and `Metallic`).
 
 ![Mandatory Vehicle Specifications fields](./images/m1_pda_mandatory_specs.png)
 
@@ -371,15 +378,19 @@ For the game to discover your vehicle and list it in the garage menu, create a *
 ### 7.1. Packaging Your Mod into `.pak`
 1. Make sure all UE assets are saved (**File → Save All**).
 2. In the root of `CCD2_VehicleKit`, double-click **`build_mod_dlc.bat`**.
-3. Wait for the console to finish. On success, you will see:
+3. Wait for `DLC build successful`. The script prints the output folder and lists the files in it. For a project with the sample vehicle and `MyFirstCar`, the output looks like this.
    ```text
-   DLC build successful: ...\Saved\DLC\Windows\Mods.pak
+   DLC build successful: D:\Modding\CCD2_VehicleKit\Saved\DLC\Windows\
+     - CieBensVGruppe.pak
+     - MyFirstCar.pak
    ```
-   *(The sample vehicle `CieBensVGruppe` contains the `L_IGNORE` label and is automatically excluded from your `.pak`.)*
-4. Open `\Saved\DLC\Windows\`, find **`Mods.pak`**, and **rename it** to your mod's name, e.g. **`MyFirstCar.pak`**.
+4. Open `Saved\DLC\Windows\` in your project. Each mod gets **its own `.pak` named after its folder**. For `Plugins/Mods/Content/MyFirstCar/`, use **`MyFirstCar.pak`**. No renaming is needed.
+
+> [!NOTE]
+> **If your package is missing**, check that the mod folder contains saved assets such as `V_MyFirstCar` and `DA_MyFirstCar`. Unreal Engine must cook at least one `.uasset` from the folder or its subfolders for the script to create a package. Folders containing only configuration files are skipped.
 
 ### 7.2. Local Testing in City Car Driving 2.0 (Before Publishing)
-1. Copy your renamed **`MyFirstCar.pak`** into your installed game folder:
+1. To test your vehicle, copy only **`MyFirstCar.pak`** to the installed game’s `Paks` folder.
    ```text
    <Game Install Directory>\CityCarDriving2\Content\Paks\
    ```
@@ -396,7 +407,7 @@ Before moving on to exterior details, interior, and audio, verify the fundamenta
 - [ ] Lightly touching a curb or wall triggers `Body` collision properly.
 
 ### 7.4. Publishing to Steam Workshop
-When your mod is tested and ready to share, follow **Step 4** of the official Steam Workshop publishing guide:
+Publish the same **`MyFirstCar.pak`** that you tested in the game. Follow **Step 4** of the official Steam Workshop publishing guide.
 - <https://steamcommunity.com/sharedfiles/filedetails/?id=3763865332>
 
 ---

@@ -57,13 +57,14 @@ if not exist "%RunUatBat%" (
 rem Clear EngineDir so it does not override UnrealEngine.csproj.props $(EngineDir) in UE 5.8
 set "EngineDir="
 
-rem Build sources, cook DLC plugin only, stage text files via ModTextStaging, pak, and archive .pak
-call "%RunUatBat%" BuildCookRun -ScriptsForProject="%ProjectFile%" -project="%ProjectFile%" -DLCName="%PluginName%" -BasedOnReleaseVersion=Dummy -NoP4 -platform=Win64 -clientConfig="%Config%" -build -cook -stage -pak -archive -archivedirectory="%OutputDir%" -VersionCookedContent -AdditionalCookerOptions="-DlcPluginOnly"
+rem Build sources, cook DLC plugin only, stage and pack per-mod .pak files via ModStaging, and archive .pak files
+call "%RunUatBat%" BuildCookRun -ScriptsForProject="%ProjectFile%" -project="%ProjectFile%" -DLCName="%PluginName%" -BasedOnReleaseVersion=Dummy -NoP4 -platform=Win64 -clientConfig="%Config%" -build -cook -stage -archive -archivedirectory="%OutputDir%" -VersionCookedContent -AdditionalCookerOptions="-DlcPluginOnly"
 set "BuildErrorLevel=%errorlevel%"
 if %BuildErrorLevel% neq 0 goto :Failed
 
 echo.
-echo DLC build successful: %OutputDir%\Windows\%PluginName%.pak
+echo DLC build successful: %OutputDir%\Windows\
+for %%p in ("%OutputDir%\Windows\*.pak") do echo   - %%~nxp
 goto :End
 
 :Failed

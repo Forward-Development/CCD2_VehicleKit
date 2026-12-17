@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9. Vehicle Localization</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true });</script>
+    <style>
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2328;
+            background-color: #ffffff;
+        }
+        h1, h2, h3, h4 {
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+        h1 { font-size: 2em; padding-bottom: 0.3em; border-bottom: 1px solid #d0d7de; }
+        h2 { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid #d0d7de; }
+        h3 { font-size: 1.25em; }
+        hr { height: 0.25em; padding: 0; margin: 24px 0; background-color: #d0d7de; border: 0; }
+        a { color: #0969da; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+        th, td { border: 1px solid #d0d7de; padding: 8px 12px; text-align: left; vertical-align: top; }
+        th { background: #f6f8fa; font-weight: 600; }
+        tr:nth-child(even) { background: #f6f8fa; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        code { background: #eff1f3; padding: 2px 5px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 85%; }
+        pre { background: #f6f8fa; padding: 14px; border-radius: 6px; overflow-x: auto; border: 1px solid #d0d7de; }
+        pre code { background: transparent; padding: 0; font-size: 100%; }
+        pre.mermaid { background: #ffffff; text-align: center; }
+        .alert { padding: 12px 16px; margin: 16px 0; border-left: 4px solid; border-radius: 6px; background: #f6f8fa; }
+        .alert-title { font-weight: 600; margin-bottom: 6px; }
+        .alert p:last-child, .alert ul:last-child, .alert ol:last-child { margin-bottom: 0; }
+        .alert-note { border-left-color: #0969da; background-color: #ddf4ff; }
+        .alert-note .alert-title { color: #0969da; }
+        .alert-tip { border-left-color: #1a7f37; background-color: #dafbe1; }
+        .alert-tip .alert-title { color: #1a7f37; }
+        .alert-important { border-left-color: #8250df; background-color: #fbefff; }
+        .alert-important .alert-title { color: #8250df; }
+        .alert-warning { border-left-color: #9a6700; background-color: #fff8c5; }
+        .alert-warning .alert-title { color: #9a6700; }
+        .alert-caution { border-left-color: #cf222e; background-color: #ffebe9; }
+        .alert-caution .alert-title { color: #cf222e; }
+        ul.checklist { list-style-type: none; padding-left: 0; }
+        ul.checklist li { margin-bottom: 8px; }
+        ul.checklist input[type="checkbox"] { margin-right: 8px; }
+        figure.doc-figure { margin: 16px 0; padding: 10px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; text-align: center; }
+        figure.doc-figure img { max-width: 100%; height: auto; border-radius: 4px; display: block; margin: 0 auto; }
+        figure.doc-figure figcaption { margin-top: 8px; font-size: 0.9em; color: #57606a; }
+    </style>
+</head>
+<body>
+<h1 id="module-9-vehicle-localization">Module 9. Vehicle Localization</h1>
+<p><strong>Navigation:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Minimal Car</a> | <a href="./02_Exterior_Lights_and_World.html">02. Exterior, Lights &amp; World</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Interior, Dashboard &amp; Cameras</a> | <a href="./04_Mirrors_and_Wipers.html">04. Mirrors &amp; Wipers</a> | <a href="./05_Sounds_and_FMOD.html">05. Sounds &amp; FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Specifications &amp; Physics Tuning</a> | <a href="./07_Custom_Blueprint_Logic.html">07. Custom Blueprint Logic</a> | <a href="./08_Vehicle_Interfaces.html">08. Vehicle Interface Reference</a> | <strong>09. Localization</strong> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Cheat Sheet &amp; Final Checklist</a></p>
+<hr>
+<p>In this module, you'll translate the vehicle name and the specifications on its selection card. For example, if you added <code>Top speed</code> to <code>CustomSpecifications</code> in <a href="./06_Advanced_Specs_Logic_and_Reference.html">Module 6</a>, players who select Russian will see “Максимальная скорость”.</p>
+<p>Create a separate <strong>Localization Target</strong> for each mod. Its settings tell Unreal Engine where to gather text and which languages to include.</p>
+<hr>
+<h2 id="1-create-a-localization-target">1. Create a Localization Target</h2>
+<ol>
+    <li>In the Unreal Editor main menu, open <strong>Tools → Localization Dashboard</strong>.</li>
+    <li>Under <strong>Game Targets</strong>, click <strong>Add New Target</strong>.</li>
+    <li>Open the new target and enter your mod folder name in the <strong>Name</strong> field.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m9_game_targets.png" alt="Add New Target button under Game Targets" loading="lazy">
+    <figcaption>Add New Target button under Game Targets</figcaption>
+</figure>
+<div class="alert alert-important">
+    <div class="alert-title">Important</div>
+<p>The target name must <strong>match your mod folder name exactly</strong>, including capitalization. If your folder is <code>Plugins/Mods/Content/MyFirstCar/</code>, enter <code>MyFirstCar</code> in <strong>Name</strong>.</p>
+<p>The build script <code>build_mod_dlc.bat</code> matches the localization target to the mod folder by name. After you run <strong>Compile Text</strong>, the next build automatically includes the <code>.locres</code> and <code>.locmeta</code> files from <code>Content/Localization/MyFirstCar/</code> in <code>MyFirstCar.pak</code>. You don’t need to copy translations manually.</p>
+</div>
+<hr>
+<h2 id="2-configure-text-gathering">2. Configure Text Gathering</h2>
+<p>The screenshot highlights the settings for the sample vehicle in red. Replace <code>CieBensVGruppe</code> with your folder name in both <strong>Name</strong> and <strong>Include Path Wildcards</strong>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Setting</th>
+            <th>Value for <code>MyFirstCar</code></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Name</strong></td>
+            <td><code>MyFirstCar</code></td>
+        </tr>
+        <tr>
+            <td><strong>Loading Policy</strong></td>
+            <td>Select <code>Game</code></td>
+        </tr>
+        <tr>
+            <td><strong>Gather from Text Files</strong></td>
+            <td>Uncheck</td>
+        </tr>
+        <tr>
+            <td><strong>Gather from Packages</strong></td>
+            <td>Check</td>
+        </tr>
+        <tr>
+            <td><strong>Gather from Packages → Include Path Wildcards → Index [0]</strong></td>
+            <td>Select <code>Project</code> and enter <code>Plugins/Mods/Content/MyFirstCar/*</code></td>
+        </tr>
+        <tr>
+            <td><strong>Target Dependencies</strong></td>
+            <td>Select both <code>Engine</code> and <code>Editor</code></td>
+        </tr>
+    </tbody>
+</table>
+<p>Keep the trailing <code>/*</code> so Unreal Engine gathers text from assets in your mod folder and its subfolders. Leave the other settings at their defaults.</p>
+<figure class="doc-figure">
+    <img src="./images/m9_target_settings.png" alt="Target settings and folder path for the CieBensVGruppe mod" loading="lazy">
+    <figcaption>Target settings and folder path for the CieBensVGruppe mod</figcaption>
+</figure>
+<hr>
+<h2 id="3-add-supported-languages">3. Add Supported Languages</h2>
+<p><strong>City Car Driving 2.0</strong> supports four languages by default. Under <strong>Languages</strong>, click <strong>Add New Language</strong> to add any missing languages one at a time.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Language</th>
+            <th>Code</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>English</strong></td>
+            <td><code>en</code></td>
+        </tr>
+        <tr>
+            <td><strong>French</strong></td>
+            <td><code>fr</code></td>
+        </tr>
+        <tr>
+            <td><strong>German</strong></td>
+            <td><code>de</code></td>
+        </tr>
+        <tr>
+            <td><strong>Russian</strong></td>
+            <td><code>ru</code></td>
+        </tr>
+    </tbody>
+</table>
+<p>Select <strong>English</strong> in the <strong>Native</strong> column. This is the source language, so write the original text in your mod assets in English.</p>
+<figure class="doc-figure">
+    <img src="./images/m9_languages.png" alt="Languages after translation with English selected as Native" loading="lazy">
+    <figcaption>Languages after translation with English selected as Native</figcaption>
+</figure>
+<hr>
+<h2 id="4-gather-and-translate-text">4. Gather and Translate Text</h2>
+<ol>
+    <li>In Unreal Editor, click <strong>Save All</strong> (<code>Ctrl + Shift + S</code>).</li>
+    <li>Under <strong>Languages</strong>, click <strong>Gather Text</strong>. Unreal Engine gathers text from your mod folder and updates <strong>Word Count</strong>.</li>
+    <li>In the <strong>Russian</strong> row, click the first icon in the <strong>Actions</strong> column to open the <strong>Translation Editor</strong>.</li>
+    <li>On the <strong>Untranslated</strong> tab, enter your translations and save them. Repeat for <strong>French</strong> and <strong>German</strong>.</li>
+    <li>Check that <strong>Word Count</strong> shows <strong>100%</strong> for each language, then click <strong>Compile Text</strong>.</li>
+    <li>Build your <code>.pak</code> as described in <a href="./01_Minimal_Car_QuickStart.html#step-7-building-the-pak-local-testing--steam-workshop-upload">Module 1, Step 7</a>. Switch languages in the game settings and check the vehicle name and specifications on the selection card.</li>
+</ol>
+<div class="alert alert-tip">
+    <div class="alert-title">Tip</div>
+<p>After adding or editing source text, run <strong>Gather Text</strong> again. In the <strong>Translation Editor</strong>, translate new entries under <strong>Untranslated</strong> and check updated entries under <strong>Needs Review</strong>. Save your translations and click <strong>Compile Text</strong> before rebuilding the mod.</p>
+</div>
+<hr>
+<p>Before publishing, open <strong><a href="./10_Cheat_Sheet_and_Final_Checklist.html">Module 10. Cheat Sheet &amp; Final Checklist</a></strong> to review your vehicle settings and run through the final checklist.</p>
+
+</body>
+</html>

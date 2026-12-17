@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модуль 9. Локализация автомобиля</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true });</script>
+    <style>
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2328;
+            background-color: #ffffff;
+        }
+        h1, h2, h3, h4 {
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+        h1 {
+            font-size: 2em;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid #d0d7de;
+        }
+        h2 {
+            font-size: 1.5em;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid #d0d7de;
+        }
+        h3 {
+            font-size: 1.25em;
+        }
+        hr {
+            height: 0.25em;
+            padding: 0;
+            margin: 24px 0;
+            background-color: #d0d7de;
+            border: 0;
+        }
+        a {
+            color: #0969da;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 16px 0;
+        }
+        th, td {
+            border: 1px solid #d0d7de;
+            padding: 8px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #f6f8fa;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f6f8fa;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-right {
+            text-align: right;
+        }
+        code {
+            background: #eff1f3;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 85%;
+        }
+        pre {
+            background: #f6f8fa;
+            padding: 14px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #d0d7de;
+        }
+        pre code {
+            background: transparent;
+            padding: 0;
+            font-size: 100%;
+        }
+        pre.mermaid {
+            background: #ffffff;
+            text-align: center;
+        }
+        .alert {
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-left: 4px solid;
+            border-radius: 6px;
+            background: #f6f8fa;
+        }
+        .alert-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .alert p:last-child, .alert ul:last-child, .alert ol:last-child {
+            margin-bottom: 0;
+        }
+        .alert-note {
+            border-left-color: #0969da;
+            background-color: #ddf4ff;
+        }
+        .alert-note .alert-title { color: #0969da; }
+        .alert-tip {
+            border-left-color: #1a7f37;
+            background-color: #dafbe1;
+        }
+        .alert-tip .alert-title { color: #1a7f37; }
+        .alert-important {
+            border-left-color: #8250df;
+            background-color: #fbefff;
+        }
+        .alert-important .alert-title { color: #8250df; }
+        .alert-warning {
+            border-left-color: #9a6700;
+            background-color: #fff8c5;
+        }
+        .alert-warning .alert-title { color: #9a6700; }
+        .alert-caution {
+            border-left-color: #cf222e;
+            background-color: #ffebe9;
+        }
+        .alert-caution .alert-title { color: #cf222e; }
+        ul.checklist {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        ul.checklist li {
+            margin-bottom: 8px;
+        }
+        ul.checklist input[type="checkbox"] {
+            margin-right: 8px;
+        }
+        figure.doc-figure {
+            margin: 16px 0;
+            padding: 10px;
+            background: #f6f8fa;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            text-align: center;
+        }
+        figure.doc-figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+        figure.doc-figure figcaption {
+            margin-top: 8px;
+            font-size: 0.9em;
+            color: #57606a;
+        }
+    </style>
+</head>
+<body>
+<h1 id="модуль-9-локализация-автомобиля">Модуль 9. Локализация автомобиля</h1>
+<p><strong>Навигация:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Минимальный автомобиль</a> | <a href="./02_Exterior_Lights_and_World.html">02. Экстерьер, свет и мир</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <a href="./04_Mirrors_and_Wipers.html">04. Зеркала и дворники</a> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Спецификации и настройка физики</a> | <a href="./07_Custom_Blueprint_Logic.html">07. Пользовательская логика</a> | <a href="./08_Vehicle_Interfaces.html">08. Справочник интерфейсов</a> | <strong>09. Локализация</strong> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Шпаргалка и финальная проверка</a></p>
+<hr>
+<p>В этом модуле вы переведёте название автомобиля и характеристики на его карточке. Например, если в <a href="./06_Advanced_Specs_Logic_and_Reference.html">Модуле 6</a> вы добавили в <code>CustomSpecifications</code> характеристику <code>Top speed</code>, то при выборе русского языка игрок увидит «Максимальная скорость».</p>
+<p>Для каждого мода создайте отдельный <strong>Localization Target</strong> (таргет локализации). В его настройках вы укажете, откуда собирать тексты и на какие языки их переводить.</p>
+<hr>
+<h2 id="1-создаём-таргет-локализации">1. Создаём таргет локализации</h2>
+<ol>
+    <li>В главном меню Unreal Engine откройте <strong>Tools → Localization Dashboard</strong>.</li>
+    <li>В секции <strong>Game Targets</strong> нажмите <strong>Add New Target</strong>.</li>
+    <li>Откройте созданный таргет и в поле <strong>Name</strong> введите имя папки вашего мода.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m9_game_targets.png" alt="Кнопка Add New Target в секции Game Targets" loading="lazy">
+    <figcaption>Кнопка Add New Target в секции Game Targets</figcaption>
+</figure>
+<div class="alert alert-important">
+    <div class="alert-title">Важно (IMPORTANT)</div>
+<p>Имя таргета должно <strong>символ в символ совпадать с именем папки мода</strong>, включая регистр букв. Если папка называется <code>Plugins/Mods/Content/MyFirstCar/</code>, укажите в поле <strong>Name</strong> значение <code>MyFirstCar</code>.</p>
+<p>При сборке <code>build_mod_dlc.bat</code> находит таргет по имени папки мода. После <strong>Compile Text</strong> скрипт автоматически добавит файлы <code>.locres</code> и <code>.locmeta</code> из <code>Content/Localization/MyFirstCar/</code> в <code>MyFirstCar.pak</code>. Копировать переводы вручную не нужно.</p>
+</div>
+<hr>
+<h2 id="2-настраиваем-сбор-текстов">2. Настраиваем сбор текстов</h2>
+<p>На скриншоте красным подчёркнуты настройки для автомобиля из шаблона. Замените <code>CieBensVGruppe</code> на имя своей папки в двух местах — <strong>Name</strong> и <strong>Include Path Wildcards</strong>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Параметр</th>
+            <th>Значение для <code>MyFirstCar</code></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Name</strong></td>
+            <td><code>MyFirstCar</code></td>
+        </tr>
+        <tr>
+            <td><strong>Loading Policy</strong></td>
+            <td>Выберите <code>Game</code></td>
+        </tr>
+        <tr>
+            <td><strong>Gather from Text Files</strong></td>
+            <td>Снимите галочку</td>
+        </tr>
+        <tr>
+            <td><strong>Gather from Packages</strong></td>
+            <td>Поставьте галочку</td>
+        </tr>
+        <tr>
+            <td><strong>Gather from Packages → Include Path Wildcards → Index [0]</strong></td>
+            <td>Выберите <code>Project</code> и введите <code>Plugins/Mods/Content/MyFirstCar/*</code></td>
+        </tr>
+        <tr>
+            <td><strong>Target Dependencies</strong></td>
+            <td>Отметьте <code>Engine</code> и <code>Editor</code></td>
+        </tr>
+    </tbody>
+</table>
+<p>Оставьте <code>/*</code> в конце пути, чтобы Unreal Engine собрал тексты из ассетов в папке мода и её подпапках. Остальные настройки оставьте по умолчанию.</p>
+<figure class="doc-figure">
+    <img src="./images/m9_target_settings.png" alt="Настройки таргета и путь к папке мода CieBensVGruppe" loading="lazy">
+    <figcaption>Настройки таргета и путь к папке мода CieBensVGruppe</figcaption>
+</figure>
+<hr>
+<h2 id="3-добавляем-поддерживаемые-языки">3. Добавляем поддерживаемые языки</h2>
+<p>По умолчанию <strong>City Car Driving 2.0</strong> поддерживает четыре языка. В секции <strong>Languages</strong> нажмите <strong>Add New Language</strong> и по очереди добавьте недостающие языки.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Язык</th>
+            <th>Код</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>English</strong> (английский)</td>
+            <td><code>en</code></td>
+        </tr>
+        <tr>
+            <td><strong>French</strong> (французский)</td>
+            <td><code>fr</code></td>
+        </tr>
+        <tr>
+            <td><strong>German</strong> (немецкий)</td>
+            <td><code>de</code></td>
+        </tr>
+        <tr>
+            <td><strong>Russian</strong> (русский)</td>
+            <td><code>ru</code></td>
+        </tr>
+    </tbody>
+</table>
+<p>В столбце <strong>Native</strong> выберите <strong>English</strong>. Это исходный язык, поэтому тексты в ассетах мода заполняйте на английском.</p>
+<figure class="doc-figure">
+    <img src="./images/m9_languages.png" alt="Список языков после перевода. В столбце Native выбран English" loading="lazy">
+    <figcaption>Список языков после перевода. В столбце Native выбран English</figcaption>
+</figure>
+<hr>
+<h2 id="4-собираем-и-переводим-тексты">4. Собираем и переводим тексты</h2>
+<ol>
+    <li>Сохраните изменения в редакторе UE через <strong>Save All</strong> (<code>Ctrl + Shift + S</code>).</li>
+    <li>В секции <strong>Languages</strong> нажмите <strong>Gather Text</strong>. Unreal Engine соберёт тексты из папки мода и обновит счётчик <strong>Word Count</strong>.</li>
+    <li>В строке <strong>Russian</strong> нажмите первую иконку в столбце <strong>Actions</strong>, чтобы открыть <strong>Translation Editor</strong>.</li>
+    <li>На вкладке <strong>Untranslated</strong> заполните переводы и сохраните их. Повторите этот шаг для <strong>French</strong> и <strong>German</strong>.</li>
+    <li>Проверьте, что в столбце <strong>Word Count</strong> для каждого языка указано <strong>100%</strong>, и нажмите <strong>Compile Text</strong>.</li>
+    <li>Соберите <code>.pak</code> по инструкции из <a href="./01_Minimal_Car_QuickStart.html#шаг-7-сборка-pak-локальный-тест-и-публикация-в-steam-workshop">Модуля 1, шаг 7</a>. Смените язык в настройках игры и проверьте название и характеристики автомобиля на карточке.</li>
+</ol>
+<div class="alert alert-tip">
+    <div class="alert-title">Совет (TIP)</div>
+<p>Если вы добавили или изменили тексты, снова нажмите <strong>Gather Text</strong>. В <strong>Translation Editor</strong> переведите новые строки на вкладке <strong>Untranslated</strong> и проверьте изменённые на вкладке <strong>Needs Review</strong>. Сохраните переводы и нажмите <strong>Compile Text</strong> перед повторной сборкой мода.</p>
+</div>
+<hr>
+<p>Перед публикацией откройте <strong><a href="./10_Cheat_Sheet_and_Final_Checklist.html">Модуль 10. Шпаргалка и финальная проверка</a></strong>, чтобы сверить настройки автомобиля и пройти финальный чек-лист.</p>
+
+</body>
+</html>

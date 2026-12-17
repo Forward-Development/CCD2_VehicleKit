@@ -169,12 +169,13 @@
 </head>
 <body>
 <h1 id="модуль-4-зеркала-заднего-вида-и-дворники">Модуль 4. Зеркала заднего вида и дворники</h1>
-<p><strong>Навигация:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Минимальный автомобиль</a> | <a href="./02_Exterior_Lights_and_World.html">02. Экстерьер, свет и мир</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <strong>04. Зеркала и дворники</strong> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Комплектации, логика и шпаргалка</a></p>
+<p><strong>Навигация:</strong> <a href="./README.html">README</a> | <a href="./01_Minimal_Car_QuickStart.html">01. Минимальный автомобиль</a> | <a href="./02_Exterior_Lights_and_World.html">02. Экстерьер, свет и мир</a> | <a href="./03_Interior_Dashboard_Cameras_Seats.html">03. Салон, приборка и камеры</a> | <strong>04. Зеркала и дворники</strong> | <a href="./05_Sounds_and_FMOD.html">05. Звуки и FMOD</a> | <a href="./06_Advanced_Specs_Logic_and_Reference.html">06. Спецификации и настройка физики</a> | <a href="./07_Custom_Blueprint_Logic.html">07. Пользовательская логика</a> | <a href="./08_Vehicle_Interfaces.html">08. Справочник интерфейсов</a> | <a href="./09_Localization.html">09. Локализация</a> | <a href="./10_Cheat_Sheet_and_Final_Checklist.html">10. Шпаргалка и финальная проверка</a></p>
 <hr>
-<p>В этом модуле вы настроите два важных симуляторных узла автомобиля:</p>
+<p>В этом модуле вы настроите три важных симуляторных узла автомобиля:</p>
 <ol>
     <li><strong>Зеркала заднего вида</strong> (левое, правое и центральное салонное) — с реальным рендером изображения через игровые камеры.</li>
-    <li><strong>Стеклоочистители (дворники)</strong> — передние и (при наличии) задний, работающие через скелетную анимацию.</li>
+    <li><strong>Стеклоочистители (дворники)</strong> — передние и (при наличии) задний, работающие через скелетную анимацию и стирающие капли со стекла.</li>
+    <li><strong>Стёкла с каплями дождя (<code>Window</code>)</strong> — лобовое, заднее и боковые стёкла с симуляцией капель и следов от дворников.</li>
 </ol>
 <hr>
 <h2 id="1-зеркала-заднего-вида-mirror">1. Зеркала заднего вида (<code>Mirror</code>)</h2>
@@ -265,13 +266,19 @@
 </li>
     <li>Создайте <code>Material Instance</code> от родительского материала <strong><code>MI_Mod_Wipers</code></strong> (<code>Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/MI_Mod_Wipers</code>) и назначьте его в слот материала на <code>Skeletal Mesh</code>.</li>
 </ol>
-<div class="alert alert-note">
-    <div class="alert-title">Примечание (NOTE)</div>
-<p><strong>Про сокеты зоны очистки стекла (которые можно увидеть в <code>CieBensVGruppe</code>):</strong><br>
-Если вы откроете <code>SM_CieBensVGruppe_Wipers</code>, то увидите на костях сокеты <code>LeftUpper</code>, <code>LeftBottom</code>, <code>RightUpper</code>, <code>RightBottom</code>. <strong>На текущий момент сокеты на дворниках в модах НЕ используются и создавать их не нужно</strong> (функционал стирания капель со стекла в пользовательских автомобилях ещё не активен).</p>
-
-</div>
-<h3 id="23-подключение-дворников-в-акторе-v_имямода">2.3. Подключение дворников в Акторе <code>V_&lt;ИмяМода&gt;</code></h3>
+<h3 id="23-настройка-сокетов-зоны-очистки-стекла-для-стирания-капель">2.3. Настройка сокетов зоны очистки стекла (для стирания капель)</h3>
+<p>Чтобы дворники стирали капли с лобового или заднего стекла, на <strong>скелете дворников</strong> нужно задать по два сокета для каждой щётки (верхний и нижний край резинки щётки):</p>
+<ol>
+    <li>Откройте <code>Skeletal Mesh</code> (или <code>Skeleton</code>) дворников двойным кликом.</li>
+    <li>В дереве <strong>Skeleton Tree</strong> выберите кость, к которой привязана движущаяся щётка, нажмите <strong>ПКМ → Add Socket</strong> и создайте пару сокетов — для верхнего и нижнего конца щётки (например, <code>LeftUpper</code> и <code>LeftBottom</code>, <code>RightUpper</code> и <code>RightBottom</code> для передних дворников; <code>Upper</code> и <code>Bottom</code> для заднего дворника — готовый пример можно посмотреть в <code>SM_CieBensVGruppe_Wipers</code> и <code>SM_CieBensVGruppe_RearWipers</code>).</li>
+    <li>Разместите сокеты точно на концах резиновой щётки вплотную к стеклу и проверьте в окне анимации, что оба сокета движутся вместе со щёткой вдоль стекла.
+<ul>
+    <li><em>Совет:</em> если кость импортирована с нестандартным масштабом (например, <code>100</code>), ориентируйтесь на визуальное положение сокетов во вьюпорте <code>Skeletal Mesh</code> — смещение в <code>Relative Location</code> масштабируется пропорционально кости.</li>
+</ul>
+</li>
+    <li>Нажмите <strong>Save</strong>.</li>
+</ol>
+<h3 id="24-подключение-дворников-в-акторе-v_имямода">2.4. Подключение дворников в Акторе <code>V_&lt;ИмяМода&gt;</code></h3>
 <div class="alert alert-warning">
     <div class="alert-title">Внимание (WARNING)</div>
 <p><strong>Обратите внимание на точное написание имени <code>ControlBlock</code>:</strong><br>
@@ -296,11 +303,99 @@
     <li><strong><code>Rear</code></strong> — для заднего дворника.</li>
 </ul>
 </li>
+    <li><em>(Для стирания капель со стекла)</em> Добавьте свойство <strong><code>WiperSockets</code></strong> типа <strong><code>Control Property String Array</code></strong> и перечислите пары сокетов в формате <strong><code>&lt;ВерхнийСокет&gt;:&lt;НижнийСокет&gt;</code></strong>:
+<ul>
+    <li>Пример для передних дворников (2 щётки): <code>LeftUpper:LeftBottom</code>, <code>RightUpper:RightBottom</code>.</li>
+    <li>Пример для заднего дворника (1 щётка): <code>Upper:Bottom</code>.</li>
+    <li><em>(Без свойства <code>WiperSockets</code> дворники будут анимироваться визуально, но стирать капли со стекла не будут.)</em></li>
+</ul>
+</li>
 </ul>
 </li>
     <li>Убедитесь, что в <code>Vehicle.ini</code> в секции <code>[CarElectrics]</code> задано сопротивление <code>FrontWindshieldWiper_Resistance &gt; 0</code> (и <code>BackWindshieldWiper_Resistance &gt; 0</code>, если есть задний дворник).</li>
     <li>Нажмите <strong>Compile</strong> и <strong>Save</strong>.</li>
 </ol>
+<hr>
+<h2 id="3-стёкла-с-каплями-дождя-window">3. Стёкла с каплями дождя (<code>Window</code>)</h2>
+<p>В City Car Driving 2.0 капли дождя и следы от дворников рендерятся на отдельных мешах стёкол с помощью Niagara-эффекта и динамического материала стекла.</p>
+<h3 id="31-подготовка-и-импорт-3d-моделей-стёкол">3.1. Подготовка и импорт 3D-моделей стёкол</h3>
+<ol>
+    <li>Для <strong>каждого</strong> окна (лобовое, заднее, передние/задние боковые) подготовьте пару отдельных мешей (как в примере <code>CieBensVGruppe</code> — <code>SM_CieBensVGruppe_Windshield*_Inner</code> и <code>*_Outter</code>):
+<ul>
+    <li><strong><code>Inner</code></strong> — внутренний слой стекла (именно на нём симулируются капли дождя и стирание дворниками; виден из салона).</li>
+    <li><strong><code>Outter</code></strong> — наружный слой стекла (внешний вид и отражения снаружи автомобиля; на нём капли не симулируются и <code>ControlBlock</code> не нужен).</li>
+</ul>
+</li>
+    <li><strong>Строгое требование к локальным осям меша <code>Inner</code></strong> (аналогично зеркалам):
+<ul>
+    <li>Само стекло должно лежать в локальной плоскости <strong><code>XY</code></strong>, а ось <strong><code>+Z</code></strong> — быть направлена наружу (по нормали стекла).</li>
+    <li>Углы наклона стекла на кузове задаются трансформацией компонента в Акторе <code>V_&lt;ИмяМода&gt;</code>, а не запечённым поворотом вершин внутри меша.</li>
+</ul>
+</li>
+    <li><strong>Импорт и материал в UE:</strong>
+<ul>
+    <li>При импорте выставите <strong><code>Import Collisions = False</code></strong>, <strong><code>Fallback Collision Type = None</code></strong>, <strong><code>Build Nanite = False</code></strong>, отключите <strong><code>Import Materials</code></strong>.</li>
+    <li>Назначьте на стёкла <code>Material Instance</code> от <strong><code>MI_Mod_Glass</code></strong> (<code>Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/MI_Mod_Glass</code>) — в игре <code>MI_Mod_Glass</code> уже наследуется от шейдера капель <code>M_CarWindowGlass</code>, поэтому ваши настройки тонировки, цвета (<code>BaseColor</code>, <code>ThinColor</code>), <code>Rough</code> и <code>Specular_int</code> сохраняются. <em>(Если оставить слот материала пустым, игра подставит базовый <code>MI_Mod_Glass</code> автоматически.)</em></li>
+</ul>
+</li>
+</ol>
+<h3 id="32-генерация-uv-координат-в-ue-generate-uvs-by-vertex-positions">3.2. Генерация UV-координат в UE (<code>Generate UVs by Vertex Positions</code>)</h3>
+<p>Выполните эту операцию для <strong>каждого</strong> внутреннего Static Mesh стекла (<strong><code>Inner</code></strong>):</p>
+<ol>
+    <li>В <strong>Content Browser</strong> выделите нужные ассеты внутренних стёкол (<code>*_Inner</code>) и нажмите <strong>ПКМ</strong>.</li>
+    <li>Выберите в контекстном меню:
+<p><strong><code>Scripted Asset Actions → UV → Generate UVs by Vertex Positions</code></strong></p>
+</li>
+    <li>Скрипт автоматически:
+<ul>
+    <li>создаст/заполнит <strong>1-й UV-канал</strong> планарной проекцией по локальным координатам <code>XY</code>;</li>
+    <li>запишет габариты стекла (<code>MinBound</code> / <code>MaxBound</code>) в метаданные <code>AssetMeshBoundData</code>;</li>
+    <li>включит <strong><code>Allow CPU Access</code></strong>;</li>
+    <li>отключит автогенерацию Lightmap UV на 1-м канале (<code>Generate Lightmap UVs = False</code>, <code>LightMapCoordinateIndex = 0</code>), чтобы движок не перезаписал UV1 при сборке меша.</li>
+</ul>
+</li>
+    <li>Проверьте, что в Output Log нет предупреждений о Nanite или вытянутости по оси <code>Z</code>, и <strong>обязательно сохраните все меши</strong> (<code>Ctrl + Shift + S</code>).</li>
+</ol>
+<h3 id="33-подключение-стёкол-в-акторе-v_имямода">3.3. Подключение стёкол в Акторе <code>V_&lt;ИмяМода&gt;</code></h3>
+<ol>
+    <li>Добавьте <code>StaticMeshComponent</code> для наружного (<code>Outter</code>) и внутреннего (<code>Inner</code>) стекла каждого окна, выставите <strong><code>NoCollision</code></strong>, <strong><code>Receives Decals = False</code></strong> и <strong><code>Scale = (1.0, 1.0, 1.0)</code></strong>.</li>
+    <li>Расположите стёкла на кузове автомобиля (внутреннее стекло удобно сделать дочерним к наружному с небольшим смещением внутрь по <code>Z</code>, как в <code>V_CieBensVGruppe</code>).</li>
+    <li>На <strong>каждом внутреннем (<code>Inner</code>)</strong> компоненте стекла добавьте <code>Asset User Data → Control Asset Data</code> → <strong><code>ControlBlock</code></strong> с именем <strong><code>Window</code></strong> <em>(на наружные <code>Outter</code>-стёкла добавлять <code>Window</code> не нужно)</em>:</li>
+</ol>
+<table>
+    <thead>
+        <tr>
+            <th>Свойство</th>
+            <th>Тип</th>
+            <th class="text-center">Обязательность</th>
+            <th>Описание</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong><code>WiperSide</code></strong></td>
+            <td><code>Control Property String</code></td>
+            <td class="text-center">Опционально</td>
+            <td><strong><code>Front</code></strong> — привязка к передним дворникам; <strong><code>Rear</code></strong> — привязка к заднему дворнику. Если не задано — создаётся обычное боковое стекло без дворников.</td>
+        </tr>
+        <tr>
+            <td><strong><code>DropsPixelsPerCm</code></strong></td>
+            <td><code>Control Property Int</code></td>
+            <td class="text-center">Опционально</td>
+            <td>Разрешение текстуры капель в пикселях на сантиметр (<code>1..100</code>). По умолчанию <strong><code>10</code></strong> для <code>WiperSide = Front</code> и <strong><code>8</code></strong> для всех остальных стёкол.</td>
+        </tr>
+    </tbody>
+</table>
+<p><em>(Для обычного бокового стекла достаточно добавить пустой блок <code>Window</code> без свойств — игра автоматически добавит тег <code>WindowInner</code> и создаст симуляцию капель.)</em></p>
+<ol start="4">
+    <li>Нажмите <strong>Compile</strong> и <strong>Save</strong>.</li>
+</ol>
+<div class="alert alert-tip">
+    <div class="alert-title">Совет (TIP)</div>
+<p><strong>Проверка в игре:</strong><br>
+Готовый эталон настройки стёкол, <code>AssetMeshBoundData</code>, сокетов и <code>WiperSockets</code> можно открыть и посмотреть в <code>Plugins/Mods Content/CieBensVGruppe/V_CieBensVGruppe</code>. Для звуков дождя по стеклу и крыше не забудьте настроить <code>SoundEvent</code> с типами <code>RainWindow</code> и <code>RainRoof</code> в Модуле 5.</p>
+
+</div>
 <hr>
 <p><strong>Следующий шаг:</strong> переходите к <strong><a href="./05_Sounds_and_FMOD.html">Модулю 5. Звуки автомобиля и работа с FMOD Studio</a></strong>, чтобы настроить звуковое сопровождение вашего автомобиля.</p>
 

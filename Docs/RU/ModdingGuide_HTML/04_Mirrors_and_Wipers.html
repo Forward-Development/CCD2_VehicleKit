@@ -195,7 +195,7 @@
 <p><em>(Это требование необходимо для работы скрипта автоматической генерации UV-координат, который проецирует вершины по осям <code>X</code> и <code>Y</code>.)</em></p>
 </li>
     <li><strong>Импорт в UE:</strong> аналогично колёсам — <strong><code>Import Collisions</code> = выключено</strong>, <strong><code>Fallback Collision Type</code> = выключено (<code>None</code>)</strong>, <strong><code>Import Materials</code> = выключено</strong>, <strong><code>Build Nanite</code> = выключено</strong>.</li>
-    <li><strong>Материал:</strong> материал на отражающую поверхность <strong>можно не назначать</strong> — игра подставит динамический материал отражения автоматически. <em>(Напоминание: <code>MI_Mod_Mirror</code> используется только для корпуса/плафона салонного зеркала, а не для отражающего стекла.)</em></li>
+    <li><strong>Материал:</strong> отражающую поверхность <strong>можно оставить без материала</strong> — игра назначит динамический материал отражения автоматически. Для <a href="#14-предварительный-просмотр-отражения-в-редакторе">предварительного просмотра в редакторе</a> используйте готовые материалы из раздела <strong>1.4</strong>. <em>(Материал <code>MI_Mod_Mirror</code> предназначен только для корпуса/плафона салонного зеркала.)</em></li>
 </ol>
 <h3 id="12-настройка-сокета-camera-и-генерация-uv-в-ue">1.2. Настройка сокета <code>Camera</code> и генерация UV в UE</h3>
 <p>Выполните эти 2 шага для <strong>каждого</strong> импортированного Static Mesh зеркала:</p>
@@ -236,6 +236,105 @@
 </li>
     <li>Нажмите <strong>Compile</strong> и <strong>Save</strong>.</li>
 </ol>
+<h3 id="14-предварительный-просмотр-отражения-в-редакторе">1.4. Предварительный просмотр отражения в редакторе</h3>
+<p><em>(Опционально)</em> Чтобы настроить направление камеры и угол обзора (<code>FOV</code>) без запуска игры, выведите изображение с камеры прямо на отражающую поверхность зеркала.</p>
+<p>В папке <strong><code>Content/ModdingHelpers/Mirrors/</code></strong> для каждого зеркала подготовлены текстура (<strong><code>Render Target</code></strong>) и материал. Камера записывает изображение в текстуру, а материал выводит его на меш зеркала.</p>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_assets.png" alt="Материалы и текстуры для трёх зеркал в папке ModdingHelpers/Mirrors" loading="lazy">
+    <figcaption>Материалы и текстуры для трёх зеркал в папке ModdingHelpers/Mirrors</figcaption>
+</figure>
+<table>
+    <thead>
+        <tr>
+            <th>Зеркало</th>
+            <th>Текстура камеры (<code>Texture Target</code>)</th>
+            <th>Материал зеркала</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Левое</td>
+            <td><code>RT_EdLeftMirror</code></td>
+            <td><code>MM_EdLeftMirror</code></td>
+        </tr>
+        <tr>
+            <td>Правое</td>
+            <td><code>RT_EdRightMirror</code></td>
+            <td><code>MM_EdRightMirror</code></td>
+        </tr>
+        <tr>
+            <td>Центральное (салонное)</td>
+            <td><code>RT_EdCentralMirror</code></td>
+            <td><code>MM_EdCentralMirror</code></td>
+        </tr>
+    </tbody>
+</table>
+<p>Выполните следующие шаги для <strong>каждого</strong> зеркала. На скриншотах показано центральное зеркало.</p>
+<h4 id="шаг-1-добавление-камеры-захвата-изображения">Шаг 1. Добавление камеры захвата изображения</h4>
+<ol>
+    <li>Откройте Актор <code>V_&lt;ИмяМода&gt;</code> и в дереве <strong>Components</strong> выделите <code>StaticMeshComponent</code> отражающей поверхности зеркала.</li>
+    <li>Нажмите <strong><code>+ Add → Scene Capture Component 2D</code></strong>. Убедитесь, что камера стала дочерним компонентом меша зеркала.</li>
+    <li>Для удобства переименуйте камеру, например, в <code>Ed_CameraC</code> для центрального зеркала, <code>Ed_CameraL</code> для левого или <code>Ed_CameraR</code> для правого.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_camera_hierarchy.png" alt="Вспомогательная камера Ed_CameraC в дереве компонентов центрального зеркала" loading="lazy">
+    <figcaption>Вспомогательная камера Ed_CameraC в дереве компонентов центрального зеркала</figcaption>
+</figure>
+<h4 id="шаг-2-привязка-камеры-к-сокету-и-настройка-изображения">Шаг 2. Привязка камеры к сокету и настройка изображения</h4>
+<ol>
+    <li>Выделите камеру и в панели <strong>Details → Sockets → Parent Socket</strong> выберите сокет <strong><code>Camera</code></strong>, созданный в разделе <strong>1.2</strong>.</li>
+    <li>Обнулите относительные положение и поворот камеры, чтобы она повторяла положение и поворот сокета.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_camera_socket.png" alt="Выбор сокета Camera в поле Parent Socket" loading="lazy">
+    <figcaption>Выбор сокета Camera в поле Parent Socket</figcaption>
+</figure>
+<p>В панели <strong>Details</strong> этой же камеры настройте параметры захвата.</p>
+<ul>
+    <li><strong><code>Projection → Field of View</code></strong> — укажите тот же угол обзора, что и в свойстве <strong><code>FOV</code></strong> блока <strong><code>Mirror</code></strong> на меше зеркала. Если вы ещё не добавили свойство <code>FOV</code>, добавьте его по инструкции из раздела <strong>1.3</strong>. В примере оба значения равны <strong><code>35°</code></strong>.</li>
+    <li><strong><code>Scene Capture → Texture Target</code></strong> — выберите текстуру для этого зеркала из таблицы выше.</li>
+</ul>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_camera_settings.png" alt="Угол обзора 35° и текстура RT_EdCentralMirror для центрального зеркала" loading="lazy">
+    <figcaption>Угол обзора 35° и текстура RT_EdCentralMirror для центрального зеркала</figcaption>
+</figure>
+<ul>
+    <li><strong><code>Scene Capture → Capture Source</code></strong> — выберите <strong><code>BaseColor in RGB (Deferred Renderer only)</code></strong>.</li>
+    <li>Оставьте включёнными <strong><code>Capture Every Frame</code></strong> и <strong><code>Capture on Movement</code></strong>, чтобы изображение обновлялось во время настройки.</li>
+</ul>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_capture_source.png" alt="Выбор BaseColor in RGB в поле Capture Source и параметры обновления изображения" loading="lazy">
+    <figcaption>Выбор BaseColor in RGB в поле Capture Source и параметры обновления изображения</figcaption>
+</figure>
+<h4 id="шаг-3-исключение-вспомогательной-камеры-из-игры">Шаг 3. Исключение вспомогательной камеры из игры</h4>
+<ol>
+    <li>На компоненте <code>Scene Capture Component 2D</code> добавьте <code>Asset User Data → Control Asset Data</code> → <strong><code>ControlBlock</code></strong> с именем <strong><code>Ignore</code></strong>. Оставьте список <strong><code>Properties</code></strong> пустым.</li>
+    <li>Убедитесь, что в дереве <strong>Components</strong> имя камеры <strong>подсветилось красным</strong>.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m1_controlblock_ignore.png" alt="Блок Ignore на вспомогательной камере зеркала" loading="lazy">
+    <figcaption>Блок Ignore на вспомогательной камере зеркала</figcaption>
+</figure>
+<div class="alert alert-important">
+    <div class="alert-title">Важно (IMPORTANT)</div>
+<p>Добавляйте <strong><code>Ignore</code></strong> только на вспомогательную камеру! На меше зеркала оставьте <strong><code>ControlBlock</code></strong> с именем <strong><code>Mirror</code></strong>.</p>
+</div>
+<h4 id="шаг-4-назначение-материала-и-проверка-отражения">Шаг 4. Назначение материала и проверка отражения</h4>
+<ol>
+    <li>В дереве <strong>Components</strong> выделите <code>StaticMeshComponent</code> отражающей поверхности зеркала.</li>
+    <li>В панели <strong>Details → Materials → Element 0</strong> назначьте материал из той же строки таблицы, что и выбранная текстура. Например, для <code>RT_EdCentralMirror</code> выберите <strong><code>MM_EdCentralMirror</code></strong>.</li>
+    <li>Нажмите <strong>Compile</strong> и <strong>Save</strong>.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_material.png" alt="Материал MM_EdCentralMirror в слоте Element 0 центрального зеркала" loading="lazy">
+    <figcaption>Материал MM_EdCentralMirror в слоте Element 0 центрального зеркала</figcaption>
+</figure>
+<p>Разместите Актор автомобиля на уровне и проверьте отражение. Чтобы изменить направление обзора, откройте <code>Static Mesh</code> зеркала, скорректируйте <strong><code>Relative Rotation</code></strong> сокета <strong><code>Camera</code></strong> и сохраните меш.</p>
+<div class="alert alert-tip">
+    <div class="alert-title">Совет (TIP)</div>
+<p>Если вы изменили <strong><code>Field of View</code></strong> на вспомогательной камере, перенесите новое значение в <strong><code>FOV</code></strong> блока <strong><code>Mirror</code></strong>. Именно это значение будет использоваться в игре.</p>
+<p>Готовый пример настройки всех трёх зеркал можно посмотреть в <code>Plugins/Mods Content/CieBensVGruppe/V_CieBensVGruppe</code>.</p>
+</div>
 <hr>
 <h2 id="2-стеклоочистители-дворники-wippers">2. Стеклоочистители / Дворники (<code>Wippers</code>)</h2>
 <p>Дворники в City Car Driving 2.0 работают с помощью <strong>скелетной анимации</strong>.</p>

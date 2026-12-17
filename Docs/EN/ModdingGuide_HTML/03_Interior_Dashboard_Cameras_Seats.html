@@ -492,6 +492,18 @@ There is currently no dedicated interactive monitor workflow for modded vehicles
     <img src="./images/m3_camera_topdown.png" alt="TopDown camera placement at vehicle center" loading="lazy">
     <figcaption>TopDown camera placement at vehicle center</figcaption>
 </figure>
+<h3 id="41-previewing-camera-views-in-the-editor">4.1. Previewing Camera Views in the Editor</h3>
+<p>Use a <strong><code>CameraComponent</code></strong> to check the driver's view (<code>FirstPerson</code>) or the view from the windshield (<code>Windshield</code>) without launching the game.</p>
+<ol>
+    <li>In the <code>V_&lt;ModName&gt;</code> Actor, select the camera in the <strong>Components</strong> tree. If you haven't added it yet, click <strong><code>+ Add → Camera</code></strong> and set up a <strong><code>ControlBlock</code></strong> named <strong><code>Camera</code></strong> with the <strong><code>Type</code></strong> property from the table above.</li>
+    <li>Position and rotate the camera, then click <strong>Compile</strong> and <strong>Save</strong>.</li>
+    <li>Place the vehicle Actor in the level and select the camera. Check the view in the preview window. Adjust the camera's position and rotation in the Actor as needed.</li>
+</ol>
+<div class="alert alert-tip">
+    <div class="alert-title">Tip</div>
+<p>If you've already set up <code>FirstPerson</code> or <code>Windshield</code> on a <code>SceneComponent</code>, add a <strong><code>Camera</code></strong> as its child and set the camera's relative location and rotation to zero. Add a <strong><code>ControlBlock</code></strong> named <strong><code>Ignore</code></strong> to the child camera. Keep the <strong><code>Camera</code></strong> block on the parent <code>SceneComponent</code>.</p>
+<p>To see the reflection directly on the mirror mesh, follow the <a href="./04_Mirrors_and_Wipers.html#14-previewing-mirror-reflections-in-the-editor">capture camera setup in Module 4</a>.</p>
+</div>
 <hr>
 <h2 id="5-driver-seating-seats">5. Driver Seating (<code>Seats</code>)</h2>
 <p>Currently, only the driver seat is supported in modded vehicles. It uses a <strong>socket on the seat/interior Static Mesh</strong> paired with <strong><code>ControlBlock</code> <code>Seats</code></strong>.</p>

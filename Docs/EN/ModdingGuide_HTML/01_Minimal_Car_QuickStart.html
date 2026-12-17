@@ -409,6 +409,16 @@ Any cameras you haven't manually created yet will <strong>still exist in-game</s
     <li><strong>Check:</strong> look at the <strong>Components</strong> tree on the left — <code>Cam_ThirdPersonBack</code> should automatically <strong>highlight in green</strong>!</li>
     <li>Click <strong>Compile</strong> and <strong>Save</strong> in the top-left toolbar of the Blueprint Editor.</li>
 </ol>
+<div class="alert alert-tip">
+    <div class="alert-title">Tip</div>
+<p><strong>How do I keep a component out of the game?</strong></p>
+<p>If you only need a component in the editor, add <code>Asset User Data → Control Asset Data</code> → <strong><code>ControlBlock</code></strong> named <strong><code>Ignore</code></strong>. Leave <strong><code>Properties</code></strong> empty.</p>
+<p>The component name turns <strong>red</strong> in the <strong>Components</strong> tree. The component stays in the editor and is excluded from the game. You can use this for a camera that <a href="./04_Mirrors_and_Wipers.html#14-previewing-mirror-reflections-in-the-editor">previews a mirror reflection</a>.</p>
+</div>
+<figure class="doc-figure">
+    <img src="./images/m1_controlblock_ignore.png" alt="Ignore block in the Asset User Data panel" loading="lazy">
+    <figcaption>Ignore block in the Asset User Data panel</figcaption>
+</figure>
 <hr>
 <h2 id="step-5-minimal-geometry--wheel-setup-in-vehicleini">Step 5. Minimal Geometry &amp; Wheel Setup in <code>Vehicle.ini</code></h2>
 <p>Open <code>Plugins\Mods\Content\MyFirstCar\Vehicle.ini</code> and align the physics coordinates with your 3D model (remember: <code>Vehicle.ini</code> uses <strong>meters</strong>, while Unreal Engine uses <strong>centimeters</strong>!).</p>

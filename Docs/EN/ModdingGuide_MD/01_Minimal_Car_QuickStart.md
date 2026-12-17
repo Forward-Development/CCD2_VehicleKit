@@ -281,6 +281,15 @@ Let's add one basic third-person camera so you get a good view of your car right
 4. **Check:** look at the **Components** tree on the left — `Cam_ThirdPersonBack` should automatically **highlight in green**!
 5. Click **Compile** and **Save** in the top-left toolbar of the Blueprint Editor.
 
+> [!TIP]
+> **How do I keep a component out of the game?**
+>
+> If you only need a component in the editor, add `Asset User Data → Control Asset Data` → **`ControlBlock`** named **`Ignore`**. Leave **`Properties`** empty.
+>
+> The component name turns **red** in the **Components** tree. The component stays in the editor and is excluded from the game. You can use this for a camera that [previews a mirror reflection](./04_Mirrors_and_Wipers.md#14-previewing-mirror-reflections-in-the-editor).
+
+![Ignore block in the Asset User Data panel](./images/m1_controlblock_ignore.png)
+
 ---
 
 ## Step 5. Minimal Geometry & Wheel Setup in `Vehicle.ini`

@@ -27,6 +27,7 @@ Use this reference to check spellings in code, look up a `ControlBlock`, or find
 | `ControlBlock` Name | Attached To | Properties (name, type, values) | Module |
 | --- | --- | --- | :-: |
 | **`Camera`** | `SceneComponent` / `CameraComponent` | `Type` (`String`: `ThirdPersonBack`, `ThirdPersonFront`, `FirstPerson`, `Windshield`, `TopDown`); opt. `ArmLength` (`Float`) | [1](./01_Minimal_Car_QuickStart.md), [3](./03_Interior_Dashboard_Cameras_Seats.md) |
+| **`Ignore`** | Any component needed only in the editor | None. Excludes the component from the game. | [1](./01_Minimal_Car_QuickStart.md), [3](./03_Interior_Dashboard_Cameras_Seats.md), [4](./04_Mirrors_and_Wipers.md#14-previewing-mirror-reflections-in-the-editor) |
 | **`CarPaint`** *(opt.)* | `StaticMeshComponent` / `SkeletalMeshComponent` | opt. `Exclude` (`Bool`), `SlotNames` (`StringArray`: explicit `Material Slot Name` list for painting) | [2](./02_Exterior_Lights_and_World.md) |
 | **`Light`** | `BP_ExportSpotLight` / `SpotLightComponent` | `PhysicsOutput` (`StringArray`: `LowBeamIntensity`, `HighBeamIntensity`, `StopLightIntensity`, etc.) | [2](./02_Exterior_Lights_and_World.md) |
 | **`LogicBox`** | `BoxCollision` | *(none)* | [2](./02_Exterior_Lights_and_World.md) |

@@ -88,7 +88,7 @@
 <p><em>(This alignment is required by the UV generation script, which projects vertex <code>X</code> and <code>Y</code> coordinates.)</em></p>
 </li>
     <li><strong>Import into UE:</strong> same as wheels — <strong><code>Import Collisions</code> = OFF</strong>, <strong><code>Fallback Collision Type</code> = OFF (<code>None</code>)</strong>, <strong><code>Import Materials</code> = OFF</strong>, <strong><code>Build Nanite</code> = OFF</strong>.</li>
-    <li><strong>Material:</strong> <strong>leave the material unassigned</strong> on the reflective surface — the game automatically assigns the live reflection material. <em>(Reminder: <code>MI_Mod_Mirror</code> is only for the center mirror housing, not the reflective glass.)</em></li>
+    <li><strong>Material:</strong> you <strong>can leave the material slot empty</strong> — the game automatically applies a dynamic reflection material. To <a href="#14-previewing-mirror-reflections-in-the-editor">preview reflections in the editor</a>, use the materials in <strong>Section 1.4</strong>. <em>(<code>MI_Mod_Mirror</code> is only for the center mirror housing.)</em></li>
 </ol>
 <h3 id="12-adding-the-camera-socket--generating-uvs-in-ue">1.2. Adding the <code>Camera</code> Socket &amp; Generating UVs in UE</h3>
 <p>Repeat these 2 steps for <strong>every</strong> mirror Static Mesh:</p>
@@ -129,6 +129,105 @@
 </li>
     <li>Click <strong>Compile</strong> and <strong>Save</strong>.</li>
 </ol>
+<h3 id="14-previewing-mirror-reflections-in-the-editor">1.4. Previewing Mirror Reflections in the Editor</h3>
+<p><em>(Optional)</em> To adjust the camera direction and field of view (<code>FOV</code>) without launching the game, display the camera feed directly on the reflective surface of the mirror.</p>
+<p>The <strong><code>Content/ModdingHelpers/Mirrors/</code></strong> folder contains a texture (<strong><code>Render Target</code></strong>) and a material for each mirror. The camera writes the image to the texture, and the material displays it on the mirror mesh.</p>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_assets.png" alt="Materials and render targets for all three mirrors in ModdingHelpers/Mirrors" loading="lazy">
+    <figcaption>Materials and render targets for all three mirrors in ModdingHelpers/Mirrors</figcaption>
+</figure>
+<table>
+    <thead>
+        <tr>
+            <th>Mirror</th>
+            <th>Camera texture (<code>Texture Target</code>)</th>
+            <th>Mirror material</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Left</td>
+            <td><code>RT_EdLeftMirror</code></td>
+            <td><code>MM_EdLeftMirror</code></td>
+        </tr>
+        <tr>
+            <td>Right</td>
+            <td><code>RT_EdRightMirror</code></td>
+            <td><code>MM_EdRightMirror</code></td>
+        </tr>
+        <tr>
+            <td>Center (interior)</td>
+            <td><code>RT_EdCentralMirror</code></td>
+            <td><code>MM_EdCentralMirror</code></td>
+        </tr>
+    </tbody>
+</table>
+<p>Repeat the following steps for <strong>each</strong> mirror. The screenshots show the center mirror.</p>
+<h4 id="step-1-add-a-capture-camera">Step 1. Add a Capture Camera</h4>
+<ol>
+    <li>Open the <code>V_&lt;ModName&gt;</code> Actor. In the <strong>Components</strong> tree, select the <code>StaticMeshComponent</code> for the reflective surface of the mirror.</li>
+    <li>Click <strong><code>+ Add → Scene Capture Component 2D</code></strong>. Make sure the camera is a child of the mirror mesh component.</li>
+    <li>Give the camera a descriptive name, such as <code>Ed_CameraC</code> for the center mirror, <code>Ed_CameraL</code> for the left mirror, or <code>Ed_CameraR</code> for the right mirror.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_camera_hierarchy.png" alt="Ed_CameraC under the center mirror mesh in the Components tree" loading="lazy">
+    <figcaption>Ed_CameraC under the center mirror mesh in the Components tree</figcaption>
+</figure>
+<h4 id="step-2-attach-the-camera-to-the-socket-and-configure-the-capture">Step 2. Attach the Camera to the Socket and Configure the Capture</h4>
+<ol>
+    <li>Select the camera. Under <strong>Details → Sockets → Parent Socket</strong>, choose the <strong><code>Camera</code></strong> socket you created in <strong>Section 1.2</strong>.</li>
+    <li>Set the camera's relative location and rotation to zero so it matches the socket's position and orientation.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_camera_socket.png" alt="Selecting the Camera socket in Parent Socket" loading="lazy">
+    <figcaption>Selecting the Camera socket in Parent Socket</figcaption>
+</figure>
+<p>In the same camera's <strong>Details</strong> panel, configure the capture settings.</p>
+<ul>
+    <li><strong><code>Projection → Field of View</code></strong> — match the <strong><code>FOV</code></strong> property of the <strong><code>Mirror</code></strong> block on the mirror mesh. If you haven't added <code>FOV</code> yet, follow <strong>Section 1.3</strong>. The example uses <strong><code>35</code></strong> degrees for both settings.</li>
+    <li><strong><code>Scene Capture → Texture Target</code></strong> — choose the render target for this mirror from the table above.</li>
+</ul>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_camera_settings.png" alt="A 35° field of view and RT_EdCentralMirror for the center mirror" loading="lazy">
+    <figcaption>A 35° field of view and RT_EdCentralMirror for the center mirror</figcaption>
+</figure>
+<ul>
+    <li><strong><code>Scene Capture → Capture Source</code></strong> — select <strong><code>BaseColor in RGB (Deferred Renderer only)</code></strong>.</li>
+    <li>Leave <strong><code>Capture Every Frame</code></strong> and <strong><code>Capture on Movement</code></strong> enabled so the preview updates as you make adjustments.</li>
+</ul>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_capture_source.png" alt="BaseColor in RGB selected as the Capture Source with both capture options enabled" loading="lazy">
+    <figcaption>BaseColor in RGB selected as the Capture Source with both capture options enabled</figcaption>
+</figure>
+<h4 id="step-3-exclude-the-preview-camera-from-the-game">Step 3. Exclude the Preview Camera from the Game</h4>
+<ol>
+    <li>On the <code>Scene Capture Component 2D</code>, add <code>Asset User Data → Control Asset Data</code> → <strong><code>ControlBlock</code></strong> named <strong><code>Ignore</code></strong>. Leave <strong><code>Properties</code></strong> empty.</li>
+    <li>Check that the camera name turns <strong>red</strong> in the <strong>Components</strong> tree.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m1_controlblock_ignore.png" alt="Ignore block on the mirror preview camera" loading="lazy">
+    <figcaption>Ignore block on the mirror preview camera</figcaption>
+</figure>
+<div class="alert alert-important">
+    <div class="alert-title">Important</div>
+<p>Add <strong><code>Ignore</code></strong> only to the preview camera! Keep the <strong><code>ControlBlock</code></strong> named <strong><code>Mirror</code></strong> on the mirror mesh.</p>
+</div>
+<h4 id="step-4-assign-the-material-and-check-the-reflection">Step 4. Assign the Material and Check the Reflection</h4>
+<ol>
+    <li>In the <strong>Components</strong> tree, select the <code>StaticMeshComponent</code> for the reflective surface of the mirror.</li>
+    <li>Under <strong>Details → Materials → Element 0</strong>, assign the material from the same row of the table as your render target. For example, pair <code>RT_EdCentralMirror</code> with <strong><code>MM_EdCentralMirror</code></strong>.</li>
+    <li>Click <strong>Compile</strong> and <strong>Save</strong>.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m4_mirror_editor_material.png" alt="MM_EdCentralMirror assigned to Element 0 on the center mirror" loading="lazy">
+    <figcaption>MM_EdCentralMirror assigned to Element 0 on the center mirror</figcaption>
+</figure>
+<p>Place the vehicle Actor in the level and check the reflection. To change the viewing direction, open the mirror <code>Static Mesh</code>, adjust the <strong><code>Relative Rotation</code></strong> of the <strong><code>Camera</code></strong> socket, and save the mesh.</p>
+<div class="alert alert-tip">
+    <div class="alert-title">Tip</div>
+<p>If you change <strong><code>Field of View</code></strong> on the preview camera, copy the new value to <strong><code>FOV</code></strong> in the <strong><code>Mirror</code></strong> block. The game uses this value.</p>
+<p>For a complete example of all three mirrors, open <code>Plugins/Mods Content/CieBensVGruppe/V_CieBensVGruppe</code>.</p>
+</div>
 <hr>
 <h2 id="2-windshield-wipers-wippers">2. Windshield Wipers (<code>Wippers</code>)</h2>
 <p>Wipers in City Car Driving 2.0 are driven by <strong>skeletal animation</strong>.</p>

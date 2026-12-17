@@ -516,6 +516,16 @@ flowchart TD
     <li><strong>Проверка:</strong> посмотрите на дерево <strong>Components</strong> слева — компонент <code>Cam_ThirdPersonBack</code> должен автоматически <strong>подсветиться зелёным</strong>!</li>
     <li>Нажмите кнопки <strong>Compile</strong> и <strong>Save</strong> в левом верхнем углу Blueprint Editor.</li>
 </ol>
+<div class="alert alert-tip">
+    <div class="alert-title">Совет (TIP)</div>
+<p><strong>Как исключить компонент из игры?</strong></p>
+<p>Если компонент нужен только для работы в редакторе, добавьте на него <code>Asset User Data → Control Asset Data</code> → <strong><code>ControlBlock</code></strong> с именем <strong><code>Ignore</code></strong>. Оставьте список <strong><code>Properties</code></strong> пустым.</p>
+<p>В дереве <strong>Components</strong> такой компонент <strong>подсветится красным</strong>. Он останется в редакторе, но в игру не попадёт. Так можно настроить, например, вспомогательную камеру для <a href="./04_Mirrors_and_Wipers.html#14-предварительный-просмотр-отражения-в-редакторе">предпросмотра отражения в зеркале</a>.</p>
+</div>
+<figure class="doc-figure">
+    <img src="./images/m1_controlblock_ignore.png" alt="Блок Ignore в панели Asset User Data" loading="lazy">
+    <figcaption>Блок Ignore в панели Asset User Data</figcaption>
+</figure>
 <hr>
 <h2 id="шаг-5-минимальная-настройка-координат-и-колёс-в-vehicleini">Шаг 5. Минимальная настройка координат и колёс в <code>Vehicle.ini</code></h2>
 <p>Откройте <code>Plugins\Mods\Content\MyFirstCar\Vehicle.ini</code> и синхронизируйте геометрию вашего 3D-автомобиля с физикой (все единицы в <code>Vehicle.ini</code> — в <strong>метрах</strong>, тогда как в Unreal Engine — в <strong>сантиметрах</strong>!):</p>

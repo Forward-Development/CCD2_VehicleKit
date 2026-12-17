@@ -433,7 +433,8 @@ void FControlAssetDataHighlighter::HighlightSCSEditor(
 void FControlAssetDataHighlighter::TraverseAndHighlightWidgets(
 	const TSharedRef<SWidget>& Widget,
 	const TSet<FString>& GreenComponentNames,
-	TOptional<bool> InRowHasAsset)
+	TOptional<bool> InRowHasAsset,
+	bool bIgnore)
 {
 	TOptional<bool> CurrentRowHasAsset = InRowHasAsset;
 
@@ -444,12 +445,14 @@ void FControlAssetDataHighlighter::TraverseAndHighlightWidgets(
 		FSubobjectEditorTreeNodePtrType Node = RowWidget->GetSubobjectPtr();
 
 		bool bRowHasAsset = false;
+		bIgnore = false;
 		if (Node.IsValid())
 		{
 			// Direct check on the component or template belonging to this node
 			if (UObject* Object = GetObjectFromTreeNode(Node))
 			{
 				bRowHasAsset = ObjectHasControlAssetData(Object);
+				bIgnore = bRowHasAsset && UControlAssetDataStatics::GetControl(Object, TEXT("Ignore"));
 			}
 
 			if (!bRowHasAsset)
@@ -489,9 +492,9 @@ void FControlAssetDataHighlighter::TraverseAndHighlightWidgets(
 
 		if (bRowHasAsset)
 		{
-			// Soft green row background tint and helpful tooltip
 			static const FSlateColor GreenRowBgColor(FLinearColor(0.06f, 0.35f, 0.12f, 0.35f));
-			RowWidget->SetBorderBackgroundColor(GreenRowBgColor);
+			static const FSlateColor RedRowBgColor(FLinearColor(0.35f, 0.06f, 0.06f, 0.35f));
+			RowWidget->SetBorderBackgroundColor(bIgnore ? RedRowBgColor : GreenRowBgColor);
 			RowWidget->SetToolTipText(FText::FromString(TEXT("ControlAssetData is attached to this component")));
 			HighlightedRowBorders.Add(RowWidget);
 		}
@@ -598,10 +601,10 @@ void FControlAssetDataHighlighter::TraverseAndHighlightWidgets(
 
 			if (bShouldBeGreen)
 			{
-				// Highlight with bright emerald green color
 				static const FSlateColor GreenColor(FLinearColor(0.2f, 1.0f, 0.25f, 1.0f));
-				TextBlock->SetColorAndOpacity(GreenColor);
-				TextBlock->SetShadowColorAndOpacity(FLinearColor(0.0f, 0.25f, 0.05f, 0.9f));
+				static const FSlateColor RedColor(FLinearColor(1.0f, 0.2f, 0.2f, 1.0f));
+				TextBlock->SetColorAndOpacity(bIgnore ? RedColor : GreenColor);
+				TextBlock->SetShadowColorAndOpacity(bIgnore ? FLinearColor(0.25f, 0.0f, 0.0f, 0.9f) : FLinearColor(0.0f, 0.25f, 0.05f, 0.9f));
 				TextBlock->SetShadowOffset(FVector2D(1.0f, 1.0f));
 
 				HighlightedTextBlocks.Add(TextBlock);
@@ -620,6 +623,6 @@ void FControlAssetDataHighlighter::TraverseAndHighlightWidgets(
 	FChildren* Children = Widget->GetChildren();
 	for (int32 ChildIdx = 0; ChildIdx < Children->Num(); ++ChildIdx)
 	{
-		TraverseAndHighlightWidgets(Children->GetChildAt(ChildIdx), GreenComponentNames, CurrentRowHasAsset);
+		TraverseAndHighlightWidgets(Children->GetChildAt(ChildIdx), GreenComponentNames, CurrentRowHasAsset, bIgnore);
 	}
 }

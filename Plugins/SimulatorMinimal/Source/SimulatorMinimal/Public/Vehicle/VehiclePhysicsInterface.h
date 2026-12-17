@@ -15,6 +15,7 @@
 #include "UObject/Interface.h"
 #include "UObject/ScriptInterface.h"
 #include "PhysicalMaterials/PhysicalMaterial.h"
+#include "Utils/OptionalValueFunctionLibrary.h"
 #include "VehiclePhysicsInterface.generated.h"
 
 class IVehicleInterface;
@@ -216,11 +217,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
 	virtual int				GetWheelDetailIndex(int wheelIndex) const = 0;
 
-	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
-	virtual void	SetInputBool(FString name, bool input) = 0;
+	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics", meta = (input = "(IsSet=True,Value=False)"))
+	virtual void	SetInputBool(FString name, FOptionalBool input, FName source = "Player") = 0;
 
-	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
-	virtual void	SetInputInt(FString name, int input) = 0;
+	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics", meta = (input = "(IsSet=True,Value=0)"))
+	virtual void	SetInputInt(FString name, FOptionalInt input, FName source = "Player") = 0;
+
+	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics", meta = (input = "(IsSet=True,Value=0.0)"))
+	virtual void	SetInputDouble(FString name, FOptionalDouble input, FName source = "Player") = 0;
 
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics|Event")
 	virtual void	SubscribeOnInputBool(FString name, FOnInputBoolChange event) = 0;
@@ -247,9 +251,6 @@ public:
 	virtual void	UnsubscribeOnCollision(FOnVehicleCollision event) = 0;
 
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
-	virtual void	SetInputDouble(FString name, double input) = 0;
-
-	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
 	virtual void	SetStateBool(FString name, bool state) = 0;
 
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
@@ -269,25 +270,25 @@ public:
 	virtual double	GetOutputDouble(FString name) const = 0;
 
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
-	virtual double	GetInputDouble(FString name) const = 0;
+	virtual int		GetInputInt(FString name, FName source = "Player") const = 0;
 
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
-	virtual int		GetInputInt(FString name) const = 0;
+	virtual bool	GetInputBool(FString name, FName source = "Player") const = 0;
 
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
-	virtual bool	GetInputBool(FString name) const = 0;
+	virtual double	GetInputDouble(FString name, FName source = "Player") const = 0;
 
 	// Return if bool input with given name exists
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
-	virtual bool	HasInputBool(FString name) const = 0;
+	virtual bool	HasInputBool(FString name, FName source = "Player") const = 0;
 
 	// Return if int input with given name exists
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
-	virtual bool	HasInputInt(FString name) const = 0;
+	virtual bool	HasInputInt(FString name, FName source = "Player") const = 0;
 
 	// Return if double input with given name exists
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
-	virtual bool	HasInputDouble(FString name) const = 0;
+	virtual bool	HasInputDouble(FString name, FName source = "Player") const = 0;
 
 	// Return if bool output with given name exists
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
@@ -303,7 +304,7 @@ public:
 
 	// Return if input with given name exists
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")
-	virtual bool	HasInput(FString name) const = 0;
+	virtual bool	HasInput(FString name, FName source = "Player") const = 0;
 
 	// Return if output with given name exists
 	UFUNCTION(BlueprintCallable, Category = "VehiclePhysics")

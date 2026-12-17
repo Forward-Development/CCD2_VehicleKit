@@ -1,7 +1,7 @@
 //------------------------------------------------------------------------------
 // ControlAssetDataHighlighter.h
 // Automatically highlights actor components in the Blueprint Editor Outliner(Components tree)
-// with a green color if they have UControlAssetData attached.
+// in green for UControlAssetData or red for its Ignore block.
 //
 // Copyright (c) 2026 Forward Development
 // All rights reserved.
@@ -53,7 +53,7 @@ private:
 
 	void ProcessBlueprintEditor(FBlueprintEditor* BlueprintEditor);
 	void HighlightSCSEditor(TSharedPtr<SSubobjectEditor> SCSEditor, const TSet<FString>& GreenComponentNames);
-	void TraverseAndHighlightWidgets(const TSharedRef<SWidget>& Widget, const TSet<FString>& GreenComponentNames, TOptional<bool> InRowHasAsset = TOptional<bool>());
+	void TraverseAndHighlightWidgets(const TSharedRef<SWidget>& Widget, const TSet<FString>& GreenComponentNames, TOptional<bool> InRowHasAsset = TOptional<bool>(), bool bIgnore = false);
 
 	static bool DoesTextMatchComponentName(const FString& InText, const FString& ComponentName);
 

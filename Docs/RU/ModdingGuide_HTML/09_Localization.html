@@ -267,14 +267,35 @@
 </figure>
 <hr>
 <h2 id="4-собираем-и-переводим-тексты">4. Собираем и переводим тексты</h2>
+<h3 id="41-собираем-тексты">4.1. Собираем тексты</h3>
+<p>Сохраните изменения в Unreal Editor через <strong>Save All</strong> (<code>Ctrl + Shift + S</code>). В секции <strong>Languages</strong> нажмите <strong>Gather Text</strong> и дождитесь обновления счётчика <strong>Word Count</strong>.</p>
+<figure class="doc-figure">
+    <img src="./images/m9_gather_text.svg" alt="Gather Text — первая кнопка слева на панели Languages" loading="lazy">
+    <figcaption>Gather Text — первая кнопка слева на панели Languages</figcaption>
+</figure>
+<h3 id="42-переводим-тексты">4.2. Переводим тексты</h3>
+<p>Найдите строку <strong>Russian</strong>. В столбце <strong>Actions</strong> наведите курсор на <strong>первую кнопку слева</strong> (лист со стрелкой). Убедитесь, что появилась подсказка <strong>Edit translations for this culture.</strong> Нажмите эту кнопку, чтобы открыть <strong>Translation Editor</strong> для русского языка.</p>
+<figure class="doc-figure">
+    <img src="./images/m9_edit_translations.svg" alt="Стрелка указывает на кнопку перевода в строке Russian. Справа вверху показаны кнопки этой строки крупным планом" loading="lazy">
+    <figcaption>Стрелка указывает на кнопку перевода в строке Russian. Справа вверху показаны кнопки этой строки крупным планом</figcaption>
+</figure>
 <ol>
-    <li>Сохраните изменения в редакторе UE через <strong>Save All</strong> (<code>Ctrl + Shift + S</code>).</li>
-    <li>В секции <strong>Languages</strong> нажмите <strong>Gather Text</strong>. Unreal Engine соберёт тексты из папки мода и обновит счётчик <strong>Word Count</strong>.</li>
-    <li>В строке <strong>Russian</strong> нажмите первую иконку в столбце <strong>Actions</strong>, чтобы открыть <strong>Translation Editor</strong>.</li>
-    <li>На вкладке <strong>Untranslated</strong> заполните переводы и сохраните их. Повторите этот шаг для <strong>French</strong> и <strong>German</strong>.</li>
-    <li>Проверьте, что в столбце <strong>Word Count</strong> для каждого языка указано <strong>100%</strong>, и нажмите <strong>Compile Text</strong>.</li>
-    <li>Соберите <code>.pak</code> по инструкции из <a href="./01_Minimal_Car_QuickStart.html#шаг-7-сборка-pak-локальный-тест-и-публикация-в-steam-workshop">Модуля 1, шаг 7</a>. Смените язык в настройках игры и проверьте название и характеристики автомобиля на карточке.</li>
+    <li>В <strong>Translation Editor</strong> откройте вкладку <strong>Untranslated</strong>.</li>
+    <li>Найдите исходный текст в столбце <strong>Source</strong>. Дважды щёлкните по пустой ячейке <strong>Translation</strong> в той же строке и введите перевод.</li>
+    <li>Переведите остальные строки и нажмите <strong>Save</strong>.</li>
 </ol>
+<figure class="doc-figure">
+    <img src="./images/m9_translation_editor.svg" alt="Пример для французского языка (fr). Красным выделены вкладка Untranslated, ячейка для перевода и кнопка Save" loading="lazy">
+    <figcaption>Пример для французского языка (fr). Красным выделены вкладка Untranslated, ячейка для перевода и кнопка Save</figcaption>
+</figure>
+<p>Вернитесь в <strong>Languages</strong>. Откройте редактор той же кнопкой в строке <strong>French</strong>, затем в строке <strong>German</strong>. Для каждого языка заполните переводы и нажмите <strong>Save</strong>.</p>
+<h3 id="43-компилируем-переводы">4.3. Компилируем переводы</h3>
+<p>В секции <strong>Languages</strong> проверьте, что в столбце <strong>Word Count</strong> у каждого языка указано <strong>100%</strong>. Если счётчик не обновился, нажмите <strong>Count Words</strong>. Когда все тексты переведены, нажмите <strong>Compile Text</strong>.</p>
+<figure class="doc-figure">
+    <img src="./images/m9_compile_text.svg" alt="Все четыре языка переведены на 100%. Кнопка Compile Text находится справа от Count Words" loading="lazy">
+    <figcaption>Все четыре языка переведены на 100%. Кнопка Compile Text находится справа от Count Words</figcaption>
+</figure>
+<p>Соберите <code>.pak</code> по инструкции из <a href="./01_Minimal_Car_QuickStart.html#шаг-7-сборка-pak-локальный-тест-и-публикация-в-steam-workshop">Модуля 1, шаг 7</a>. Смените язык в настройках игры и проверьте название и характеристики автомобиля на карточке.</p>
 <div class="alert alert-tip">
     <div class="alert-title">Совет (TIP)</div>
 <p>Если вы добавили или изменили тексты, снова нажмите <strong>Gather Text</strong>. В <strong>Translation Editor</strong> переведите новые строки на вкладке <strong>Untranslated</strong> и проверьте изменённые на вкладке <strong>Needs Review</strong>. Сохраните переводы и нажмите <strong>Compile Text</strong> перед повторной сборкой мода.</p>

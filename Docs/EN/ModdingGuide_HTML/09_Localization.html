@@ -160,14 +160,35 @@
 </figure>
 <hr>
 <h2 id="4-gather-and-translate-text">4. Gather and Translate Text</h2>
+<h3 id="41-gather-text">4.1. Gather Text</h3>
+<p>In Unreal Editor, click <strong>Save All</strong> (<code>Ctrl + Shift + S</code>). Under <strong>Languages</strong>, click <strong>Gather Text</strong> and wait for <strong>Word Count</strong> to update.</p>
+<figure class="doc-figure">
+    <img src="./images/m9_gather_text.svg" alt="Gather Text is the leftmost button on the Languages toolbar" loading="lazy">
+    <figcaption>Gather Text is the leftmost button on the Languages toolbar</figcaption>
+</figure>
+<h3 id="42-translate-text">4.2. Translate Text</h3>
+<p>Find the <strong>Russian</strong> row. Under <strong>Actions</strong>, hover over the <strong>leftmost button</strong> (a sheet of paper with an arrow). Look for the tooltip <strong>Edit translations for this culture.</strong> Click the button to open the <strong>Translation Editor</strong> for Russian.</p>
+<figure class="doc-figure">
+    <img src="./images/m9_edit_translations.svg" alt="The arrow points to the translation button in the Russian row. The inset at the top right shows the buttons in that row up close" loading="lazy">
+    <figcaption>The arrow points to the translation button in the Russian row. The inset at the top right shows the buttons in that row up close</figcaption>
+</figure>
 <ol>
-    <li>In Unreal Editor, click <strong>Save All</strong> (<code>Ctrl + Shift + S</code>).</li>
-    <li>Under <strong>Languages</strong>, click <strong>Gather Text</strong>. Unreal Engine gathers text from your mod folder and updates <strong>Word Count</strong>.</li>
-    <li>In the <strong>Russian</strong> row, click the first icon in the <strong>Actions</strong> column to open the <strong>Translation Editor</strong>.</li>
-    <li>On the <strong>Untranslated</strong> tab, enter your translations and save them. Repeat for <strong>French</strong> and <strong>German</strong>.</li>
-    <li>Check that <strong>Word Count</strong> shows <strong>100%</strong> for each language, then click <strong>Compile Text</strong>.</li>
-    <li>Build your <code>.pak</code> as described in <a href="./01_Minimal_Car_QuickStart.html#step-7-building-the-pak-local-testing--steam-workshop-upload">Module 1, Step 7</a>. Switch languages in the game settings and check the vehicle name and specifications on the selection card.</li>
+    <li>In the <strong>Translation Editor</strong>, open the <strong>Untranslated</strong> tab.</li>
+    <li>Find the original text under <strong>Source</strong>. Double-click the empty <strong>Translation</strong> cell in the same row and enter your translation.</li>
+    <li>Translate the remaining entries and click <strong>Save</strong>.</li>
 </ol>
+<figure class="doc-figure">
+    <img src="./images/m9_translation_editor.svg" alt="French (fr) example. The red outlines mark the Untranslated tab, the Translation cell, and the Save button" loading="lazy">
+    <figcaption>French (fr) example. The red outlines mark the Untranslated tab, the Translation cell, and the Save button</figcaption>
+</figure>
+<p>Return to <strong>Languages</strong>. Use the same button in the <strong>French</strong> row, then in the <strong>German</strong> row. Enter the translations and click <strong>Save</strong> for each language.</p>
+<h3 id="43-compile-translations">4.3. Compile Translations</h3>
+<p>Under <strong>Languages</strong>, check that <strong>Word Count</strong> shows <strong>100%</strong> for each language. If the percentages have not updated, click <strong>Count Words</strong>. Once all translations are complete, click <strong>Compile Text</strong>.</p>
+<figure class="doc-figure">
+    <img src="./images/m9_compile_text.svg" alt="All four languages show 100%. Compile Text is to the right of Count Words" loading="lazy">
+    <figcaption>All four languages show 100%. Compile Text is to the right of Count Words</figcaption>
+</figure>
+<p>Build your <code>.pak</code> as described in <a href="./01_Minimal_Car_QuickStart.html#step-7-building-the-pak-local-testing--steam-workshop-upload">Module 1, Step 7</a>. Switch languages in the game settings and check the vehicle name and specifications on the selection card.</p>
 <div class="alert alert-tip">
     <div class="alert-title">Tip</div>
 <p>After adding or editing source text, run <strong>Gather Text</strong> again. In the <strong>Translation Editor</strong>, translate new entries under <strong>Untranslated</strong> and check updated entries under <strong>Needs Review</strong>. Save your translations and click <strong>Compile Text</strong> before rebuilding the mod.</p>

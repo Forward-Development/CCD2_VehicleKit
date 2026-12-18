@@ -137,8 +137,16 @@
     <img src="./images/m4_wipers_skeleton.png" alt="Sample wiper Skeletal Mesh and bone hierarchy" loading="lazy">
     <figcaption>Sample wiper Skeletal Mesh and bone hierarchy</figcaption>
 </figure>
+<div class="alert alert-important">
+    <div class="alert-title">Important</div>
+<p>In your 3D editor, create a single skeleton (Armature) for both front wipers with <strong>one shared root bone</strong>. Make the first bone of each wiper a direct child of the root bone.</p>
+<pre><code>Root bone
+├── First bone of the left wiper
+└── First bone of the right wiper</code></pre>
+<p>Without a shared root bone, UE may import the bones of only one wiper into the skeleton.</p>
+</div>
 <ol>
-    <li>Rig the wiper arms and blades to a skeleton (Armature) in your 3D editor and animate the sweep motion.</li>
+    <li>Skin the wiper arms and blades to the skeleton and animate the sweep motion.</li>
     <li><strong>Important about the animation cycle:</strong> your <code>Animation Sequence</code> must contain <strong>only the first half of the cycle</strong> — sweeping from the resting (bottom) position to the extreme (top) position! The game plays the return stroke automatically.</li>
 </ol>
 <figure class="doc-figure">

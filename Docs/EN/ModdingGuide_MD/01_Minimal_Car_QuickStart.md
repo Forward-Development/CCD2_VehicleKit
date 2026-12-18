@@ -142,21 +142,44 @@ Recommendations for exporting **FBX** from **Blender**:
 5. **Quick size check after import:** double-click the imported body mesh. In the top-left of the 3D viewport, check **`Approx Size`**. A regular passenger car should read around `450 × 180 × 150` (centimeters). If it reads `4 × 2 × 1`, the model exported 100x too small — return to Step 2.1!
 
 #### Generating Body Collision (`Auto Convex Collision`)
-If you did not author custom `UCX_` collision in your 3D editor, generate clean convex collision directly inside the open Body Static Mesh Editor:
-1. If a fallback collision (such as `18DOP Simplified`) was created during import and you want to remove it, select the collision shape in the viewport and press **`Delete`** (or use **`Collision → Remove Collision`**).
-2. In the top toolbar, open **`Collision`** and choose **`Auto Convex Collision`**.
+Open the body mesh in the **Static Mesh Editor**. If you imported custom `UCX_` collision, you only need to display it and check its shape. Generating collision with **`Auto Convex Collision`** replaces the existing shapes.
+
+1. In the body mesh viewport, open the menu with the eye icon and enable **`Simple Collision`**. Green lines outline the collision shapes. If you see no lines, continue to the next step.
+
+![Showing Simple Collision in the viewport](./images/m1_collision_simple_menu.png)
+
+2. If the mesh has no collision or you want to replace the fallback collision created on import (such as `18DOP Simplified`), choose **`Collision → Auto Convex Collision`** on the top toolbar.
 
 ![Collision menu — selecting Auto Convex Collision](./images/m1_collision_menu.png)
 
-3. The **`Convex Decomposition`** panel opens with three parameters:
-   - **`Hull Count`** — for passenger cars, there is no reason to set this higher than **`1`**. If the vehicle has an open truck bed or other pronounced concave areas, you can increase this number.
-   - **`Max Hull Verts`** — typically between `16` and `32`; the optimal value is **`24`**.
-   - **`Hull Precision`** — can be left at the default **`100000`**.
+3. In the **`Convex Decomposition`** panel, set the following parameters for the body mesh.
+   - **`Hull Count`** — the maximum number of convex hulls. Start with **`1`** for a passenger car. A single hull spans recesses such as the bed of a pickup truck. Increase `Hull Count` if you need to keep the bed open.
+   - **`Max Hull Verts`** — the maximum number of vertices per hull. More vertices let the hull follow the body contours more closely. Start with **`24`**. Most cars need only `16–32` vertices per hull.
+   - **`Hull Precision`** — the number of cells (voxels) UE uses to divide the volume when calculating collision. Higher values can capture finer details but may take longer to process. Leave this at **`100000`** for the first test.
 
-![Convex Decomposition panel for body auto-collision settings](./images/m1_collision_convex_decomposition.png)
+![Example Convex Decomposition settings for a passenger car](./images/m1_collision_convex_decomposition.png)
 
-4. Click **`Apply`** and save the asset (**Save** / `Ctrl + S`).
-*(Any collision shape can be removed at any time by selecting it in the 3D viewport and pressing **`Delete`**.)*
+4. Click **`Apply`** and wait for the calculation to finish. Inspect the body in perspective and from the side. Check how the green lines follow the roof, hood and rocker panels. Look for large gaps where the hull extends beyond the body or cuts into it.
+
+![Body collision in perspective](./images/m1_collision_perspective.png)
+
+![Side view — checking the roofline and the lower edge of the body](./images/m1_collision_side.png)
+
+**Choosing `Max Hull Verts`**
+
+Both screenshots below use `Hull Count = 1` and `Hull Precision = 100000`. With `Max Hull Verts = 6`, parts of the hood and rocker panels fall outside the hull. With `Max Hull Verts = 24`, the hull follows the body more closely.
+
+**`Max Hull Verts = 6`**
+
+![Max Hull Verts = 6 — parts of the body extend beyond the hull](./images/m1_collision_max_verts_6.png)
+
+**`Max Hull Verts = 24`**
+
+![Max Hull Verts = 24 — the hull follows the body contours more closely](./images/m1_collision_max_verts_24.png)
+
+5. If needed, change one setting at a time, click **`Apply`** again and compare the results. Once the hulls fit the body, save the body mesh (**`Ctrl + S`**).
+
+To remove a single hull, select it in the viewport and press **`Delete`**. To remove all simple collision from the mesh, choose **`Collision → Remove Collision`**.
 
 ### 3.2. Importing the Wheels (`Wheel`)
 Import the wheels into `MyFirstCar/Meshes` the same way, **with one critical difference**:

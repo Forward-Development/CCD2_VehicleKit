@@ -133,7 +133,18 @@ Wipers in City Car Driving 2.0 are driven by **skeletal animation**.
 ### 2.1. Preparing the 3D Model & Animation
 ![Sample wiper Skeletal Mesh and bone hierarchy](./images/m4_wipers_skeleton.png)
 
-1. Rig the wiper arms and blades to a skeleton (Armature) in your 3D editor and animate the sweep motion.
+> [!IMPORTANT]
+> In your 3D editor, create a single skeleton (Armature) for both front wipers with **one shared root bone**. Make the first bone of each wiper a direct child of the root bone.
+>
+> ```text
+> Root bone
+> ├── First bone of the left wiper
+> └── First bone of the right wiper
+> ```
+>
+> Without a shared root bone, UE may import the bones of only one wiper into the skeleton.
+
+1. Skin the wiper arms and blades to the skeleton and animate the sweep motion.
 2. **Important about the animation cycle:** your `Animation Sequence` must contain **only the first half of the cycle** — sweeping from the resting (bottom) position to the extreme (top) position! The game plays the return stroke automatically.
 
 ![Wiper animation sequence: frame 0% (rest) to frame 100% (top extreme)](./images/m4_wipers_animation_cycle.png)

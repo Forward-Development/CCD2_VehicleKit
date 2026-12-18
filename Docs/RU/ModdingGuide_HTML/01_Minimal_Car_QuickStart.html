@@ -334,32 +334,61 @@ PowerCurves = ../Plugins/Mods/Content/MyFirstCar/Engine.csv</code></pre>
     <li><strong>Быстрая проверка размера после импорта:</strong> дважды кликните на импортированный меш кузова. В левом верхнем углу 3D-окна посмотрите строку <strong><code>Approx Size</code></strong>. Для обычного легкового авто цифры должны быть порядка <code>450 × 180 × 150</code> (в сантиметрах). Если видите <code>4 × 2 × 1</code> — модель экспортировалась в 100 раз меньше, вернитесь к Шагу 2.1!</li>
 </ol>
 <h4 id="генерация-коллизии-кузова-auto-convex-collision">Генерация коллизии кузова (<code>Auto Convex Collision</code>)</h4>
-<p>Если у вас нет готовой <code>UCX_</code>-коллизии из 3D-редактора, создайте точную выпуклую коллизию прямо в открытом окне Static Mesh кузова:</p>
+<p>Откройте меш кузова в редакторе <strong>Static Mesh</strong>. Если вы импортировали готовую <code>UCX_</code>-коллизию, достаточно включить её отображение и проверить форму. <strong><code>Auto Convex Collision</code></strong> при повторной генерации заменит существующую коллизию.</p>
 <ol>
-    <li>Если на импорте создалась временная коллизия (например, <code>18DOP Simplified</code>), при необходимости её можно удалить: выделите коллизию в окне просмотра и нажмите <strong><code>Delete</code></strong> (или выберите <strong><code>Collision → Remove Collision</code></strong>).</li>
-    <li>На верхней панели откройте меню <strong><code>Collision</code></strong> и выберите <strong><code>Auto Convex Collision</code></strong>.</li>
+    <li>В окне просмотра меша кузова откройте меню со значком глаза и включите <strong><code>Simple Collision</code></strong>. Зелёные линии показывают границы коллизии. Если их нет, переходите к следующему шагу.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m1_collision_simple_menu.png" alt="Отображение Simple Collision в окне просмотра" loading="lazy">
+    <figcaption>Отображение Simple Collision в окне просмотра</figcaption>
+</figure>
+<ol start="2">
+    <li>Если коллизии нет или вы хотите заменить временную коллизию после импорта (например, <code>18DOP Simplified</code>), на верхней панели выберите <strong><code>Collision → Auto Convex Collision</code></strong>.</li>
 </ol>
 <figure class="doc-figure">
     <img src="./images/m1_collision_menu.png" alt="Меню Collision — выбор Auto Convex Collision" loading="lazy">
     <figcaption>Меню Collision — выбор Auto Convex Collision</figcaption>
 </figure>
 <ol start="3">
-    <li>Откроется панель <strong><code>Convex Decomposition</code></strong> с тремя параметрами:
+    <li>На панели <strong><code>Convex Decomposition</code></strong> задайте параметры коллизии кузова.
 <ul>
-    <li><strong><code>Hull Count</code></strong> — для легковых автомобилей не имеет смысла ставить больше <strong><code>1</code></strong>. Если присутствует открытый кузов (например, пикап) или иные вогнутые части, данное число можно увеличить.</li>
-    <li><strong><code>Max Hull Verts</code></strong> — обычно от <code>16</code> до <code>32</code>. Оптимальное значение — <strong><code>24</code></strong>.</li>
-    <li><strong><code>Hull Precision</code></strong> — можно оставлять значение по умолчанию <strong><code>100000</code></strong>.</li>
+    <li><strong><code>Hull Count</code></strong> — максимальное количество выпуклых оболочек. Для легкового автомобиля начните с <strong><code>1</code></strong>. Одна оболочка перекроет углубления, например грузовой отсек пикапа. Если его нужно оставить открытым, увеличьте <code>Hull Count</code>.</li>
+    <li><strong><code>Max Hull Verts</code></strong> — максимальное количество вершин в каждой оболочке. Чем больше вершин, тем точнее оболочка может повторить контуры кузова. Для первого теста укажите <strong><code>24</code></strong>. Обычно достаточно <code>16–32</code> вершин.</li>
+    <li><strong><code>Hull Precision</code></strong> — количество ячеек (вокселей), на которые UE разбивает объём при расчёте коллизии. При большем значении UE может учесть более мелкие детали, но расчёт займёт больше времени. Для начала оставьте <strong><code>100000</code></strong>.</li>
 </ul>
 </li>
 </ol>
 <figure class="doc-figure">
-    <img src="./images/m1_collision_convex_decomposition.png" alt="Панель Convex Decomposition для настройки автоколлизии кузова" loading="lazy">
-    <figcaption>Панель Convex Decomposition для настройки автоколлизии кузова</figcaption>
+    <img src="./images/m1_collision_convex_decomposition.png" alt="Пример настройки Convex Decomposition для легкового автомобиля" loading="lazy">
+    <figcaption>Пример настройки Convex Decomposition для легкового автомобиля</figcaption>
 </figure>
 <ol start="4">
-    <li>Нажмите <strong><code>Apply</code></strong> и сохраните ассет (<strong>Save</strong> / <code>Ctrl + S</code>).<br>
-<em>(Любую созданную коллизию можно удалить, выделив её в 3D-окне и нажав <strong><code>Delete</code></strong>.)</em></li>
+    <li>Нажмите <strong><code>Apply</code></strong> и дождитесь окончания расчёта. Осмотрите кузов в перспективе и сбоку. Проверьте, как зелёные линии проходят вдоль крыши, капота и порогов. Оболочка не должна заметно выступать за габариты кузова или уходить глубоко внутрь него.</li>
 </ol>
+<figure class="doc-figure">
+    <img src="./images/m1_collision_perspective.png" alt="Коллизия кузова в перспективе" loading="lazy">
+    <figcaption>Коллизия кузова в перспективе</figcaption>
+</figure>
+<figure class="doc-figure">
+    <img src="./images/m1_collision_side.png" alt="Вид сбоку — проверка контура крыши и нижней границы кузова" loading="lazy">
+    <figcaption>Вид сбоку — проверка контура крыши и нижней границы кузова</figcaption>
+</figure>
+<p><strong>Как подобрать <code>Max Hull Verts</code></strong></p>
+<p>На двух скриншотах ниже <code>Hull Count = 1</code> и <code>Hull Precision = 100000</code>. При <code>Max Hull Verts = 6</code> часть капота и порогов остаётся за пределами коллизии. При <code>Max Hull Verts = 24</code> оболочка точнее повторяет форму кузова.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px;">
+<figure class="doc-figure">
+    <img src="./images/m1_collision_max_verts_6.png" alt="Max Hull Verts = 6 — часть кузова выходит за границы оболочки" loading="lazy">
+    <figcaption>Max Hull Verts = 6 — часть кузова выходит за границы оболочки</figcaption>
+</figure>
+<figure class="doc-figure">
+    <img src="./images/m1_collision_max_verts_24.png" alt="Max Hull Verts = 24 — оболочка точнее повторяет контуры кузова" loading="lazy">
+    <figcaption>Max Hull Verts = 24 — оболочка точнее повторяет контуры кузова</figcaption>
+</figure>
+</div>
+<ol start="5">
+    <li>При необходимости измените один параметр, снова нажмите <strong><code>Apply</code></strong> и сравните результат. Когда форма коллизии вас устроит, сохраните меш кузова (<strong><code>Ctrl + S</code></strong>).</li>
+</ol>
+<p>Чтобы удалить отдельную оболочку, выделите её в окне просмотра и нажмите <strong><code>Delete</code></strong>. Чтобы удалить всю простую коллизию меша, выберите <strong><code>Collision → Remove Collision</code></strong>.</p>
 <h3 id="32-импорт-колёс-wheel">3.2. Импорт колёс (<code>Wheel</code>)</h3>
 <p>Импорт колёс выполняется точно так же в папку <code>MyFirstCar/Meshes</code>, <strong>но с одним критическим отличием</strong>:</p>
 <ul>

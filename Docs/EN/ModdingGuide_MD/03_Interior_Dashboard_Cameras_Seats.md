@@ -187,6 +187,14 @@ All cameras follow the same pattern: add a component in `V_<ModName>`, position/
 
 ![TopDown camera placement at vehicle center](./images/m3_camera_topdown.png)
 
+### 4.1. Previewing Camera Views in the Editor
+
+Use a **`CameraComponent`** to check the driver's view (`FirstPerson`) or the view from the windshield (`Windshield`) without launching the game.
+
+1. In the `V_<ModName>` Actor, select the camera in the **Components** tree. If you haven't added it yet, click **`+ Add → Camera`** and set up a **`ControlBlock`** named **`Camera`** with the **`Type`** property from the table above.
+2. Position and rotate the camera, then click **Compile** and **Save**.
+3. Place the vehicle Actor in the level and select the camera. Check the view in the preview window. Adjust the camera's position and rotation in the Actor as needed.
+
 ---
 
 ## 5. Driver Seating (`Seats`)

@@ -599,6 +599,13 @@
     <img src="./images/m3_camera_topdown.png" alt="Расположение камеры TopDown (вид сверху в центре авто)" loading="lazy">
     <figcaption>Расположение камеры TopDown (вид сверху в центре авто)</figcaption>
 </figure>
+<h3 id="41-предварительный-просмотр-изображения-с-камер-в-редакторе">4.1. Предварительный просмотр изображения с камер в редакторе</h3>
+<p>Чтобы проверить вид с места водителя (<code>FirstPerson</code>) или от лобового стекла (<code>Windshield</code>) без запуска игры, используйте <strong><code>CameraComponent</code></strong>.</p>
+<ol>
+    <li>В Акторе <code>V_&lt;ИмяМода&gt;</code> выберите нужную камеру в дереве <strong>Components</strong>. Если вы ещё не добавили её, нажмите <strong><code>+ Add → Camera</code></strong> и настройте <strong><code>ControlBlock</code></strong> с именем <strong><code>Camera</code></strong> и свойством <strong><code>Type</code></strong> по таблице выше.</li>
+    <li>Выставьте положение и поворот камеры, нажмите <strong>Compile</strong> и <strong>Save</strong>.</li>
+    <li>Разместите Актор автомобиля на уровне и выделите камеру. В окне предварительного просмотра проверьте, что видно из салона. При необходимости скорректируйте положение и поворот камеры в Акторе.</li>
+</ol>
 <hr>
 <h2 id="5-посадка-водителя-настройка-сидений-seats">5. Посадка водителя (настройка сидений <code>Seats</code>)</h2>
 <p>На текущий момент в пользовательских автомобилях можно посадить только водителя. Для этого используется <strong>сокет на Static Mesh сиденья/салона</strong> и <strong><code>ControlBlock</code> <code>Seats</code></strong>.</p>

@@ -261,7 +261,7 @@ void FControlAssetDataHighlighter::CollectGreenComponentNamesFromTree(
 
 	if (UObject* Object = GetObjectFromTreeNode(Node))
 	{
-		if (ObjectHasControlAssetData(Object))
+		if (ObjectHasControlAssetData(Object) || (Object->IsA<UActorComponent>() && Object->IsEditorOnly()))
 		{
 			OutNames.Add(Node->GetDisplayString());
 			OutNames.Add(Object->GetName());
@@ -445,14 +445,16 @@ void FControlAssetDataHighlighter::TraverseAndHighlightWidgets(
 		FSubobjectEditorTreeNodePtrType Node = RowWidget->GetSubobjectPtr();
 
 		bool bRowHasAsset = false;
+		bool bEditorOnly = false;
 		bIgnore = false;
 		if (Node.IsValid())
 		{
 			// Direct check on the component or template belonging to this node
 			if (UObject* Object = GetObjectFromTreeNode(Node))
 			{
-				bRowHasAsset = ObjectHasControlAssetData(Object);
-				bIgnore = bRowHasAsset && UControlAssetDataStatics::GetControl(Object, TEXT("Ignore"));
+				bEditorOnly = Object->IsA<UActorComponent>() && Object->IsEditorOnly();
+				bRowHasAsset = bEditorOnly || ObjectHasControlAssetData(Object);
+				bIgnore = bEditorOnly || (bRowHasAsset && UControlAssetDataStatics::GetControl(Object, TEXT("Ignore")));
 			}
 
 			if (!bRowHasAsset)
@@ -495,7 +497,7 @@ void FControlAssetDataHighlighter::TraverseAndHighlightWidgets(
 			static const FSlateColor GreenRowBgColor(FLinearColor(0.06f, 0.35f, 0.12f, 0.35f));
 			static const FSlateColor RedRowBgColor(FLinearColor(0.35f, 0.06f, 0.06f, 0.35f));
 			RowWidget->SetBorderBackgroundColor(bIgnore ? RedRowBgColor : GreenRowBgColor);
-			RowWidget->SetToolTipText(FText::FromString(TEXT("ControlAssetData is attached to this component")));
+			RowWidget->SetToolTipText(FText::FromString(bEditorOnly ? TEXT("Editor Only") : TEXT("ControlAssetData is attached to this component")));
 			HighlightedRowBorders.Add(RowWidget);
 		}
 		else if (HighlightedRowBorders.Contains(RowWidget))

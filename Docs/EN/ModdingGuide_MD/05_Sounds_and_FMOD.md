@@ -123,7 +123,7 @@ To make in-game volume sliders control your sounds properly, open **Mixer** (`Ct
 ![Routing the event to the proper Mixer Bus](./images/m5_fmod_mixer_bus.png)
 
 #### Step 6. Replace Audio Assets
-Prepare your `.wav` / `.ogg` files in any external audio editor.
+Prepare your audio files in any audio editor using a format supported by FMOD Studio.
 - **Simple workflow:** drag and drop your new audio file directly onto the instrument inside the copied FMOD event.
 - **Advanced workflow:** you can redesign the event freely, **as long as you keep the exact parameter names, trigger points, and stop behavior** expected by the game!
 

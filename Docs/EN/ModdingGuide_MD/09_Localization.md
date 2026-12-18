@@ -63,12 +63,33 @@ Select **English** in the **Native** column. This is the source language, so wri
 
 ## 4. Gather and Translate Text
 
-1. In Unreal Editor, click **Save All** (`Ctrl + Shift + S`).
-2. Under **Languages**, click **Gather Text**. Unreal Engine gathers text from your mod folder and updates **Word Count**.
-3. In the **Russian** row, click the first icon in the **Actions** column to open the **Translation Editor**.
-4. On the **Untranslated** tab, enter your translations and save them. Repeat for **French** and **German**.
-5. Check that **Word Count** shows **100%** for each language, then click **Compile Text**.
-6. Build your `.pak` as described in [Module 1, Step 7](./01_Minimal_Car_QuickStart.md#step-7-building-the-pak-local-testing--steam-workshop-upload). Switch languages in the game settings and check the vehicle name and specifications on the selection card.
+### 4.1. Gather Text
+
+In Unreal Editor, click **Save All** (`Ctrl + Shift + S`). Under **Languages**, click **Gather Text** and wait for **Word Count** to update.
+
+![Gather Text is the leftmost button on the Languages toolbar](./images/m9_gather_text.svg)
+
+### 4.2. Translate Text
+
+Find the **Russian** row. Under **Actions**, hover over the **leftmost button** (a sheet of paper with an arrow). Look for the tooltip **Edit translations for this culture.** Click the button to open the **Translation Editor** for Russian.
+
+![The arrow points to the translation button in the Russian row. The inset at the top right shows the buttons in that row up close](./images/m9_edit_translations.svg)
+
+1. In the **Translation Editor**, open the **Untranslated** tab.
+2. Find the original text under **Source**. Double-click the empty **Translation** cell in the same row and enter your translation.
+3. Translate the remaining entries and click **Save**.
+
+![French (fr) example. The red outlines mark the Untranslated tab, the Translation cell, and the Save button](./images/m9_translation_editor.svg)
+
+Return to **Languages**. Use the same button in the **French** row, then in the **German** row. Enter the translations and click **Save** for each language.
+
+### 4.3. Compile Translations
+
+Under **Languages**, check that **Word Count** shows **100%** for each language. If the percentages have not updated, click **Count Words**. Once all translations are complete, click **Compile Text**.
+
+![All four languages show 100%. Compile Text is to the right of Count Words](./images/m9_compile_text.svg)
+
+Build your `.pak` as described in [Module 1, Step 7](./01_Minimal_Car_QuickStart.md#step-7-building-the-pak-local-testing--steam-workshop-upload). Switch languages in the game settings and check the vehicle name and specifications on the selection card.
 
 > [!TIP]
 > After adding or editing source text, run **Gather Text** again. In the **Translation Editor**, translate new entries under **Untranslated** and check updated entries under **Needs Review**. Save your translations and click **Compile Text** before rebuilding the mod.

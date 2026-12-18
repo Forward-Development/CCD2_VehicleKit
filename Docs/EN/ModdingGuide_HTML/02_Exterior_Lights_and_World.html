@@ -283,11 +283,57 @@ flowchart TD
     <figcaption>Selecting BP_ExportSpotLight as parent class</figcaption>
 </figure>
 <h4 id="step-2-beam-pattern-lfm_vehiclelightspot--intensity">Step 2. Beam Pattern (<code>LFM_VehicleLightSpot</code>) &amp; Intensity</h4>
-<p>To project a realistic headlight beam pattern onto the road:</p>
+<p>The mask texture in <strong><code>LFM_VehicleLightSpot</code></strong> determines the beam pattern projected onto the road.</p>
 <ol>
-    <li>Create a Material Instance from <strong><code>LFM_VehicleLightSpot</code></strong> (<code>Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/Lights/LFM_VehicleLightSpot</code>).</li>
-    <li>If you plug in a custom beam-pattern texture, set its <strong><code>Compression Settings = Alpha</code></strong>.</li>
-    <li>Assign your <code>LFMI_*</code> to the light component's <strong><code>Light Function Material</code></strong> field.</li>
+    <li>In <code>MyFirstCar/Materials/Lights/</code>, create a separate <code>Material Instance</code> of <strong><code>LFM_VehicleLightSpot</code></strong> for each light type (low beams, high beams, reverse lights, and brake lights). The parent material is in <code>Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/Lights/</code>.</li>
+    <li>Double-click the new <code>Material Instance</code> to open it.</li>
+    <li>Under <strong>Details → Parameter Groups → Global Texture Parameter Values</strong>, <strong>check the box to the left of <code>Texture</code></strong>. In the field on the right, select the mask texture for this light type using the table below.</li>
+    <li>Click <strong>Save</strong>.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m2_light_spot_texture.png" alt="Low beam with Texture enabled and T_LightSpot_LowBeam selected" loading="lazy">
+    <figcaption>Low beam with Texture enabled and T_LightSpot_LowBeam selected</figcaption>
+</figure>
+<p>The supplied beam masks are in <strong><code>Content/Common/MasterMaterials/VehicleMaterials/StokTexture/Lights/</code></strong>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Light Type</th>
+            <th>Example <code>Material Instance</code> Name</th>
+            <th>Mask (<code>Texture</code>)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Low beam</td>
+            <td><code>LFMI_MyFirstCar_LowBeam</code></td>
+            <td><code>T_LightSpot_LowBeam</code></td>
+        </tr>
+        <tr>
+            <td>High beam</td>
+            <td><code>LFMI_MyFirstCar_HighBeam</code></td>
+            <td><code>T_LightSpot_HighBeam</code></td>
+        </tr>
+        <tr>
+            <td>Reverse light</td>
+            <td><code>LFMI_MyFirstCar_ReverseLight</code></td>
+            <td><code>T_LightSpot_ReverseLight</code></td>
+        </tr>
+        <tr>
+            <td>Brake light</td>
+            <td><code>LFMI_MyFirstCar_StopLight</code></td>
+            <td><code>T_LightSpot_StopLights</code></td>
+        </tr>
+    </tbody>
+</table>
+<div class="alert alert-tip">
+    <div class="alert-title">Tip</div>
+<p>If the left and right headlights use the same beam pattern, assign the same <code>Material Instance</code> to both.</p>
+<p>If you use a custom mask texture, open it and set <strong><code>Compression Settings = Alpha</code></strong>.</p>
+</div>
+<ol start="5">
+    <li>Open the light component Blueprint you created in Step 1. Assign the corresponding <code>Material Instance</code> (<code>LFMI_*</code>) to <strong><code>Light Function Material</code></strong>.</li>
+    <li>Click <strong>Compile</strong> and <strong>Save</strong>.</li>
 </ol>
 <p>Reference values from <code>CieBensVGruppe</code>:</p>
 <table>

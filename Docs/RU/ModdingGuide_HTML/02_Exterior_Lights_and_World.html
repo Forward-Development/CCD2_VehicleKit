@@ -390,11 +390,57 @@ flowchart TD
     <figcaption>Выбор родительского класса BP_ExportSpotLight</figcaption>
 </figure>
 <h4 id="шаг-2-настройка-светового-пятна-lfm_vehiclelightspot-и-яркости">Шаг 2. Настройка светового пятна (<code>LFM_VehicleLightSpot</code>) и яркости</h4>
-<p>Если вы хотите, чтобы фара давала реалистичный рисунок светотеневой границы на асфальте:</p>
+<p>Рисунок светового пятна на дороге задаёт текстура маски в материале <strong><code>LFM_VehicleLightSpot</code></strong>.</p>
 <ol>
-    <li>Создайте <code>Material Instance</code> от <strong><code>LFM_VehicleLightSpot</code></strong> (лежит в <code>Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/Lights/LFM_VehicleLightSpot</code>).</li>
-    <li>Если подставляете свою текстуру маски светового пятна — откройте её и установите <strong><code>Compression Settings = Alpha</code></strong>.</li>
-    <li>Назначьте созданный <code>LFMI_*</code> в поле <strong><code>Light Function Material</code></strong> вашего источника света.</li>
+    <li>Для каждого типа света (ближний, дальний, задний ход, стоп-сигналы) создайте в папке <code>MyFirstCar/Materials/Lights/</code> отдельный <code>Material Instance</code> от <strong><code>LFM_VehicleLightSpot</code></strong>. Родительский материал находится в <code>Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/Lights/</code>.</li>
+    <li>Откройте созданный <code>Material Instance</code> двойным кликом.</li>
+    <li>В панели <strong>Details → Parameter Groups → Global Texture Parameter Values</strong> поставьте <strong>галочку слева от параметра <code>Texture</code></strong>. В поле справа выберите текстуру маски для этого типа света из таблицы ниже.</li>
+    <li>Нажмите <strong>Save</strong>.</li>
+</ol>
+<figure class="doc-figure">
+    <img src="./images/m2_light_spot_texture.png" alt="Ближний свет — галочка Texture установлена, выбрана текстура T_LightSpot_LowBeam" loading="lazy">
+    <figcaption>Ближний свет — галочка Texture установлена, выбрана текстура T_LightSpot_LowBeam</figcaption>
+</figure>
+<p>Готовые маски световых пятен находятся в папке <strong><code>Content/Common/MasterMaterials/VehicleMaterials/StokTexture/Lights/</code></strong>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Тип света</th>
+            <th>Пример имени <code>Material Instance</code></th>
+            <th>Текстура (<code>Texture</code>)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Ближний свет</td>
+            <td><code>LFMI_MyFirstCar_LowBeam</code></td>
+            <td><code>T_LightSpot_LowBeam</code></td>
+        </tr>
+        <tr>
+            <td>Дальний свет</td>
+            <td><code>LFMI_MyFirstCar_HighBeam</code></td>
+            <td><code>T_LightSpot_HighBeam</code></td>
+        </tr>
+        <tr>
+            <td>Задний ход</td>
+            <td><code>LFMI_MyFirstCar_ReverseLight</code></td>
+            <td><code>T_LightSpot_ReverseLight</code></td>
+        </tr>
+        <tr>
+            <td>Стоп-сигналы</td>
+            <td><code>LFMI_MyFirstCar_StopLight</code></td>
+            <td><code>T_LightSpot_StopLights</code></td>
+        </tr>
+    </tbody>
+</table>
+<div class="alert alert-tip">
+    <div class="alert-title">Совет (TIP)</div>
+<p>Если у левой и правой фары одинаковый рисунок светового пятна, назначьте обеим фарам один и тот же <code>Material Instance</code>.</p>
+<p>Если вы используете собственную текстуру маски, откройте её и установите <strong><code>Compression Settings = Alpha</code></strong>.</p>
+</div>
+<ol start="5">
+    <li>Откройте Blueprint-компонент источника света, созданный на шаге 1. В поле <strong><code>Light Function Material</code></strong> назначьте соответствующий <code>Material Instance</code> (<code>LFMI_*</code>).</li>
+    <li>Нажмите <strong>Compile</strong> и <strong>Save</strong>.</li>
 </ol>
 <p>Ориентировочные значения параметров из эталонного <code>CieBensVGruppe</code>:</p>
 <table>

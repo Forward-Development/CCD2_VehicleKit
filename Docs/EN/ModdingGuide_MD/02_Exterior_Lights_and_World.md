@@ -142,10 +142,31 @@ In `MyFirstCar/Blueprints/`, it is convenient to pre-create reusable Blueprint l
 ![Selecting BP_ExportSpotLight as parent class](./images/m2_light_export_spotlight.png)
 
 #### Step 2. Beam Pattern (`LFM_VehicleLightSpot`) & Intensity
-To project a realistic headlight beam pattern onto the road:
-1. Create a Material Instance from **`LFM_VehicleLightSpot`** (`Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/Lights/LFM_VehicleLightSpot`).
-2. If you plug in a custom beam-pattern texture, set its **`Compression Settings = Alpha`**.
-3. Assign your `LFMI_*` to the light component's **`Light Function Material`** field.
+The mask texture in **`LFM_VehicleLightSpot`** determines the beam pattern projected onto the road.
+
+1. In `MyFirstCar/Materials/Lights/`, create a separate `Material Instance` of **`LFM_VehicleLightSpot`** for each light type (low beams, high beams, reverse lights, and brake lights). The parent material is in `Content/Common/MasterMaterials/VehicleMaterials/ModMaterials/Lights/`.
+2. Double-click the new `Material Instance` to open it.
+3. Under **Details → Parameter Groups → Global Texture Parameter Values**, **check the box to the left of `Texture`**. In the field on the right, select the mask texture for this light type using the table below.
+4. Click **Save**.
+
+![Low beam with Texture enabled and T_LightSpot_LowBeam selected](./images/m2_light_spot_texture.png)
+
+The supplied beam masks are in **`Content/Common/MasterMaterials/VehicleMaterials/StokTexture/Lights/`**.
+
+| Light Type | Example `Material Instance` Name | Mask (`Texture`) |
+| --- | --- | --- |
+| Low beam | `LFMI_MyFirstCar_LowBeam` | `T_LightSpot_LowBeam` |
+| High beam | `LFMI_MyFirstCar_HighBeam` | `T_LightSpot_HighBeam` |
+| Reverse light | `LFMI_MyFirstCar_ReverseLight` | `T_LightSpot_ReverseLight` |
+| Brake light | `LFMI_MyFirstCar_StopLight` | `T_LightSpot_StopLights` |
+
+> [!TIP]
+> If the left and right headlights use the same beam pattern, assign the same `Material Instance` to both.
+>
+> If you use a custom mask texture, open it and set **`Compression Settings = Alpha`**.
+
+5. Open the light component Blueprint you created in Step 1. Assign the corresponding `Material Instance` (`LFMI_*`) to **`Light Function Material`**.
+6. Click **Compile** and **Save**.
 
 Reference values from `CieBensVGruppe`:
 

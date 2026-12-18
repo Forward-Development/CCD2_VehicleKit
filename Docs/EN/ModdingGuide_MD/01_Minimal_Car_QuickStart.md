@@ -307,9 +307,12 @@ Let's add one basic third-person camera so you get a good view of your car right
 > [!TIP]
 > **How do I keep a component out of the game?**
 >
-> If you only need a component in the editor, add `Asset User Data → Control Asset Data` → **`ControlBlock`** named **`Ignore`**. Leave **`Properties`** empty.
+> If you only need a component in the editor, for example to [preview a mirror reflection](./04_Mirrors_and_Wipers.md#14-previewing-mirror-reflections-in-the-editor), choose **one of these two options**.
 >
-> The component name turns **red** in the **Components** tree. The component stays in the editor and is excluded from the game. You can use this for a camera that [previews a mirror reflection](./04_Mirrors_and_Wipers.md#14-previewing-mirror-reflections-in-the-editor).
+> - Under `Asset User Data → Control Asset Data`, add a **`ControlBlock`** named **`Ignore`**. Leave **`Properties`** empty. The game skips this component when spawning the vehicle.
+> - Enable **`Details → Cooking → Is Editor Only`**. UE excludes the component and all its children when packaging the mod. First check that none of them are needed in the game.
+>
+> With either option, the component name turns **red** in the **Components** tree. The component remains available in the editor and stays out of the game.
 
 ![Ignore block in the Asset User Data panel](./images/m1_controlblock_ignore.png)
 

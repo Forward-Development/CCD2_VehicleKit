@@ -200,17 +200,19 @@
     <figcaption>BaseColor in RGB selected as the Capture Source with both capture options enabled</figcaption>
 </figure>
 <h4 id="step-3-exclude-the-preview-camera-from-the-game">Step 3. Exclude the Preview Camera from the Game</h4>
-<ol>
-    <li>On the <code>Scene Capture Component 2D</code>, add <code>Asset User Data → Control Asset Data</code> → <strong><code>ControlBlock</code></strong> named <strong><code>Ignore</code></strong>. Leave <strong><code>Properties</code></strong> empty.</li>
-    <li>Check that the camera name turns <strong>red</strong> in the <strong>Components</strong> tree.</li>
-</ol>
+<p>Select the <code>Scene Capture Component 2D</code> preview camera in the <strong>Components</strong> tree. Choose one of these two options to exclude it from the game.</p>
+<ul>
+    <li>Enable <strong><code>Details → Cooking → Is Editor Only</code></strong>. UE excludes the camera when packaging the mod.</li>
+    <li>Under <code>Asset User Data → Control Asset Data</code>, add a <strong><code>ControlBlock</code></strong> named <strong><code>Ignore</code></strong>. Leave <strong><code>Properties</code></strong> empty.</li>
+</ul>
+<p>Check that the preview camera name turns <strong>red</strong> in the <strong>Components</strong> tree.</p>
 <figure class="doc-figure">
     <img src="./images/m1_controlblock_ignore.png" alt="Ignore block on the mirror preview camera" loading="lazy">
     <figcaption>Ignore block on the mirror preview camera</figcaption>
 </figure>
 <div class="alert alert-important">
     <div class="alert-title">Important</div>
-<p>Add <strong><code>Ignore</code></strong> only to the preview camera! Keep the <strong><code>ControlBlock</code></strong> named <strong><code>Mirror</code></strong> on the mirror mesh.</p>
+<p>Exclude <strong>only the preview camera</strong>. Keep the <strong><code>Mirror</code></strong> block on the mirror mesh and make sure <strong><code>Is Editor Only</code></strong> is off on the mesh.</p>
 </div>
 <h4 id="step-4-assign-the-material-and-check-the-reflection">Step 4. Assign the Material and Check the Reflection</h4>
 <ol>

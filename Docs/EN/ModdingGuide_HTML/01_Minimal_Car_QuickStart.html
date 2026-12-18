@@ -441,8 +441,12 @@ Any cameras you haven't manually created yet will <strong>still exist in-game</s
 <div class="alert alert-tip">
     <div class="alert-title">Tip</div>
 <p><strong>How do I keep a component out of the game?</strong></p>
-<p>If you only need a component in the editor, add <code>Asset User Data → Control Asset Data</code> → <strong><code>ControlBlock</code></strong> named <strong><code>Ignore</code></strong>. Leave <strong><code>Properties</code></strong> empty.</p>
-<p>The component name turns <strong>red</strong> in the <strong>Components</strong> tree. The component stays in the editor and is excluded from the game. You can use this for a camera that <a href="./04_Mirrors_and_Wipers.html#14-previewing-mirror-reflections-in-the-editor">previews a mirror reflection</a>.</p>
+<p>If you only need a component in the editor, for example to <a href="./04_Mirrors_and_Wipers.html#14-previewing-mirror-reflections-in-the-editor">preview a mirror reflection</a>, choose <strong>one of these two options</strong>.</p>
+<ul>
+    <li>Under <code>Asset User Data → Control Asset Data</code>, add a <strong><code>ControlBlock</code></strong> named <strong><code>Ignore</code></strong>. Leave <strong><code>Properties</code></strong> empty. The game skips this component when spawning the vehicle.</li>
+    <li>Enable <strong><code>Details → Cooking → Is Editor Only</code></strong>. UE excludes the component and all its children when packaging the mod. First check that none of them are needed in the game.</li>
+</ul>
+<p>With either option, the component name turns <strong>red</strong> in the <strong>Components</strong> tree. The component remains available in the editor and stays out of the game.</p>
 </div>
 <figure class="doc-figure">
     <img src="./images/m1_controlblock_ignore.png" alt="Ignore block in the Asset User Data panel" loading="lazy">

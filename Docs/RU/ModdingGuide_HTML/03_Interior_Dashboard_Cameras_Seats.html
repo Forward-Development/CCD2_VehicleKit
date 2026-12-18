@@ -608,7 +608,8 @@
 </ol>
 <div class="alert alert-tip">
     <div class="alert-title">Совет (TIP)</div>
-<p>Если вы уже настроили <code>FirstPerson</code> или <code>Windshield</code> на <code>SceneComponent</code>, добавьте к нему дочерний компонент <strong><code>Camera</code></strong> и обнулите его относительные положение и поворот. На дочернюю камеру добавьте <strong><code>ControlBlock</code></strong> с именем <strong><code>Ignore</code></strong>. Блок <strong><code>Camera</code></strong> оставьте на родительском <code>SceneComponent</code>.</p>
+<p>Если вы уже настроили <code>FirstPerson</code> или <code>Windshield</code> на <code>SceneComponent</code>, добавьте к нему дочерний компонент <strong><code>Camera</code></strong> и обнулите его относительные положение и поворот.</p>
+<p>На <strong>дочерней камере</strong> включите <strong><code>Details → Cooking → Is Editor Only</code></strong> или добавьте <strong><code>ControlBlock</code></strong> с именем <strong><code>Ignore</code></strong>. На родительском <code>SceneComponent</code> оставьте блок <strong><code>Camera</code></strong> и убедитесь, что галочка <strong><code>Is Editor Only</code></strong> снята.</p>
 <p>Чтобы увидеть отражение прямо на меше зеркала, настройте <a href="./04_Mirrors_and_Wipers.html#14-предварительный-просмотр-отражения-в-редакторе">камеру захвата в Модуле 4</a>.</p>
 </div>
 <hr>

@@ -101,13 +101,17 @@ In the same camera's **Details** panel, configure the capture settings.
 
 #### Step 3. Exclude the Preview Camera from the Game
 
-1. On the `Scene Capture Component 2D`, add `Asset User Data → Control Asset Data` → **`ControlBlock`** named **`Ignore`**. Leave **`Properties`** empty.
-2. Check that the camera name turns **red** in the **Components** tree.
+Select the `Scene Capture Component 2D` preview camera in the **Components** tree. Choose one of these two options to exclude it from the game.
+
+- Enable **`Details → Cooking → Is Editor Only`**. UE excludes the camera when packaging the mod.
+- Under `Asset User Data → Control Asset Data`, add a **`ControlBlock`** named **`Ignore`**. Leave **`Properties`** empty.
+
+Check that the preview camera name turns **red** in the **Components** tree.
 
 ![Ignore block on the mirror preview camera](./images/m1_controlblock_ignore.png)
 
 > [!IMPORTANT]
-> Add **`Ignore`** only to the preview camera! Keep the **`ControlBlock`** named **`Mirror`** on the mirror mesh.
+> Exclude **only the preview camera**. Keep the **`Mirror`** block on the mirror mesh and make sure **`Is Editor Only`** is off on the mesh.
 
 #### Step 4. Assign the Material and Check the Reflection
 

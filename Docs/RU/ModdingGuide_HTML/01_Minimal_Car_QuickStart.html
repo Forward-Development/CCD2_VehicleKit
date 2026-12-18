@@ -548,8 +548,12 @@ flowchart TD
 <div class="alert alert-tip">
     <div class="alert-title">Совет (TIP)</div>
 <p><strong>Как исключить компонент из игры?</strong></p>
-<p>Если компонент нужен только для работы в редакторе, добавьте на него <code>Asset User Data → Control Asset Data</code> → <strong><code>ControlBlock</code></strong> с именем <strong><code>Ignore</code></strong>. Оставьте список <strong><code>Properties</code></strong> пустым.</p>
-<p>В дереве <strong>Components</strong> такой компонент <strong>подсветится красным</strong>. Он останется в редакторе, но в игру не попадёт. Так можно настроить, например, вспомогательную камеру для <a href="./04_Mirrors_and_Wipers.html#14-предварительный-просмотр-отражения-в-редакторе">предпросмотра отражения в зеркале</a>.</p>
+<p>Если компонент нужен только в редакторе, например для <a href="./04_Mirrors_and_Wipers.html#14-предварительный-просмотр-отражения-в-редакторе">предпросмотра отражения в зеркале</a>, выберите <strong>один из двух способов</strong>.</p>
+<ul>
+    <li>В разделе <code>Asset User Data → Control Asset Data</code> добавьте <strong><code>ControlBlock</code></strong> с именем <strong><code>Ignore</code></strong>. Оставьте список <strong><code>Properties</code></strong> пустым. При создании автомобиля игра пропустит этот компонент.</li>
+    <li>Включите <strong><code>Details → Cooking → Is Editor Only</code></strong>. При сборке мода UE исключит компонент вместе со всеми дочерними компонентами. Сначала убедитесь, что ни один из них не нужен в игре.</li>
+</ul>
+<p>В обоих случаях имя компонента в дереве <strong>Components</strong> <strong>подсветится красным</strong>. Компонент останется доступным в редакторе, но в игру не попадёт.</p>
 </div>
 <figure class="doc-figure">
     <img src="./images/m1_controlblock_ignore.png" alt="Блок Ignore в панели Asset User Data" loading="lazy">

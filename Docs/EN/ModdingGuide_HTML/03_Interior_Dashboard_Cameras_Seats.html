@@ -501,7 +501,8 @@ There is currently no dedicated interactive monitor workflow for modded vehicles
 </ol>
 <div class="alert alert-tip">
     <div class="alert-title">Tip</div>
-<p>If you've already set up <code>FirstPerson</code> or <code>Windshield</code> on a <code>SceneComponent</code>, add a <strong><code>Camera</code></strong> as its child and set the camera's relative location and rotation to zero. Add a <strong><code>ControlBlock</code></strong> named <strong><code>Ignore</code></strong> to the child camera. Keep the <strong><code>Camera</code></strong> block on the parent <code>SceneComponent</code>.</p>
+<p>If you've already set up <code>FirstPerson</code> or <code>Windshield</code> on a <code>SceneComponent</code>, add a <strong><code>Camera</code></strong> as its child and set the camera's relative location and rotation to zero.</p>
+<p>On the <strong>child camera</strong>, enable <strong><code>Details → Cooking → Is Editor Only</code></strong> or add a <strong><code>ControlBlock</code></strong> named <strong><code>Ignore</code></strong>. Keep the <strong><code>Camera</code></strong> block on the parent <code>SceneComponent</code> and make sure <strong><code>Is Editor Only</code></strong> is off on the parent.</p>
 <p>To see the reflection directly on the mirror mesh, follow the <a href="./04_Mirrors_and_Wipers.html#14-previewing-mirror-reflections-in-the-editor">capture camera setup in Module 4</a>.</p>
 </div>
 <hr>

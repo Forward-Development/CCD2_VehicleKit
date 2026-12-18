@@ -27,7 +27,7 @@
 | Имя `ControlBlock` | Куда вешается | Свойства (`Properties`: имя, тип, значения) | Модуль |
 | --- | --- | --- | :-: |
 | **`Camera`** | `SceneComponent` / `CameraComponent` | `Type` (`String`: `ThirdPersonBack`, `ThirdPersonFront`, `FirstPerson`, `Windshield`, `TopDown`); опц. `ArmLength` (`Float`) | [1](./01_Minimal_Car_QuickStart.md), [3](./03_Interior_Dashboard_Cameras_Seats.md) |
-| **`Ignore`** | Любой вспомогательный компонент, который нужен только в редакторе | Нет. Компонент не попадёт в игру. | [1](./01_Minimal_Car_QuickStart.md), [3](./03_Interior_Dashboard_Cameras_Seats.md), [4](./04_Mirrors_and_Wipers.md#14-предварительный-просмотр-отражения-в-редакторе) |
+| **`Ignore`** | Любой вспомогательный компонент, который нужен только в редакторе | Нет. Игра пропускает компонент при создании автомобиля. Если компонент и все его дочерние компоненты нужны только в редакторе, вместо `Ignore` можно включить **`Details → Cooking → Is Editor Only`**. | [1](./01_Minimal_Car_QuickStart.md), [3](./03_Interior_Dashboard_Cameras_Seats.md), [4](./04_Mirrors_and_Wipers.md#14-предварительный-просмотр-отражения-в-редакторе) |
 | **`CarPaint`** *(опц.)* | `StaticMeshComponent` / `SkeletalMeshComponent` | опц. `Exclude` (`Bool`), `SlotNames` (`StringArray`: явный список `Material Slot Name` для покраски) | [2](./02_Exterior_Lights_and_World.md) |
 | **`Light`** | `BP_ExportSpotLight` / `SpotLightComponent` | `PhysicsOutput` (`StringArray`: `LowBeamIntensity`, `HighBeamIntensity`, `StopLightIntensity` и др.) | [2](./02_Exterior_Lights_and_World.md) |
 | **`LogicBox`** | `BoxCollision` | *(нет свойств)* | [2](./02_Exterior_Lights_and_World.md) |

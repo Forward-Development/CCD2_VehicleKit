@@ -307,17 +307,19 @@
     <figcaption>Выбор BaseColor in RGB в поле Capture Source и параметры обновления изображения</figcaption>
 </figure>
 <h4 id="шаг-3-исключение-вспомогательной-камеры-из-игры">Шаг 3. Исключение вспомогательной камеры из игры</h4>
-<ol>
-    <li>На компоненте <code>Scene Capture Component 2D</code> добавьте <code>Asset User Data → Control Asset Data</code> → <strong><code>ControlBlock</code></strong> с именем <strong><code>Ignore</code></strong>. Оставьте список <strong><code>Properties</code></strong> пустым.</li>
-    <li>Убедитесь, что в дереве <strong>Components</strong> имя камеры <strong>подсветилось красным</strong>.</li>
-</ol>
+<p>Выберите вспомогательную камеру <code>Scene Capture Component 2D</code> в дереве <strong>Components</strong>. Чтобы исключить её из игры, достаточно одного из двух способов.</p>
+<ul>
+    <li>Включите <strong><code>Details → Cooking → Is Editor Only</code></strong>. UE исключит камеру при сборке мода.</li>
+    <li>В разделе <code>Asset User Data → Control Asset Data</code> добавьте <strong><code>ControlBlock</code></strong> с именем <strong><code>Ignore</code></strong>. Оставьте список <strong><code>Properties</code></strong> пустым.</li>
+</ul>
+<p>Убедитесь, что в дереве <strong>Components</strong> имя вспомогательной камеры <strong>подсветилось красным</strong>.</p>
 <figure class="doc-figure">
     <img src="./images/m1_controlblock_ignore.png" alt="Блок Ignore на вспомогательной камере зеркала" loading="lazy">
     <figcaption>Блок Ignore на вспомогательной камере зеркала</figcaption>
 </figure>
 <div class="alert alert-important">
     <div class="alert-title">Важно (IMPORTANT)</div>
-<p>Добавляйте <strong><code>Ignore</code></strong> только на вспомогательную камеру! На меше зеркала оставьте <strong><code>ControlBlock</code></strong> с именем <strong><code>Mirror</code></strong>.</p>
+<p>Исключайте из игры <strong>только вспомогательную камеру</strong>. На меше зеркала оставьте блок <strong><code>Mirror</code></strong> и убедитесь, что галочка <strong><code>Is Editor Only</code></strong> снята.</p>
 </div>
 <h4 id="шаг-4-назначение-материала-и-проверка-отражения">Шаг 4. Назначение материала и проверка отражения</h4>
 <ol>

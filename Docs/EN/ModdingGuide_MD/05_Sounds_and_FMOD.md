@@ -124,10 +124,21 @@ To make in-game volume sliders control your sounds properly, open **Mixer** (`Ct
 
 #### Step 6. Replace Audio Assets
 Prepare your audio files in any audio editor using a format supported by FMOD Studio.
-- **Simple workflow:** drag and drop your new audio file directly onto the instrument inside the copied FMOD event.
-- **Advanced workflow:** you can redesign the event freely, **as long as you keep the exact parameter names, trigger points, and stop behavior** expected by the game!
 
-![Replacing an audio asset inside an FMOD event via drag-and-drop](./images/m5_fmod_replace_asset.png)
+**Simple workflow for an event copied from `Example_CCD2`**
+
+1. Open the copied event and select the instrument you want to edit (arrow **1** in the screenshot).
+2. If you’re using a **`Multi Instrument`**, find its **`Playlist`** at the bottom of the window (arrow **2**).
+3. Remove the audio files you want to replace from the `Playlist`. To remove all entries, click **`Clear`**.
+4. Drag your audio files into the **`Playlist`**.
+5. Play the event and check that you hear your sounds.
+
+> [!IMPORTANT]
+> Dragging a new file into the `Playlist` adds it alongside the existing files. **FMOD does not replace them automatically.** Before building the bank, check the playlist for any unwanted files from `Example_CCD2` and remove them.
+
+![Replacing sounds in a copied event — Multi Instrument (1) and its Playlist (2)](./images/m5_fmod_replace_asset.png)
+
+The **advanced workflow** lets you redesign the event logic. Keep the **parameter names, trigger points, and stop behavior** the game expects.
 
 #### Step 7. Build the Bank (`Build`)
 Press **`F7`** (or **`File → Build`**). Your compiled `<YourBank>.bank` file will appear under `\Build\Desktop\` inside your FMOD project folder.

@@ -469,14 +469,23 @@ flowchart LR
 </figure>
 <h4 id="шаг-6-замена-звуковых-ассетов">Шаг 6. Замена звуковых ассетов</h4>
 <p>Подготовьте свои аудиофайлы в любом аудиоредакторе в формате, поддерживаемом FMOD Studio.</p>
-<ul>
-    <li><strong>Простой способ:</strong> просто перетащите ваш новый аудиофайл прямо поверх инструмента внутри скопированного FMOD-события.</li>
-    <li><strong>Продвинутый способ:</strong> вы можете переделать логику события под себя, <strong>но нельзя менять имена входных параметров, точки запуска и остановки</strong>, которые ожидает игра!</li>
-</ul>
+<p><strong>Простой способ для события, скопированного из <code>Example_CCD2</code></strong></p>
+<ol>
+    <li>Откройте скопированное событие и выделите нужный инструмент (стрелка <strong>1</strong> на скриншоте).</li>
+    <li>Если используется <strong><code>Multi Instrument</code></strong>, в нижней части окна найдите список <strong><code>Playlist</code></strong> (стрелка <strong>2</strong>).</li>
+    <li>Удалите из <code>Playlist</code> исходные аудиофайлы, которые хотите заменить. Чтобы очистить весь список, нажмите <strong><code>Clear</code></strong>.</li>
+    <li>Перетащите свои аудиофайлы в <strong><code>Playlist</code></strong>.</li>
+    <li>Воспроизведите событие и убедитесь, что слышите свои звуки.</li>
+</ol>
+<div class="alert alert-important">
+    <div class="alert-title">Важно (IMPORTANT)</div>
+<p>При перетаскивании в <code>Playlist</code> новый файл добавляется к уже существующим. <strong>Автоматической замены не происходит!</strong> Перед сборкой банка убедитесь, что в списке не осталось ненужных аудиофайлов из <code>Example_CCD2</code>.</p>
+</div>
 <figure class="doc-figure">
-    <img src="./images/m5_fmod_replace_asset.png" alt="Замена аудиоассета внутри FMOD-события перетаскиванием" loading="lazy">
-    <figcaption>Замена аудиоассета внутри FMOD-события перетаскиванием</figcaption>
+    <img src="./images/m5_fmod_replace_asset.png" alt="Замена звуков в скопированном событии — Multi Instrument (1) и его список Playlist (2)" loading="lazy">
+    <figcaption>Замена звуков в скопированном событии — Multi Instrument (1) и его список Playlist (2)</figcaption>
 </figure>
+<p><strong>Продвинутый способ</strong> позволяет изменить логику события под свои задачи. Сохраните <strong>имена входных параметров, точки запуска и остановки</strong>, которые ожидает игра.</p>
 <h4 id="шаг-7-сборка-банка-build">Шаг 7. Сборка банка (<code>Build</code>)</h4>
 <p>Нажмите <strong><code>F7</code></strong> (или <strong><code>File → Build</code></strong>). Готовый файл <code>&lt;ВашBank&gt;.bank</code> появится в папке <code>\Build\Desktop\</code> вашего проекта FMOD.</p>
 <figure class="doc-figure">

@@ -362,14 +362,23 @@ flowchart LR
 </figure>
 <h4 id="step-6-replace-audio-assets">Step 6. Replace Audio Assets</h4>
 <p>Prepare your audio files in any audio editor using a format supported by FMOD Studio.</p>
-<ul>
-    <li><strong>Simple workflow:</strong> drag and drop your new audio file directly onto the instrument inside the copied FMOD event.</li>
-    <li><strong>Advanced workflow:</strong> you can redesign the event freely, <strong>as long as you keep the exact parameter names, trigger points, and stop behavior</strong> expected by the game!</li>
-</ul>
+<p><strong>Simple workflow for an event copied from <code>Example_CCD2</code></strong></p>
+<ol>
+    <li>Open the copied event and select the instrument you want to edit (arrow <strong>1</strong> in the screenshot).</li>
+    <li>If you’re using a <strong><code>Multi Instrument</code></strong>, find its <strong><code>Playlist</code></strong> at the bottom of the window (arrow <strong>2</strong>).</li>
+    <li>Remove the audio files you want to replace from the <code>Playlist</code>. To remove all entries, click <strong><code>Clear</code></strong>.</li>
+    <li>Drag your audio files into the <strong><code>Playlist</code></strong>.</li>
+    <li>Play the event and check that you hear your sounds.</li>
+</ol>
+<div class="alert alert-important">
+    <div class="alert-title">Important</div>
+<p>Dragging a new file into the <code>Playlist</code> adds it alongside the existing files. <strong>FMOD does not replace them automatically.</strong> Before building the bank, check the playlist for any unwanted files from <code>Example_CCD2</code> and remove them.</p>
+</div>
 <figure class="doc-figure">
-    <img src="./images/m5_fmod_replace_asset.png" alt="Replacing an audio asset inside an FMOD event via drag-and-drop" loading="lazy">
-    <figcaption>Replacing an audio asset inside an FMOD event via drag-and-drop</figcaption>
+    <img src="./images/m5_fmod_replace_asset.png" alt="Replacing sounds in a copied event — Multi Instrument (1) and its Playlist (2)" loading="lazy">
+    <figcaption>Replacing sounds in a copied event — Multi Instrument (1) and its Playlist (2)</figcaption>
 </figure>
+<p>The <strong>advanced workflow</strong> lets you redesign the event logic. Keep the <strong>parameter names, trigger points, and stop behavior</strong> the game expects.</p>
 <h4 id="step-7-build-the-bank-build">Step 7. Build the Bank (<code>Build</code>)</h4>
 <p>Press <strong><code>F7</code></strong> (or <strong><code>File → Build</code></strong>). Your compiled <code>&lt;YourBank&gt;.bank</code> file will appear under <code>\Build\Desktop\</code> inside your FMOD project folder.</p>
 <figure class="doc-figure">
